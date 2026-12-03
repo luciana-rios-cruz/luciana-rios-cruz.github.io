@@ -1,856 +1,217 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="dark" name="color-scheme"/>
-<meta content="Engineering portfolio of Luciana Rios Cruz: mechatronics, robotics, automation, vision and control." name="description"/>
-<title>Manufacturing Automation — Carrier SUMCHX-400 | Luciana Rios Cruz</title>
-<link href="style.css" rel="stylesheet"/>
-<style>/* Carrier image sizes: balanced within the original two-column page. */
-#main .carrier-figure { margin: 16px auto 24px; width: min(62%, 330px); min-width:0; text-align:center; }
-#main .carrier-figure a {display:block; overflow:hidden; border-radius:7px; background:transparent;}
-#main .carrier-figure img { display:block; width:100%; height:auto; max-height:310px; object-fit:contain; object-position:center; transition:transform .25s ease; }
-#main .carrier-figure a:hover img {transform:none}
-#main .carrier-figure a:focus-visible {outline:3px solid #91c6ff;outline-offset:3px}
-/* Technical tables and simulation models need more horizontal space to remain readable. */
-#main .carrier-figure:has(img[src="carrier-ur5e-specifications.png"]),
-#main .carrier-figure:has(img[src="carrier-throughput-results.png"]),
-#main .carrier-figure:has(img[src="carrier-plant-simulation-flow.png"]) { width:95%; max-width:620px; }
-#main .carrier-figure:has(img[src="carrier-ur5e-specifications.png"]) img,
-#main .carrier-figure:has(img[src="carrier-throughput-results.png"]) img,
-#main .carrier-figure:has(img[src="carrier-plant-simulation-flow.png"]) img {max-height:none;}
-/* The process flowchart belongs directly under Proposed Robotic Cell. */
-#main .carrier-figure:has(img[src="carrier-process-flowchart.png"]) {width:min(59%, 305px)}
-#main .carrier-figure:has(img[src="carrier-process-flowchart.png"]) img {max-height:none}
-@media (max-width:650px){
- #main .carrier-figure {width:min(80%, 340px)}
- #main .carrier-figure:has(img[src="carrier-process-flowchart.png"]) {width:min(72%, 300px)}
- #main .carrier-figure:has(img[src="carrier-ur5e-specifications.png"]),
- #main .carrier-figure:has(img[src="carrier-throughput-results.png"]),
- #main .carrier-figure:has(img[src="carrier-plant-simulation-flow.png"]) {width:100%}
-}
-@media(prefers-reduced-motion:reduce){#main .carrier-figure img{transition:none}#main .carrier-figure a:hover img{transform:none}}
-</style><style>
-/* Carrier page typography and readability */
-#main .project-top h1 {
-  font-size: clamp(1.65rem, 2.7vw, 2.85rem) !important;
-  line-height: 1.22 !important;
-  letter-spacing: -0.015em;
-  font-weight: 400;
-  margin-bottom: 22px;
-}
-@media (min-width: 1050px) {
-  #main .project-top h1 { white-space: nowrap; }
-}
-@media (max-width: 1049px) {
-  #main .project-top h1 {
-    font-size: clamp(1.55rem, 4.1vw, 2.6rem) !important;
-    white-space: normal;
-    overflow-wrap: normal;
-  }
-}
-/* Preserve heading alignment; justify body copy in both columns and closing sections. */
-#main .project-panel p,
-#main .closing p,
-#main .project-panel .robotic-sequence li {
-  text-align: justify !important;
-  text-justify: inter-word;
-  hyphens: auto;
-}
-#main .project-panel .robotic-sequence {
-  list-style: decimal outside !important;
-  padding-left: 1.45em !important;
-  margin: 14px 0 22px;
-}
-#main .project-panel .robotic-sequence li {
-  display: list-item !important;
-  margin: 0 0 14px;
-  padding-left: 0.2em;
-  line-height: 1.55;
-}
-#main .project-panel .robotic-sequence li u {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-}
-#main .project-panel .robotic-sequence li strong { font-weight: 700; }
-@media (max-width: 650px) {
-  #main .project-panel p,
-  #main .closing p,
-  #main .project-panel .robotic-sequence li {
-    hyphens: auto;
-  }
-}
-</style><style>
-/* Additional Carrier images, sized to match the Gamma-style examples. */
-#main .carrier-figure:has(img[src="carrier-cognex-camera.png"]) {
-    width: min(43%, 275px);
-}
-#main .carrier-figure:has(img[src="carrier-vision-checkpoint.png"]) {
-    width: min(51%, 355px);
-}
-#main .carrier-figure:has(img[src="carrier-ethernet-network.png"]),
-#main .carrier-figure:has(img[src="carrier-cash-flow.png"]),
-#main .carrier-figure:has(img[src="carrier-financial-indicators.png"]),
-#main .carrier-figure:has(img[src="carrier-sequence-editor.png"]) {
-    width: 96%;
-    max-width: 620px;
-}
-#main .carrier-figure:has(img[src="carrier-ethernet-network.png"]) img,
-#main .carrier-figure:has(img[src="carrier-cash-flow.png"]) img,
-#main .carrier-figure:has(img[src="carrier-financial-indicators.png"]) img,
-#main .carrier-figure:has(img[src="carrier-sequence-editor.png"]) img {
-    max-height: none;
-}
-#main .carrier-figure:has(img[src="carrier-vision-checkpoint.png"]) img,
-#main .carrier-figure:has(img[src="carrier-cognex-camera.png"]) img {
-    max-height: 280px;
-}
-@media (max-width: 650px) {
-    #main .carrier-figure:has(img[src^="carrier-vision"]),
-    #main .carrier-figure:has(img[src="carrier-cognex-camera.png"]) { width: 85%; }
-    #main .carrier-figure:has(img[src="carrier-ethernet-network.png"]),
-    #main .carrier-figure:has(img[src="carrier-cash-flow.png"]),
-    #main .carrier-figure:has(img[src="carrier-financial-indicators.png"]),
-    #main .carrier-figure:has(img[src="carrier-sequence-editor.png"]) { width: 100%; }
-}
-</style><style>
-/* Responsive YouTube embed for Sequence and Simulation. */
-#main .carrier-video-embed {
-  width: 96%;
-  max-width: 620px;
-  aspect-ratio: 16 / 9;
-  margin: 18px auto 24px;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #111;
-}
-#main .carrier-video-embed iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-@media (max-width: 650px) {
-  #main .carrier-video-embed { width: 100%; }
-}
-</style><style>
-/* Match Gamma: both cards in each two-column pair share one height. */
-#main .project-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 22px !important;
-  align-items: stretch !important;
-}
-#main .project-grid > .project-panel {
-  box-sizing: border-box;
-  min-width: 0;
-  height: 100%;
-  align-self: stretch;
-}
-@media (max-width: 700px) {
-  #main .project-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 18px !important;
-  }
-}
-/* Maintain video proportions and avoid oversizing the cards. */
-#main .carrier-video-embed {
-  max-width: 620px;
-  width: 96%;
-  aspect-ratio: 16 / 9;
-}
-</style><style>
-/* Compact network diagram for a better-balanced lower card row. */
-#main .carrier-figure:has(img[src="carrier-ethernet-network.png"]) {
-  width: min(78%, 460px) !important;
-  max-width: 460px !important;
-  margin: 14px auto 18px !important;
-}
-/* Image dimensions and cards remain unchanged; floating hover viewer replaces scale. */
-#main .carrier-figure {position:relative}
-#main .carrier-figure img {cursor:zoom-in}
-#main .carrier-figure a:hover img,
-#main .carrier-figure a:focus-visible img {transform:none!important;box-shadow:none!important}
-@media(max-width:650px){
-  #main .carrier-figure:has(img[src="carrier-ethernet-network.png"]){
-    width:94%!important;max-width:none!important;
-  }
-}
-.carrier-hover-preview {
-  position:fixed;
-  z-index:1200;
-  pointer-events:none;
-  display:flex;
-  opacity:0;
-  visibility:hidden;
-  transform:translateY(7px);
-  transition:opacity 260ms ease, transform 260ms ease, visibility 260ms ease;
-  box-sizing:border-box;
-  padding:7px;
-  background:#151515;
-  border:1px solid #777;
-  border-radius:10px;
-  box-shadow:0 12px 38px rgba(0,0,0,.8);
-  align-items:center;
-  justify-content:center;
-}
-.carrier-hover-preview.is-visible {
-  opacity:1;
-  visibility:visible;
-  transform:translateY(0);
-}
-@media(prefers-reduced-motion:reduce){
-  .carrier-hover-preview{transition:none;}
-}
-.carrier-hover-preview img {
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  border-radius:5px;
-}
-@media(hover:none),(pointer:coarse){.carrier-hover-preview{display:none!important}}
-#main .carrier-hover-banner {
-  margin:18px auto 4px;
-  width:100%;
-  max-width:100%;
-  text-align:center;
-}
-#main .carrier-hover-banner img {
-  display:block;
-  width:100%;
-  height:auto;
-  border-radius:12px;
-}
-</style>
-<style>
-/* Carrier project final summary: one bordered table-like card. */
-#main .carrier-summary-card {
-  display: block !important;
-  width: 100%;
-  max-width: none;
-  padding: 0 !important;
-  margin: 32px 0 30px !important;
-  border: 1px solid #64656b !important;
-  border-radius: 9px !important;
-  overflow: hidden;
-  background: #050505 !important;
-  box-sizing: border-box;
-}
-#main .carrier-summary-header {
-  height: 76px;
-  background: #3b3b3f;
-  border-bottom: 1px solid #57575b;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-#main .carrier-summary-header img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-  border-radius: 7px;
-}
-#main .carrier-summary-body {
-  padding: 24px 28px 28px;
-}
-#main .carrier-summary-body section {
-  display: block !important;
-  margin: 0 0 20px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  text-align: left !important;
-}
-#main .carrier-summary-body section:last-child { margin-bottom: 0 !important; }
-#main .carrier-summary-body section h2 {
-  text-align: left !important;
-  margin: 0 0 16px !important;
-  color: #91c5ff;
-  font-size: clamp(1.3rem, 2vw, 1.75rem);
-  line-height: 1.25;
-  font-weight: 400;
-}
-#main .carrier-summary-body section p {
-  text-align: justify !important;
-  text-justify: inter-word;
-  line-height: 1.65;
-  margin: 0 0 14px;
-}
-#main .carrier-summary-body .tags {
-  display: flex !important;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 9px !important;
-  list-style: none;
-  margin: 8px 0 16px !important;
-  padding: 0 !important;
-}
-#main .carrier-summary-body .tags li {
-  display: inline-block !important;
-  border: 1px solid #66676e !important;
-  border-radius: 5px !important;
-  padding: 9px 13px !important;
-  margin: 0 !important;
-  color: #f7f7f7;
-  background: transparent !important;
-  white-space: normal;
-  line-height: 1.25;
-}
-#main .carrier-tools-logos {
-  width: min(310px, 95%);
-  max-width: 100%;
-  margin: 14px auto 0;
-  text-align: center;
-}
-#main .carrier-tools-logos img {
-  width: 100%; height: auto;
-  display: block;
-  border-radius: 10px;
-  transition: transform .2s ease;
-}
-@media(hover:hover) and (pointer:fine){
-  #main .carrier-tools-logos a:hover img {transform:scale(1.07)}
-}
-@media(max-width:650px){
-  #main .carrier-summary-body {padding: 20px 18px 24px}
-  #main .carrier-summary-header {height: 64px}
-  #main .carrier-summary-body section p {hyphens:auto}
-}
-@media(prefers-reduced-motion:reduce){
- #main .carrier-tools-logos img {transition:none}
- #main .carrier-tools-logos a:hover img {transform:none}
-}
-
-/* Preserve justified prose; center only the Tools & Methods section. */
-#main .carrier-summary-body .tools h2 {text-align:center!important}
-#main .carrier-summary-body .tools .tags {justify-content:center!important}
-#main .carrier-summary-body .tools .tags li {text-align:center!important}
-/* The first section stays in its gray-header bordered card. */
-#main .carrier-hover-banner {margin: 0 auto 2px!important; padding:0!important}
-#main .carrier-hover-banner img {width:100%;height:auto;display:block}
-/* Remove excessive gaps around the illustration only. */
-#main .project-top {margin-bottom:10px!important;padding-bottom:0!important}
-#main .project-top .subtitle {margin-bottom:0!important}
-#main .project-grid {margin-top:12px!important}
-</style>
-<style>
-/* Consistent accessible navigation buttons; leaves project cards untouched. */
-#main .project-top .back.carrier-nav-button,
-#main .project-navigation a.carrier-nav-button {
-  display: inline-flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  text-align:center !important;
-  text-decoration:none !important;
-  background:#f4f4f4 !important;
-  color:#090909 !important;
-  border:1px solid #f4f4f4 !important;
-  border-radius:6px !important;
-  padding:12px 19px !important;
-  line-height:1.25 !important;
-  font-weight:650 !important;
-  min-height:46px !important;
-  box-sizing:border-box !important;
-  box-shadow:none !important;
-  transition:background .18s ease,transform .18s ease !important;
-}
-#main .project-top .back.carrier-nav-button {margin-bottom:24px !important;}
-#main .project-navigation a.carrier-nav-button:hover,
-#main .project-top .back.carrier-nav-button:hover {
-  background:#cfe5ff !important;
-  border-color:#cfe5ff !important;
-  transform:translateY(-2px);
-}
-#main .project-navigation a.carrier-nav-button:focus-visible,
-#main .project-top .back.carrier-nav-button:focus-visible {
-  outline:3px solid #90c5ff !important;
-  outline-offset:3px !important;
-}
-#main .project-navigation {display:flex !important;align-items:center !important;justify-content:space-between !important;gap:16px !important;}
-@media(max-width:600px) {
- #main .project-navigation {flex-wrap:wrap !important;justify-content:center !important;gap:10px !important;}
- #main .project-navigation a.carrier-nav-button {flex:1 1 145px !important;}
-}
-@media(prefers-reduced-motion:reduce) {
- #main .project-navigation a.carrier-nav-button,
- #main .project-top .back.carrier-nav-button {transition:none!important;}
-}
-</style>
-
-<style>
-/* Spacing adjustment only: description → Instructions → first card row. */
-#main .project-top {margin-bottom:0!important;padding-bottom:0!important;}
-#main .project-top .subtitle {margin-bottom:0!important;padding-bottom:0!important;}
-#main .carrier-hover-banner {margin:0 auto!important;padding:0!important;line-height:0!important;}
-#main .carrier-hover-banner img {display:block;width:100%;height:auto;}
-#main .project-grid {margin-top:18px!important;}
-</style>
-<style>
-/* Balanced breathing room around the Instructions illustration. */
-#main .project-top .subtitle { margin-bottom: 16px !important; }
-#main .carrier-hover-banner { margin: 0 auto 8px !important; }
-#main .project-grid { margin-top: 24px !important; }
-</style>
-<style>
-/* Separate, readable Plant Simulation tables stacked above the model. */
-#main .carrier-figure.carrier-plant-table {
-  width:96%; max-width:620px; margin:14px auto 17px;
-}
-#main .carrier-figure.carrier-plant-table img {
-  width:100%; max-height:none; height:auto; object-fit:contain;
-}
-#main .carrier-figure.carrier-plant-table + .carrier-figure.carrier-plant-table {
-  margin-top:0;
-}
-@media(max-width:650px){
-  #main .carrier-figure.carrier-plant-table {width:100%}
-}
-</style>
-<style id="carrier-ux-ui-enhancements">
-/* UX/UI enhancement layer — does not change original figure sizes or two-column grid. */
-:root {--ux-blue:#91c5ff;--ux-blue-strong:#59acff}
-#main .project-panel { transition:border-color 240ms ease,box-shadow 240ms ease; }
-@media (hover:hover) and (pointer:fine) {
- #main .project-panel:hover {border-color:rgba(127,190,255,.78)!important;box-shadow:0 0 0 1px rgba(127,190,255,.15),0 0 24px rgba(60,144,240,.09)}
-}
-#main .project-panel :is(h2,h3) {scroll-margin-top:96px}
-#main section[id] {scroll-margin-top:96px}
-#main a:focus-visible,#main button:focus-visible {outline:3px solid var(--ux-blue)!important;outline-offset:4px}
-#main .carrier-figure a {cursor:zoom-in}
-/* Folded, fixed navigation never reserves or changes grid space. */
-.ux-section-nav {position:fixed;right:18px;bottom:20px;z-index:1000;font:500 14px/1.4 system-ui,Arial,sans-serif}
-.ux-section-trigger {background:#181b22;color:#eaf4ff;border:1px solid #6687a7;border-radius:999px;padding:11px 17px;cursor:pointer;box-shadow:0 4px 18px #000b;transition:background .2s,border-color .2s}
-.ux-section-trigger:hover {background:#24384e;border-color:var(--ux-blue)}
-.ux-section-menu {position:absolute;bottom:calc(100% + 10px);right:0;width:min(250px,calc(100vw - 32px));padding:8px;background:#13161d;border:1px solid #51667c;border-radius:12px;box-shadow:0 12px 35px #000d;max-height:min(360px,65vh);overflow-y:auto}
-.ux-section-menu[hidden] {display:none}
-.ux-section-menu a {display:block;padding:10px 12px;color:#e9f3ff;text-decoration:none;border-radius:7px}
-.ux-section-menu a:hover,.ux-section-menu a.active {background:#193754;color:#b9ddff}
-/* Entering viewport: opacity + subtle movement, never takes elements out of document flow */
-@media (prefers-reduced-motion:no-preference) {
- #main .project-panel.ux-reveal-pending,#main .carrier-summary-card.ux-reveal-pending {opacity:0;transform:translateY(11px)}
- #main .project-panel.ux-revealed,#main .carrier-summary-card.ux-revealed {opacity:1;transform:translateY(0);transition:opacity .48s ease,transform .48s ease,border-color .24s ease,box-shadow .24s ease}
-}
-/* Image inspector supports hover and click-to-pin; retains source-side vs opposite-side behavior. */
-.carrier-hover-preview.ux-pinned {pointer-events:auto;z-index:1500;box-shadow:0 14px 42px #000e;border-color:#8fc2ff}
-.carrier-hover-preview .ux-preview-tools {position:absolute;top:10px;right:10px;display:none;gap:7px;z-index:2}
-.carrier-hover-preview.ux-pinned .ux-preview-tools {display:flex}
-.carrier-hover-preview .ux-preview-tools a,.carrier-hover-preview .ux-preview-tools button {border:1px solid #789bb8;border-radius:7px;padding:7px 10px;line-height:1.1;background:#101c2a;color:#fff;font:600 12px Arial,sans-serif;text-decoration:none;cursor:pointer}
-.carrier-hover-preview.ux-pinned img {max-width:100%;max-height:100%;object-fit:contain}
-.carrier-hover-preview .ux-pin-note {position:absolute;bottom:9px;left:12px;right:12px;display:none;text-align:center;color:#dbeaff;font:12px system-ui;pointer-events:none;text-shadow:0 1px 4px #000}
-.carrier-hover-preview.ux-pinned .ux-pin-note {display:block}
-@media(max-width:760px){
- .ux-section-nav {right:12px;bottom:12px}
-}
-
-@media(prefers-reduced-motion:reduce){
- #main .project-panel,.ux-section-trigger,.carrier-hover-preview {transition:none!important}
- #main .project-panel.ux-reveal-pending,#main .carrier-summary-card.ux-reveal-pending {opacity:1!important;transform:none!important}
-}
-</style>
-<style id="carrier-cinematic-design">
-/* Cinematic visual-first UX: does not resize technical images in the project sections. */
-#main .cinematic-review{--cin-blue:#7ab9ff;position:relative;isolation:isolate;margin:19px 0 32px;max-width:100%;font-family:inherit}
-#main .cinematic-stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 28%,rgba(39,84,142,.22),transparent 54%),linear-gradient(145deg,#0b111b,#050608 82%);border:1px solid #415570;border-radius:17px;aspect-ratio:2.13;min-height:355px;box-shadow:0 15px 55px rgba(0,0,0,.32),inset 0 1px 0 rgba(160,205,255,.12)}
-#main .cinematic-stage::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(90deg,transparent 10%,rgba(113,173,255,.035) 55%,transparent 100%);z-index:3}
-#main .cinematic-slide{position:absolute;inset:0;visibility:hidden;opacity:0;pointer-events:none;transform:translateX(42px) scale(.975);filter:blur(7px);transition:opacity 720ms cubic-bezier(.22,1,.36,1),transform 850ms cubic-bezier(.22,1,.36,1),filter 650ms ease,visibility 720ms}
-#main .cinematic-slide.is-current{visibility:visible;opacity:1;transform:translateX(0) scale(1);filter:blur(0);pointer-events:auto;z-index:1}
-#main .cinematic-scene{position:absolute;inset:0;overflow:hidden}
-#main .cinematic-art{position:absolute;border:1px solid rgba(137,180,238,.30);border-radius:12px;background:linear-gradient(145deg,#101a28,#080c12);overflow:hidden;box-shadow:0 14px 38px #0009;transform:translateY(25px) scale(.975);opacity:0;transition:transform 900ms cubic-bezier(.16,1,.3,1),opacity 800ms ease,box-shadow 300ms ease;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}
-#main .cinematic-slide.is-current .cinematic-art{transform:translateY(0) scale(1);opacity:1}
-#main .cinematic-art:nth-of-type(2){transition-delay:100ms}
-#main .cinematic-art:nth-of-type(3){transition-delay:170ms}
-#main .cinematic-art:nth-of-type(4){transition-delay:230ms}
-#main .cinematic-art img{width:100%;height:100%;max-height:none;object-fit:contain;display:block;border-radius:6px;transition:transform 650ms cubic-bezier(.16,1,.3,1)}
-@media(hover:hover){#main .cinematic-art:hover{box-shadow:0 18px 42px #000c,0 0 0 1px rgba(137,190,255,.55);z-index:2}#main .cinematic-art:hover img{transform:scale(1.045)}}
-/* Frames stagger the project photography into a deliberately composed gallery. */
-#main .manual-main{inset:7% auto 7% 9%;width:45%}
-#main .manual-tray{inset:15% 11% 15% auto;width:31%}
-#main .deco-manual{position:absolute;left:56%;top:13%;bottom:13%;width:1px;background:linear-gradient(transparent,#679fc9 50%,transparent);opacity:.45}
-#main .solution-robot{inset:8% auto 8% 8%;width:23%}
-#main .solution-fixture{inset:9% auto 9% 34%;width:31%}
-#main .solution-gripper{inset:9% 8% auto auto;width:24%;height:40%}
-#main .solution-vision{inset:auto 8% 9% auto;width:24%;height:40%}
-#main .simulation-flow{inset:8% 8% auto 8%;height:37%}
-#main .simulation-life{inset:49% auto auto 8%;width:40%;height:20%}
-#main .simulation-throughput{inset:auto auto 8% 8%;width:40%;height:20%}
-#main .simulation-sequence{inset:49% 8% 8% auto;width:40%}
-#main .cinematic-arrow{position:absolute;z-index:5;top:50%;transform:translateY(-50%);border:1px solid rgba(152,193,247,.54);border-radius:50%;height:46px;width:46px;display:grid;place-items:center;background:rgba(8,17,29,.80);color:#f0f6ff;cursor:pointer;backdrop-filter:blur(9px);transition:background .2s ease,border-color .2s ease,transform .2s ease;box-shadow:0 4px 16px rgba(0,0,0,.35)}
-#main .cinematic-arrow:hover{background:rgba(43,93,143,.95);border-color:#a0ceff;transform:translateY(-50%) scale(1.07)}
-#main .cinematic-arrow svg{height:22px;width:22px}
-#main .cinematic-back{left:13px}
-#main .cinematic-next{right:13px}
-#main .cinematic-progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(104,162,223,.12);z-index:6}
-#main .cinematic-progress span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#3a88dd,#b8dfff);box-shadow:0 0 12px #76b5ff66}
-#main .cinematic-thumbnails{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 2px 2px}
-#main .cinematic-thumb{position:relative;display:flex;align-items:center;justify-content:center;height:65px;width:106px;padding:5px;background:#10151e;border:1px solid #384c63;border-radius:9px;overflow:hidden;cursor:pointer;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-#main .cinematic-thumb img{height:100%;width:100%;object-fit:contain;filter:saturate(.7) brightness(.8);transition:filter .25s ease}
-#main .cinematic-thumb:hover,#main .cinematic-thumb.is-current{transform:translateY(-2px);border-color:#84c3ff;box-shadow:0 6px 18px #0008}
-#main .cinematic-thumb:hover img,#main .cinematic-thumb.is-current img{filter:none}
-#main .cinematic-thumb-active{position:absolute;bottom:0;left:0;right:0;height:2px;background:#7abaff;opacity:0}
-#main .cinematic-thumb.is-current .cinematic-thumb-active{opacity:1}
-#main .cinematic-play-toggle{height:38px;width:38px;border:1px solid #405670;border-radius:50%;display:grid;place-items:center;background:#121c28;color:#c6e1ff;cursor:pointer;margin-left:6px}
-#main .cinematic-play-toggle svg{width:16px;height:16px}
-#main .cinematic-play-toggle .cinematic-play{display:none}
-#main .cinematic-play-toggle[aria-pressed=true] .cinematic-pause{display:none}
-#main .cinematic-play-toggle[aria-pressed=true] .cinematic-play{display:block}
-/* Preserve original card geometry; improve surface quality, heading spacing, navigation. */
-#main .project-panel{border-radius:12px!important;background:linear-gradient(180deg,rgba(13,17,23,.40),rgba(5,6,8,.55))!important;transition:border-color .26s ease,box-shadow .26s ease}
-#main .project-panel section+section{margin-top:29px}
-#main .project-panel h2{letter-spacing:.012em}
-#main .carrier-summary-card{box-shadow:0 14px 38px #0006}
-#main .project-top h1{letter-spacing:-.024em!important}
-#main .project-navigation a{transition:background .22s ease,transform .22s ease}
-@media(max-width:850px){#main .cinematic-stage{aspect-ratio:1.5;min-height:340px}#main .manual-main{width:47%;left:7%}#main .manual-tray{width:34%;right:8%}#main .solution-robot{left:7%}#main .solution-fixture{left:33%}#main .solution-gripper,#main .solution-vision{right:6%}}
-@media(max-width:600px){#main .cinematic-review{margin:14px 0 22px}#main .cinematic-stage{aspect-ratio:1.12;min-height:310px;border-radius:11px}#main .cinematic-arrow{width:35px;height:35px}#main .cinematic-arrow svg{height:18px;width:18px}#main .cinematic-back{left:6px}#main .cinematic-next{right:6px}#main .manual-main{left:8%;top:8%;width:48%;bottom:8%}#main .manual-tray{right:8%;top:17%;width:33%;bottom:17%}#main .solution-robot{left:8%;top:8%;bottom:8%;width:31%}#main .solution-fixture{left:43%;top:8%;bottom:8%;width:31%}#main .solution-gripper,#main .solution-vision{right:4%;width:20%;height:38%}#main .simulation-flow{left:8%;right:8%;height:30%}#main .simulation-life{top:43%;width:40%;height:20%}#main .simulation-throughput{bottom:8%;width:40%;height:20%}#main .simulation-sequence{top:43%;bottom:8%;width:40%}#main .cinematic-thumb{width:78px;height:53px}#main .cinematic-thumbnails{gap:8px}#main .cinematic-art{padding:4px;border-radius:7px}#main .project-panel section+section{margin-top:22px}}
-@media(prefers-reduced-motion:reduce){#main .cinematic-slide,#main .cinematic-art,#main .cinematic-art img,#main .cinematic-thumb{transition:none!important;animation:none!important}#main .cinematic-progress{display:none}}
-</style>
-
-<style id="carrier-parallax-design">
-/* Parallax motion layer for the cinematic review and a more premium motion feel. */
-#main .cinematic-stage{perspective:1600px;transform-style:preserve-3d;overflow:hidden}
-#main .cinematic-stage::before{content:"";position:absolute;inset:-18%;pointer-events:none;z-index:0;background:radial-gradient(circle at var(--mx,50%) var(--my,40%),rgba(95,165,255,.14),transparent 28%),radial-gradient(circle at calc(100% - var(--mx,50%)) calc(100% - var(--my,40%)),rgba(69,122,201,.10),transparent 34%);opacity:.9;transition:opacity .35s ease,transform .45s ease}
-#main .cinematic-scene{transform-style:preserve-3d}
-#main .cinematic-slide{will-change:opacity,transform,filter}
-#main .cinematic-art{will-change:transform,opacity;backface-visibility:hidden;transform-origin:center center}
-#main .cinematic-art img{will-change:transform;backface-visibility:hidden}
-#main .cinematic-slide.is-current .cinematic-art{animation:carrierFloatIn 950ms cubic-bezier(.18,.88,.24,1) both}
-#main .cinematic-slide.is-current .cinematic-art:nth-of-type(2){animation-delay:110ms}
-#main .cinematic-slide.is-current .cinematic-art:nth-of-type(3){animation-delay:180ms}
-#main .cinematic-slide.is-current .cinematic-art:nth-of-type(4){animation-delay:250ms}
-@keyframes carrierFloatIn{from{opacity:0;transform:translate3d(0,34px,0) scale(.965)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
-#main .cinematic-stage:hover .cinematic-arrow{box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 0 1px rgba(125,188,255,.22)}
-#main .carrier-hover-banner{margin-top:22px;margin-bottom:14px;transform:translateZ(0)}
-#main .carrier-hover-banner img{transition:transform .7s cubic-bezier(.16,1,.3,1),box-shadow .35s ease;box-shadow:0 8px 28px rgba(0,0,0,.22)}
-@media(hover:hover){#main .carrier-hover-banner:hover img{transform:translateY(-2px) scale(1.01);box-shadow:0 16px 34px rgba(0,0,0,.3)}}
-#main .project-panel,#main .carrier-summary-card{transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .32s ease,border-color .28s ease}
-#main .project-panel.ux-revealed,#main .carrier-summary-card.ux-revealed{transform:translateY(0)}
-#main .project-panel.ux-reveal-pending,#main .carrier-summary-card.ux-reveal-pending{transform:translateY(18px)}
-@media(prefers-reduced-motion:reduce){#main .cinematic-stage::before,#main .carrier-hover-banner img,#main .project-panel,#main .carrier-summary-card{transition:none!important}#main .cinematic-slide.is-current .cinematic-art{animation:none!important}}
-</style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Carrier SUMCHX-400 tray assembly automation case study by Luciana Rios Cruz. Robotic cell design, virtual validation and feasibility.">
+<title>Carrier SUMCHX-400 | Luciana Rios Cruz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="carrier-redesign.css?v=carrier-archive-return">
+<script defer src="carrier-redesign.js?v=carrier-flowchart-horizontal"></script>
+<link rel="stylesheet" href="editorial.css"><link rel="stylesheet" href="carrier-exhibition.css?v=carrier-flowchart-horizontal">
+<script defer src="carrier-environment.js?v=carrier-archive-return"></script><link rel="stylesheet" href="full-case-theme.css?v=viewport-composition">
 </head>
-<body>
+<body class="full-case"><canvas class="carrier-environment" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><nav aria-label="Main navigation" class="wrap"><a class="brand" href="index.html">Luciana Rios Cruz</a><div class="nav-links"><a href="index.html#about">About</a><a href="index.html#projects">Projects</a><a href="background.html">Background</a><a href="index.html#contact">Contact</a></div></nav></header>
-<main class="wrap" id="main">
-<nav class="ux-section-nav" aria-label="Carrier sections">
-  <button class="ux-section-trigger" aria-expanded="false" aria-controls="ux-sections-menu" type="button"><span aria-hidden="true">☰</span> Sections</button>
-  <div class="ux-section-menu" id="ux-sections-menu" hidden>
-    <a href="#project-review">Project review</a>
-    <a href="#project-overview">Technical overview</a>
-    <a href="#proposed-robotic-cell">Robotic cell</a>
-    <a href="#production-modeling-plant-simulation">Plant Simulation</a>
-    <a href="#industrial-communication-concept">Communication</a>
-    <a href="#economic-feasibility">Economic feasibility</a>
-    <a href="#my-contribution">My contribution</a>
+<header class="site-head">
+  <div class="shell head-inner">
+    <a class="identity" href="index.html"><span aria-hidden="true" class="identity-mark">LR</span><span>Luciana Rios Cruz<small>Mechatronics engineering</small></span></a>
+    <a class="head-link" href="#contribution">My contribution <span aria-hidden="true">↘</span></a>
   </div>
-</nav>
+</header>
+<nav class="full-case-return shell" aria-label="Return to portfolio"><a href="anatomy-review/index.html?project=carrier">&#8592; Back to Project Preview</a><a class="archive-return" href="index.html#projects"><span aria-hidden="true">←</span> Back to Project Archive</a></nav>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="title"><div class="shell hero-grid">
+<div class="hero-copy"><div class="hero-heading"><p class="eyebrow">Project 01 · Manufacturing automation</p><h1 id="title">Manufacturing Automation <em>Carrier SUMCHX-400</em></h1></div><p class="dek">An academic automation proposal for a Carrier heating-system tray subassembly, integrating two UR5e robots, conveyor transfer, fixture-based handling, and a proposed Cognex inspection checkpoint.</p><p class="context">Tecnológico de Monterrey · March–June 2026<br>Developed and evaluated in simulation.</p></div>
+<figure class="hero-art"><div class="hero-player" data-hero-video><div class="hero-playback"><img src="anatomy-review/carrier-film.jpg" width="1280" height="720" fetchpriority="high" alt="Original Process Simulate overview with both UR5e robots and U-shaped conveyor"></div><div class="hero-video-controls"><button type="button" data-hero-play>Play recording</button><a href="https://www.youtube.com/watch?v=rNXQirdwtNo">Watch original ↗</a></div><p class="hero-video-status" aria-live="polite">Original Siemens Process Simulate recording</p></div><figcaption class="hero-recording-caption">Original simulation · proposed cell</figcaption></figure>
+</div></section>
 
-<div class="project-top"><a class="back carrier-nav-button" href="index.html#projects">Back to all projects</a><h1>Manufacturing Automation — Carrier SUMCHX-400</h1><p class="meta">Academic Team Project | Tecnológico de Monterrey | March–June 2026</p><p class="subtitle">Robotic cell design, manufacturing simulation, and feasibility analysis for a tray subassembly process.</p>
-<figure class="carrier-hover-banner">
-  <img src="carrier-hover-instruction.png"
-       alt="Instructions: Move the cursor into the images to have a better look of them. A smaller Carrier tray assembly image becomes a larger preview."
-       loading="eager">
-</figure></div>
-<section class="cinematic-review" id="project-review" aria-label="Interactive visual gallery of the Carrier automation project">
-  <div class="cinematic-stage" aria-roledescription="carousel" aria-label="Project image gallery" tabindex="0">
-    <div class="cinematic-slide is-current" data-scene="0" aria-roledescription="slide" aria-label="1 of 3: Manual assembly and tray components">
-      <div class="cinematic-scene scene-manual">
-        <div class="cinematic-art manual-main"><img src="carrier-manual-station.png" alt="Operator handling parts at the original manual tray station" loading="eager"></div>
-        <div class="cinematic-art manual-tray"><img src="carrier-tray-assembly.png" alt="Carrier tray subassembly studied for automation" loading="eager"></div>
-        <div class="cinematic-decoration deco-manual" aria-hidden="true"></div>
-      </div>
+<section class="chapter shell" id="baseline" aria-labelledby="baseline-title">
+  <header class="chapter-heading">
+    <p class="eyebrow">01 / Manual baseline</p>
+    <h2 id="baseline-title">One station, repeated handling</h2>
+    <p>Operators positioned tray components before inspection and transfer. We studied how to make placement more repeatable at this single assembly station.</p>
+  </header>
+  <div class="baseline-story" data-baseline>
+    <div class="baseline-stages">
+      <article data-baseline-stage><figure class="artifact">
+  <a href="carrier-manual-station.png" class="image-link" data-gallery aria-label="Enlarge Manual assembly station"><img src="carrier-manual-station.png" width="571" height="633" alt="Simulated manual station with an operator positioning parts" loading="lazy" decoding="async"><span class="expand" aria-hidden="true">↗</span></a>
+  <figcaption>Manual assembly station</figcaption>
+</figure><div class="baseline-readout"><span class="eyebrow">Manual handling</span><h3>Repeated positioning at one station</h3><p>The operator locates the tray components by hand before inspection and transfer.</p><strong>1 <small>manual station</small></strong></div></article>
+      <article data-baseline-stage><figure class="artifact">
+  <a href="carrier-tray-assembly.png" class="image-link" data-gallery aria-label="Enlarge SUMCHX-400 tray subassembly"><img src="carrier-tray-assembly.png" width="511" height="565" alt="Tray subassembly with metal housing and copper tubing" loading="lazy" decoding="async"><span class="expand" aria-hidden="true">↗</span></a>
+  <figcaption>SUMCHX-400 tray subassembly</figcaption>
+</figure><div class="baseline-readout"><span class="eyebrow">Tray subassembly</span><h3>What the operator handles</h3><p>The project focused on positioning components of the SUMCHX-400 heating-system tray subassembly.</p><strong>SUMCHX-400</strong></div></article>
+      <article data-baseline-stage><div class="cycle-visual"><strong>21<span> s</span></strong><span class="cycle-track"></span><span>Manual reference per part</span></div><div class="baseline-readout"><span class="eyebrow">Reference cycle</span><h3>Approximately 171 parts per hour</h3><p>The hourly reference is calculated as 3,600 seconds divided by the measured 21-second cycle.</p><strong>≈171 <small>parts/hour</small></strong></div></article>
+      <article data-baseline-stage><div class="baseline-comparison"><p class="eyebrow">Hourly output comparison</p><div><span>Manual reference</span><strong>≈171</strong><i style="--output:26.6%"></i><small>21 s per part</small></div><div><span>Proposed two-robot cell</span><strong>643</strong><i style="--output:100%"></i><small>5.6 s per part</small></div></div><div class="baseline-readout"><span class="eyebrow">Simulated comparison</span><h3>Two UR5e stations</h3><p>The proposed cell loads and transfers a fixture, checks component placement and adds heat shields. Plant Simulation produced 643 parts in one modeled hour.</p><strong>≈3.75× <small>reference output</small></strong><a href="#validation">Explore the simulation evidence ↓</a></div></article>
     </div>
-    <div class="cinematic-slide" data-scene="1" aria-roledescription="slide" aria-label="2 of 3: Robots, fixtures, vision and handling design" aria-hidden="true" inert>
-      <div class="cinematic-scene scene-solution">
-        <div class="cinematic-art solution-robot"><img src="carrier-ur5e.png" alt="UR5e collaborative robot proposed for the cell" loading="lazy"></div>
-        <div class="cinematic-art solution-fixture"><img src="carrier-fixture-model.png" alt="CAD model of the positioning fixture" loading="lazy"></div>
-        <div class="cinematic-art solution-gripper"><img src="carrier-robot-gripper.png" alt="Robot gripper and handling tool concept" loading="lazy"></div>
-        <div class="cinematic-art solution-vision"><img src="carrier-vision-checkpoint.png" alt="Machine vision checkpoint model" loading="lazy"></div>
-      </div>
-    </div>
-    <div class="cinematic-slide" data-scene="2" aria-roledescription="slide" aria-label="3 of 3: Production model and simulation output" aria-hidden="true" inert>
-      <div class="cinematic-scene scene-simulation">
-        <div class="cinematic-art simulation-flow"><img src="carrier-plant-simulation-flow.png" alt="Plant Simulation layout and modeled sequence" loading="lazy"></div>
-        <div class="cinematic-art simulation-life"><img src="carrier-plant-lifetime.png" alt="Simulation result table showing life time" loading="lazy"></div>
-        <div class="cinematic-art simulation-throughput"><img src="carrier-plant-exit-throughput.png" alt="Simulation result table showing exit time and throughput" loading="lazy"></div>
-        <div class="cinematic-art simulation-sequence"><img src="carrier-sequence-editor.png" alt="Siemens Process Simulate robotic sequence timeline" loading="lazy"></div>
-      </div>
-    </div>
-    <button class="cinematic-arrow cinematic-back" type="button" aria-label="Previous images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
-    <button class="cinematic-arrow cinematic-next" type="button" aria-label="Next images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
-    <div class="cinematic-progress" aria-hidden="true"><span></span></div>
-  </div>
-  <div class="cinematic-thumbnails" aria-label="Choose image gallery section">
-    <button class="cinematic-thumb is-current" type="button" data-go="0" aria-label="Show original manual station" aria-current="true"><img src="carrier-manual-station.png" alt=""><span class="cinematic-thumb-active" aria-hidden="true"></span></button>
-    <button class="cinematic-thumb" type="button" data-go="1" aria-label="Show proposed robotic automation" aria-current="false"><img src="carrier-fixture-model.png" alt=""><span class="cinematic-thumb-active" aria-hidden="true"></span></button>
-    <button class="cinematic-thumb" type="button" data-go="2" aria-label="Show simulation output" aria-current="false"><img src="carrier-plant-simulation-flow.png" alt=""><span class="cinematic-thumb-active" aria-hidden="true"></span></button>
-    <button class="cinematic-play-toggle" type="button" aria-label="Pause gallery animation" aria-pressed="false"><svg class="cinematic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="cinematic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg></button>
+    <div class="story-controls" aria-label="Manual baseline stages"><button type="button">Manual handling</button><button type="button">Tray subassembly</button><button type="button">Reference cycle</button><button type="button">Compare output</button></div>
   </div>
 </section>
-<div class="project-grid">
-<div class="project-panel">
-<section id="project-overview"><h2>PROJECT OVERVIEW</h2><p>The project focused on one assembly station, not an entire factory. We studied how to automate the movement and positioning of tray components, transfer them between stations, and check each assembly before it moves onward. Our proposal combined robots, a conveyor, camera-based inspection planning, and virtual production models.</p><figure class="carrier-figure"><a href="carrier-tray-assembly.png" rel="noopener noreferrer" target="_blank"><img alt="SUMCHX-400 tray subassembly reference" decoding="async" loading="lazy" src="carrier-tray-assembly.png"/></a></figure></section>
-<section id="the-engineering-challenge"><h2>THE ENGINEERING CHALLENGE</h2><p>The existing station depended on repetitive manual handling. Components had to be positioned consistently before inspection and transfer. We wanted to reduce these repeated operations while preserving reliable placement. The reference cycle took 21 seconds per part, equivalent to approximately 171 parts per hour when calculated as a continuous rate.</p><figure class="carrier-figure"><a href="carrier-manual-station.png" rel="noopener noreferrer" target="_blank"><img alt="Operator handling components at the tray assembly station in the simulation" decoding="async" loading="lazy" src="carrier-manual-station.png"/></a></figure></section>
-<section id="proposed-robotic-cell"><h2>PROPOSED ROBOTIC CELL</h2><p>The proposed cell combined a U-shaped conveyor, two UR5e collaborative robots, dedicated fixtures (holders that keep parts in the correct position) carrying three T-shaped tray components, and Cognex In-Sight 2800 cameras for proposed inspections. The operating sequence was:</p>
-<ol class="robotic-sequence"><li><u><strong>Loading:</strong></u> The first robot places three T-shaped components into a dedicated fixture.</li><li><u><strong>Fixture transfer:</strong></u> Once loaded, the robot transfers the fixture onto the conveyor.</li><li><u><strong>Position verification:</strong></u> The conveyor moves the fixture through a proposed vision checkpoint to verify component orientation and positioning.</li><li><u><strong>Heat shield placement:</strong></u> The second robot picks and places a heat shield onto each T-shaped component.</li><li><u><strong>Final inspection and transfer:</strong></u> The proposed inspection stage checks the completed assemblies before they move to the downstream station or work-in-progress area.</li></ol>
-<p>This sequence was intended to make handling and placement more repeatable while reducing the manual work required at the station.</p><figure class="carrier-figure"><a href="carrier-process-flowchart.png" rel="noopener noreferrer" target="_blank"><img alt="Proposed sequence from loading and inspection through tray release" decoding="async" loading="lazy" src="carrier-process-flowchart.png"/></a></figure></section>
-</div>
-<div class="project-panel">
-<section id="fixture-and-gripper-concept"><h2>FIXTURE AND GRIPPER CONCEPT</h2><p>Designed around poka-yoke principles, the fixtures located three components consistently. The gripper concept addressed handling requirements for components, fixtures, and heat shields. Together, the fixture and gripping concepts addressed how parts would be located, held, and transferred throughout the cell.</p><figure class="carrier-figure"><a href="carrier-fixture-drawing.png" rel="noopener noreferrer" target="_blank"><img alt="Dimensional drawing of the fixture design" decoding="async" loading="lazy" src="carrier-fixture-drawing.png"/></a></figure><figure class="carrier-figure"><a href="carrier-fixture-model.png" rel="noopener noreferrer" target="_blank"><img alt="CAD model of a three-component positioning fixture" decoding="async" loading="lazy" src="carrier-fixture-model.png"/></a></figure><figure class="carrier-figure"><a href="carrier-robot-gripper.png" rel="noopener noreferrer" target="_blank"><img alt="Gripper design attached to a collaborative robot" decoding="async" loading="lazy" src="carrier-robot-gripper.png"/></a></figure></section>
-<section id="robot-selection"><h2>ROBOT SELECTION</h2><p>Selected the UR5e using its 5 kg payload, 850 mm reach, and ±0.03 mm specified repeatability to assess suitability for handling and placement within the proposed layout.</p><figure class="carrier-figure"><a href="carrier-ur5e.png" rel="noopener noreferrer" target="_blank"><img alt="UR5e collaborative robot used in the proposed cell" decoding="async" loading="lazy" src="carrier-ur5e.png"/></a></figure><figure class="carrier-figure"><a href="carrier-ur5e-specifications.png" rel="noopener noreferrer" target="_blank"><img alt="Table of UR5e technical specifications and selection rationale" decoding="async" loading="lazy" src="carrier-ur5e-specifications.png"/></a></figure></section>
-<section id="production-modeling-plant-simulation"><h2>PRODUCTION MODELING — PLANT SIMULATION</h2><p>Compared the baseline process with the proposed model incorporating material buffers, assembly, inspection, and WIP transfer. The configured model used 5.6 seconds per part and produced 643 parts in a one-hour simulation, approximately 3.75× the baseline output. These were simulation results.</p><figure class="carrier-figure carrier-plant-table"><a href="carrier-plant-lifetime.png" rel="noopener noreferrer" target="_blank"><img alt="Plant Simulation Life Time results: Ensemble_Completo mean 2.2 seconds" decoding="async" loading="lazy" src="carrier-plant-lifetime.png"/></a></figure><figure class="carrier-figure carrier-plant-table"><a href="carrier-plant-exit-throughput.png" rel="noopener noreferrer" target="_blank"><img alt="Plant Simulation Exit Time and Throughput results: 5.6 seconds per piece and 643 units per hour" decoding="async" loading="lazy" src="carrier-plant-exit-throughput.png"/></a></figure><figure class="carrier-figure"><a href="carrier-plant-simulation-flow.png" rel="noopener noreferrer" target="_blank"><img alt="Plant Simulation production flow model with sources buffers assembly and inspection" decoding="async" loading="lazy" src="carrier-plant-simulation-flow.png"/></a></figure></section>
-</div>
-<div class="project-panel">
-<section id="proposed-machine-vision"><h2>PROPOSED MACHINE VISION</h2><p>Proposed Cognex In-Sight 2800 inspections for component presence, orientation, heat shield placement, and alignment, with failed checks triggering rejection, rework, or operator intervention.</p><figure class="carrier-figure"><a href="carrier-cognex-camera.png" rel="noopener noreferrer" target="_blank"><img alt="Cognex In-Sight 2800 industrial camera" decoding="async" loading="lazy" src="carrier-cognex-camera.png"/></a></figure><figure class="carrier-figure"><a href="carrier-vision-checkpoint.png" rel="noopener noreferrer" target="_blank"><img alt="Simulated camera checkpoint for tray orientation and presence" decoding="async" loading="lazy" src="carrier-vision-checkpoint.png"/></a></figure></section>
-<section id="industrial-communication-concept"><h2>INDUSTRIAL COMMUNICATION CONCEPT</h2><p>Proposed an EtherNet/IP network connecting a CompactLogix L32E controller with the UR5e robots, Cognex vision system, and 1734-AENTR remote I/O to coordinate cell operations and inspection signals.</p><figure class="carrier-figure"><a href="carrier-ethernet-network.png" rel="noopener noreferrer" target="_blank"><img alt="Proposed EtherNet/IP architecture connecting robot controllers, cameras, PLC and I/O" decoding="async" loading="lazy" src="carrier-ethernet-network.png"/></a></figure></section>
-</div>
-<div class="project-panel">
-<section id="economic-feasibility"><h2>ECONOMIC FEASIBILITY</h2><p>The financial model projected a 1.4-year payback period and 256.8% five-year ROI, based on estimated investment, labor and rework savings, maintenance, and energy costs. These figures were projections under the proposal’s assumptions.</p><figure class="carrier-figure"><a href="carrier-cash-flow.png" rel="noopener noreferrer" target="_blank"><img alt="Estimated cash flow in Mexican pesos for the automation proposal" decoding="async" loading="lazy" src="carrier-cash-flow.png"/></a></figure><figure class="carrier-figure"><a href="carrier-financial-indicators.png" rel="noopener noreferrer" target="_blank"><img alt="Projected investment, cash flow, payback and five-year ROI" decoding="async" loading="lazy" src="carrier-financial-indicators.png"/></a></figure></section><section id="sequence-and-simulation"><h2>SEQUENCE AND SIMULATION</h2><figure class="carrier-figure"><a href="carrier-sequence-editor.png" rel="noopener noreferrer" target="_blank"><img alt="Siemens Process Simulate robot sequence editor timeline" decoding="async" loading="lazy" src="carrier-sequence-editor.png"/></a></figure><div class="carrier-video-embed"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="True" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/rNXQirdwtNo?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=rNXQirdwtNo&amp;playsinline=1&amp;rel=0" title="Carrier robotic cell sequence and simulation"></iframe></div></section>
-</div>
-</div>
-<div class="closing carrier-summary-card"><div class="carrier-summary-header"><img alt="" loading="lazy" src="carrier-tray-assembly.png"/></div>
+
+<section class="chapter shell" id="transition"><header class="chapter-heading"><p class="eyebrow">02 / Automation proposal</p><h2>From manual handling to two robot stations</h2></header><div class="sequence">
+<figure class="sequence-visual" data-phase="0"><svg class="cell-diagram" viewBox="0 0 720 375" role="img" aria-labelledby="diagram-title"><title id="diagram-title">Conceptual diagram of loading, conveyor transfer, proposed inspection, and shield placement</title>
+<defs><pattern id="floor-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#8995a8" opacity=".2"/></pattern></defs><rect width="720" height="375" fill="url(#floor-grid)"/>
+<path d="M225 274H555C645 274 645 108 555 108H225" class="belt-shell"/><path d="M225 274H555C645 274 645 108 555 108H225" class="belt-rollers"/><path class="transfer-signal" pathLength="1" d="M229 274H555C645 274 645 108 555 108H266" fill="none"/><path id="fixture-path" d="M229 274H555C645 274 645 108 555 108H266" fill="none"/>
+<g class="diagram-legends"><text x="35" y="351">UR5e 01 / Load</text><text x="36" y="36">UR5e 02 / Shields</text><text x="463" y="348">U-shaped conveyor</text><text x="438" y="44">Proposed Cognex</text></g>
+<g class="vision"><path d="M498 65L457 118H524Z"/><rect x="489" y="56" width="19" height="12" rx="2"/><path class="scan-beam" d="M476 105H518"/></g>
+<g class="fixture" transform="translate(229 274)"><rect x="-37" y="-20" width="74" height="40" rx="3"/>
+<g transform="translate(-22 0)"><rect class="fixture-slot" x="-8" y="-14" width="16" height="28" rx="2"/><path class="part" data-piece="0" d="M-3-11H3V5H7V10H-7V5H-3Z"/><path class="shield" data-shield="0" d="M-7-12H7V-7H-7Z"/></g>
+<g transform="translate(0 0)"><rect class="fixture-slot" x="-8" y="-14" width="16" height="28" rx="2"/><path class="part" data-piece="1" d="M-3-11H3V5H7V10H-7V5H-3Z"/><path class="shield" data-shield="1" d="M-7-12H7V-7H-7Z"/></g>
+<g transform="translate(22 0)"><rect class="fixture-slot" x="-8" y="-14" width="16" height="28" rx="2"/><path class="part" data-piece="2" d="M-3-11H3V5H7V10H-7V5H-3Z"/><path class="shield" data-shield="2" d="M-7-12H7V-7H-7Z"/></g></g>
+<g class="arm" data-arm="0"><circle cx="102" cy="312" r="23"/><path d="M102 312L146 275L190 297"/><circle cx="146" cy="275" r="9"/><circle cx="190" cy="297" r="6"/></g>
+<g class="arm" data-arm="1"><circle cx="102" cy="109" r="23"/><path d="M102 109L146 72L190 94"/><circle cx="146" cy="72" r="9"/><circle cx="190" cy="94" r="6"/></g>
+<text class="workflow-status" x="350" y="185" text-anchor="middle">Load components</text><rect class="carried-piece" width="11" height="12" rx="1"/></svg><figcaption><span>Conceptual sequence based on the proposed cell. <a href="#cell">View source CAD ↓</a></span> <button type="button" class="sequence-pause" aria-pressed="false">Pause</button><button type="button" class="sequence-replay">Replay sequence</button></figcaption></figure>
+<ol class="sequence-steps"><li><button type="button" data-phase-button="0" aria-pressed="true"><small>01</small><strong>Load Components</strong></button><p>UR5e 01 loads three inverted T-shaped components into the dedicated three-position fixture.</p></li>
+<li><button type="button" data-phase-button="1" aria-pressed="false"><small>02</small><strong>Transfer Fixture</strong></button><p>The first robot positions the loaded fixture on the U-shaped conveyor.</p></li>
+<li><button type="button" data-phase-button="2" aria-pressed="false"><small>03</small><strong>Inspect Components</strong></button><p>The proposed Cognex In-Sight 2800 checks presence, orientation, and positioning.</p></li>
+<li><button type="button" data-phase-button="3" aria-pressed="false"><small>04</small><strong>Place Heat Shields</strong></button><p>UR5e 02 places one heat shield on each component.</p></li>
+<li><button type="button" data-phase-button="4" aria-pressed="false"><small>05</small><strong>Complete Assembly</strong></button><p>The proposed final inspection determines release to downstream work or work in progress. Failed checks can trigger rework, rejection, or operator intervention.</p></li></ol></div></section>
+<section class="chapter chapter-surface" id="cell" aria-labelledby="cell-title">
+  <div class="shell">
+    <header class="chapter-heading">
+      <p class="eyebrow">03 / Cell design</p>
+      <h2 id="cell-title">Inside the robotic cell</h2>
+      <p>Two UR5e robots, a U-shaped conveyor, and a poka-yoke fixture for three components. Explore the original engineering evidence.</p>
+    </header>
+
+    <div class="cell-evidence">
 
 
+      <div class="artifact-grid" data-collection>
+        <figure class="artifact">
+  <a href="carrier-fixture-model.png" class="image-link" data-gallery aria-label="Enlarge Three-position fixture · CAD"><img src="carrier-fixture-model.png" width="868" height="913" alt="CAD render of a fixture with three upright components" loading="lazy" decoding="async"><span class="expand" aria-hidden="true">↗</span></a>
+  <figcaption>Three-position fixture · CAD</figcaption>
+</figure>
+<figure class="artifact">
+  <a href="carrier-robot-gripper.png" class="image-link" data-gallery aria-label="Enlarge End effector · CAD"><img src="carrier-robot-gripper.png" width="874" height="967" alt="Gripper concept mounted on a collaborative robot arm" loading="lazy" decoding="async"><span class="expand" aria-hidden="true">↗</span></a>
+  <figcaption>End effector · CAD</figcaption>
+</figure>
+<figure class="artifact">
+  <a href="carrier-vision-checkpoint.png" class="image-link" data-gallery aria-label="Enlarge Vision checkpoint · CAD"><img src="carrier-vision-checkpoint.png" width="699" height="448" alt="Camera mounted beside the fixture on a conveyor" loading="lazy" decoding="async"><span class="expand" aria-hidden="true">↗</span></a>
+  <figcaption>Vision checkpoint · CAD</figcaption>
+</figure>
+<figure class="artifact">
+  <a href="carrier-fixture-drawing.png" class="image-link" data-gallery aria-label="Enlarge Fixture · dimensioned drawing"><img src="carrier-fixture-drawing.png" width="1357" height="952" alt="Orthographic and detail views of the positioning fixture" loading="lazy" decoding="async"><span class="expand" aria-hidden="true">↗</span></a>
+  <figcaption>Fixture · dimensioned drawing</figcaption>
+</figure>
+<figure class="artifact carrier-flowchart">
+  <a href="carrier-process-flowchart-horizontal.png" class="image-link" data-gallery aria-label="Enlarge Robotic sequence · flowchart"><img src="carrier-process-flowchart-horizontal.png" width="2172" height="724" alt="Three-part flowchart for tray loading and verification, heat shield placement and inspection, and the final release decision" loading="lazy" decoding="async"><span class="expand" aria-hidden="true">↗</span></a>
+  <figcaption>Robotic sequence · flowchart</figcaption>
+</figure>
+<figure class="artifact">
+  <a href="carrier-cognex-camera.png" class="image-link" data-gallery aria-label="Enlarge Cognex In-Sight 2800"><img src="carrier-cognex-camera.png" width="490" height="537" alt="Industrial camera with integrated illumination" loading="lazy" decoding="async"><span class="expand" aria-hidden="true">↗</span></a>
+  <figcaption>Cognex In-Sight 2800</figcaption>
+</figure>
+<figure class="artifact">
+  <a href="carrier-ur5e.png" class="image-link" data-gallery aria-label="Enlarge UR5e collaborative robot"><img src="carrier-ur5e.png" width="691" height="1020" alt="Universal Robots UR5e arm" loading="lazy" decoding="async"><span class="expand" aria-hidden="true">↗</span></a>
+  <figcaption>UR5e collaborative robot</figcaption>
+</figure>
+<figure class="artifact">
+  <a href="carrier-ur5e-specifications.png" class="image-link" data-gallery aria-label="Enlarge UR5e · selection rationale"><img src="carrier-ur5e-specifications.png" width="2048" height="767" alt="Robot specifications alongside their relevance to the application" loading="lazy" decoding="async"><span class="expand" aria-hidden="true">↗</span></a>
+  <figcaption>UR5e · selection rationale</figcaption>
+</figure>
+<figure class="artifact">
+  <a href="carrier-ethernet-network.png" class="image-link" data-gallery aria-label="Enlarge Proposed EtherNet/IP topology"><img src="carrier-ethernet-network.png" width="1222" height="715" alt="Network diagram connecting the PLC, robots, camera and remote I/O" loading="lazy" decoding="async"><span class="expand" aria-hidden="true">↗</span></a>
+  <figcaption>Proposed EtherNet/IP topology</figcaption>
+</figure>
+      <figure class="artifact"><a class="image-link" href="anatomy-review/carrier-film.jpg" data-gallery><img src="anatomy-review/carrier-film.jpg" width="1280" height="720" alt="Two UR5e robots and the U-shaped conveyor in Process Simulate" loading="lazy"><span class="expand" aria-hidden="true">↗</span></a><figcaption>Conveyor and both UR5e stations</figcaption></figure></div>
+    </div>
+  </div>
+</section>
 
-<div class="carrier-summary-body"><section id="my-contribution"><h2>MY CONTRIBUTION</h2><p>I developed the conveyor and robotic cell simulation in Siemens Process Simulate, created the UR5e handling sequences, and assessed robot motion, reach, and equipment placement.</p><p>My work focused on translating the proposed process into a coordinated virtual sequence: arranging the cell, defining handling operations, and checking whether the robots could reach the required pickup and placement locations.</p><p>I also contributed to the team’s production comparison and the presentation of the proposed automation concept.</p></section><section id="what-i-learned"><h2>WHAT I LEARNED</h2><p>Strengthened my skills in robotic sequencing, workspace assessment, and cell layout, while learning to connect robot feasibility with material flow, production capacity, and economic evaluation.</p></section><section class="tools"><h2>TOOLS &amp; METHODS</h2><ul class="tags"><li>Siemens Process Simulate</li><li>Siemens Plant Simulation</li><li>UR5e Simulation</li><li>CAD</li><li>Poka-Yoke</li><li>Machine Vision Planning</li><li>EtherNet/IP</li><li>Economic Analysis</li></ul><figure class="carrier-tools-logos"><a href="carrier-software-logos.png" rel="noopener noreferrer" target="_blank" title="View software logos"><img alt="Software used: Siemens Tecnomatix Process Simulate, Siemens Plant Simulation, Universal Robots, SolidWorks and Microsoft Excel" loading="lazy" src="carrier-software-logos.png"/></a></figure></section></div></div>
-<nav aria-label="Project navigation" class="project-navigation"><a class="carrier-nav-button" href="cab-climate.html">Previous project</a><a class="button light carrier-nav-button" href="index.html#projects">All projects</a><a class="carrier-nav-button" href="machine-vision.html">Next project</a></nav>
-</main><footer><div class="wrap">© Luciana Rios Cruz · Engineering Portfolio<a href="index.html#contact">Contact</a></div></footer>
+<section class="chapter shell" id="architecture" aria-labelledby="architecture-title">
+<header class="chapter-heading"><p class="eyebrow">04 / Proposed EtherNet/IP</p><h2 id="architecture-title">How the cell communicates</h2><p>Trace the proposed connections from the CompactLogix L32E PLC. The diagram documents the controls concept. Robot reach and sequencing were assessed separately in Process Simulate.</p></header>
+<div class="network-layout">
+<figure class="artifact network-figure"><div class="network-image"><a class="image-link" href="carrier-ethernet-network.png" data-gallery aria-label="Inspect original EtherNet/IP topology"><img src="carrier-ethernet-network.png" width="1222" height="715" alt="Original EtherNet/IP topology showing the PLC, Stratix switch, two UR5e robots, vision, remote I/O and peripherals" loading="lazy"><span class="expand" aria-hidden="true">↗</span></a>
+<svg viewBox="0 0 1000 585" class="network-overlay" aria-hidden="true">
+<rect x="439" y="94" width="155" height="104" rx="6" class="network-plc"/>
+<g data-trace="0"><path pathLength="1" d="M510 220V239H459V269"/><circle cx="459" cy="269" r="8"/></g>
+<g data-trace="1"><path pathLength="1" d="M510 220V239H459V331H80V363M459 331H233V363"/><circle cx="80" cy="363" r="8"/><circle cx="233" cy="363" r="8"/></g>
+<g data-trace="2"><path pathLength="1" d="M510 220V239H700V218"/><circle cx="700" cy="218" r="8"/></g>
+<g data-trace="3"><path pathLength="1" d="M510 220V239H459V331H441V367"/><circle cx="441" cy="367" r="8"/></g>
+<g data-trace="4"><path pathLength="1" d="M510 220V239H111V211M510 239H287V211M510 239H868V211"/><circle cx="111" cy="211" r="8"/><circle cx="287" cy="211" r="8"/><circle cx="868" cy="211" r="8"/></g>
+</svg></div><figcaption>Original proposed topology · select a connection to trace it or open the full diagram.</figcaption></figure>
+<div class="network-traces" aria-label="Proposed connections">
+<details open name="carrier-network"><summary data-network="0">PLC and switch</summary><p>The proposed CompactLogix L32E scans the EtherNet/IP adapters. The Stratix 5700 provides the switch connections between the controller and cell equipment.</p></details>
+<details name="carrier-network"><summary data-network="1">UR5e stations</summary><p>Both UR5e robots are shown as separate EtherNet/IP adapters. Their proposed operations are fixture loading and heat-shield placement.</p></details>
+<details name="carrier-network"><summary data-network="2">Cognex inspection</summary><p>The In-Sight 2800 is shown as a vision adapter. The checkpoint would verify component presence, orientation and position.</p></details>
+<details name="carrier-network"><summary data-network="3">Remote I/O</summary><p>The 1734-AENTR module connects the proposed 24 VDC station inputs and outputs. The source diagram includes start, stop, and reset buttons, a tower light, grippers, and pneumatic valves.</p></details>
+<details name="carrier-network"><summary data-network="4">Conveyor and interfaces</summary><p>The topology includes a PowerFlex 525 for conveyor control, a PanelView HMI for operator interaction, and a Studio 5000 workstation for engineering configuration.</p></details>
+</div></div></section>
+<section class="chapter shell" id="validation" aria-labelledby="validation-title">
+  <header class="chapter-heading">
+    <p class="eyebrow">05 / Virtual validation</p>
+    <h2 id="validation-title">Tested in simulation.</h2>
+    <p>Process Simulate was used to assess reach and sequencing. Plant Simulation modeled buffers, assembly, inspection and WIP transfer. The proposed performance was simulated and has not been physically validated.</p>
+  </header>
+  <div class="plant-study" data-plant><figure class="artifact plant-figure"><div class="plant-image"><a href="carrier-plant-simulation-flow.png" class="image-link" data-gallery aria-label="Enlarge Plant Simulation production model"><img src="carrier-plant-simulation-flow.png" width="2048" height="464" alt="Original Plant Simulation production model" loading="lazy"><span class="expand" aria-hidden="true">↗</span></a><svg class="plant-overlay" viewBox="0 0 2048 464" aria-hidden="true"><path fill="none" class="plant-route" d="M174 218H790V193H2010"/><circle class="plant-cursor" cx="174" cy="218" r="8"/><rect data-plant-zone="0" x="138" y="42" width="165" height="386" rx="7" pathLength="1"/><rect data-plant-zone="1" x="336" y="42" width="167" height="386" rx="7" pathLength="1"/><rect data-plant-zone="2" x="536" y="42" width="970" height="364" rx="7" pathLength="1"/><rect data-plant-zone="3" x="1549" y="154" width="151" height="104" rx="7" pathLength="1"/><rect data-plant-zone="4" x="1713" y="154" width="142" height="104" rx="7" pathLength="1"/><rect data-plant-zone="5" x="1951" y="154" width="76" height="104" rx="7" pathLength="1"/></svg></div><figcaption>Original Siemens Plant Simulation model. The overlay explains the modeled flow.</figcaption></figure><div class="plant-controls" aria-label="Explore production flow"><button type="button" data-plant-step="0" data-note="Tray, edge guard and heat shield enter from three modeled sources." aria-pressed="true">Sources</button><button type="button" data-plant-step="1" data-note="Individual buffers stage components before assembly." aria-pressed="false">Buffers</button><button type="button" data-plant-step="2" data-note="The model prepares the tray, joins the edge guard and adds the heat shield." aria-pressed="false">Assembly</button><button type="button" data-plant-step="3" data-note="Station_Verificacion represents the downstream inspection step." aria-pressed="false">Verification</button><button type="button" data-plant-step="4" data-note="Buffer_WIP stages the verified assemblies before exit." aria-pressed="false">WIP transfer</button><button type="button" data-plant-step="5" data-note="The exit is the modeled endpoint for completed assemblies." aria-pressed="false">Exit</button></div><p class="plant-note" aria-live="polite">Tray, edge guard and heat shield enter from three modeled sources.</p></div>
+  <dl class="validation-results" aria-label="Plant Simulation results">
+    <div><dt>Simulated production cycle</dt><dd>5.6 seconds per part</dd></div>
+    <div><dt>One-hour simulated output</dt><dd>643 parts</dd></div>
+    <div><dt>Mean completed-entity life time</dt><dd>2.2 seconds</dd></div>
+  </dl>
+</section>
 
-<script id="carrier-ux-ui-script">
-(() => {
- 'use strict';
- // Progressive enhancement: full-size originals remain accessible as regular links.
- const images=[...document.querySelectorAll('#main .carrier-figure img')];
- const hoverCapable=matchMedia('(hover:hover) and (pointer:fine)');
- const viewer=document.createElement('div');
- viewer.className='carrier-hover-preview';
- viewer.setAttribute('role','dialog');viewer.setAttribute('aria-label','Enlarged engineering image');
- viewer.setAttribute('aria-modal','false');
- const display=document.createElement('img');display.alt='Enlarged engineering image';
- const tools=document.createElement('div');tools.className='ux-preview-tools';
- const open=document.createElement('a');open.target='_blank';open.rel='noopener noreferrer';open.textContent='Open original ↗';
- const close=document.createElement('button');close.type='button';close.textContent='Close ×';close.setAttribute('aria-label','Close enlarged image');
- tools.append(open,close);
- const note=document.createElement('div');note.className='ux-pin-note';note.textContent='Pinned image · Esc to close';
- viewer.append(display,tools,note);document.body.append(viewer);
- let pinned=false,source=null,lastFocus=null;
- function pinPosition(image){
-   const r=image.getBoundingClientRect(),left=r.left+r.width/2<innerWidth/2;
-   const margin=16,gutter=28,half=innerWidth/2;
-   const wMax=Math.max(120,half-margin-gutter),hMax=Math.max(160,innerHeight-2*margin);
-   const iw=image.naturalWidth||image.width||800,ih=image.naturalHeight||image.height||600;
-   const scale=Math.min((wMax-16)/iw,(hMax-16)/ih);
-   const w=Math.max(1,Math.round(iw*scale+16)),h=Math.max(1,Math.round(ih*scale+16));
-   viewer.style.width=w+'px';viewer.style.height=h+'px';
-   viewer.style.left=(left?innerWidth-margin-w:margin)+'px';
-   viewer.style.top=Math.max(margin,Math.round((innerHeight-h)/2))+'px';
- }
- function hide(force=false){if(pinned&&!force)return;viewer.classList.remove('is-visible','ux-pinned');pinned=false;source=null;}
- function show(img,fix=false){
-   if(!img.naturalWidth){img.addEventListener('load',()=>show(img,fix),{once:true});return;}
-   source=img;display.src=img.currentSrc||img.src;display.alt=img.alt||'Enlarged engineering image';
-   open.href=img.closest('a')?.href||display.src;pinPosition(img);
-   pinned=fix;viewer.classList.toggle('ux-pinned',fix);viewer.classList.add('is-visible');
-   if(fix){lastFocus=document.activeElement;close.focus({preventScroll:true})}
- }
- images.forEach(img=>{
-   img.addEventListener('mouseenter',()=>{if(hoverCapable.matches&&!pinned)show(img)});
-   img.addEventListener('mouseleave',()=>hide());
-   const link=img.closest('a');
-   if(link)link.addEventListener('click',e=>{e.preventDefault();show(img,true)});
- });
- close.addEventListener('click',()=>{hide(true);lastFocus?.focus?.({preventScroll:true})});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('is-visible')){hide(true);lastFocus?.focus?.({preventScroll:true})}});
- window.addEventListener('resize',()=>{if(source&&viewer.classList.contains('is-visible'))pinPosition(source)},{passive:true});
- window.addEventListener('scroll',()=>hide(),{passive:true});
- window.addEventListener('blur',()=>hide());
- // Compact sticky navigation.
- const trigger=document.querySelector('.ux-section-trigger'),menu=document.getElementById('ux-sections-menu');
- const toggle=(on)=>{trigger.setAttribute('aria-expanded',String(on));menu.hidden=!on};
- trigger.addEventListener('click',()=>toggle(menu.hidden));
- document.addEventListener('click',e=>{if(!e.target.closest('.ux-section-nav'))toggle(false)});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){toggle(false);trigger.focus()}});
- menu.addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)});
- const sectionLinks=[...menu.querySelectorAll('a')];
- if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>{
-   for(const entry of entries){if(entry.isIntersecting){const id=entry.target.id;sectionLinks.forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}}
-  },{rootMargin:'-20% 0px -68% 0px',threshold:0});
-  document.querySelectorAll('#main section[id]').forEach(el=>observer.observe(el));
- }
- // Reveal without layout reflow; no hidden content if browser has no observer.
- if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const cards=[...document.querySelectorAll('#main .project-panel,#main .carrier-summary-card')];
-  const reveal=new IntersectionObserver(entries=>{
-   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('ux-reveal-pending');e.target.classList.add('ux-revealed');reveal.unobserve(e.target)}})
-  },{rootMargin:'0px 0px -26px 0px',threshold:.04});
-  cards.forEach(c=>{if(c.getBoundingClientRect().top>innerHeight*.8)c.classList.add('ux-reveal-pending');reveal.observe(c)});
- }
-})();
-</script>
+<section class="chapter chapter-surface" id="feasibility" aria-labelledby="feasibility-title">
+  <div class="shell">
+    <header class="chapter-heading">
+      <p class="eyebrow">06 / Projected economic feasibility · model assumptions</p>
+      <h2 id="feasibility-title">Economic Feasibility &amp; Financial Model</h2>
+      <p>The model used estimated capital costs, labor and rework savings, maintenance, and energy. These figures reflect model assumptions and do not represent realized financial performance.</p>
+    </header>
+    <div class="finance-layout">
+      <dl class="finance">
+        <div><dt>Projected payback</dt><dd>1.4 years</dd></div>
+        <div><dt>Projected five-year ROI</dt><dd>256.8%</dd></div>
+        <div><dt>Estimated capital cost</dt><dd>$108,978.11</dd></div>
+        <div><dt>Estimated annual net cash flow</dt><dd>$77,769.50</dd></div>
+      </dl>
+      <p class="finance-rate">USD projections converted at 17.4490 MXN per USD on June 30, 2026, the last day of the project month. Displayed amounts are rounded independently. <a href="https://fred.stlouisfed.org/data/DEXMXUS#2026-06-30">Federal Reserve H.10 via FRED</a></p>
+      <figure class="cash-chart"><figcaption>Projected cumulative cash flow <span>USD thousands · undiscounted</span></figcaption><div class="cash-series"><div class="cash-year"><span class="cash-plot"><b style="--height:26.41%" class="loss"></b></span><span title="−$108,978.11 USD"><strong>−109.0</strong><small>Year 0</small></span></div><div class="cash-year"><span class="cash-plot"><b style="--height:7.56%" class="loss"></b></span><span title="−$31,208.61 USD"><strong>−31.2</strong><small>Year 1</small></span></div><div class="cash-year"><span class="cash-plot"><b style="--height:11.28%" class="gain"></b></span><span title="$46,560.89 USD"><strong>+46.6</strong><small>Year 2</small></span></div><div class="cash-year"><span class="cash-plot"><b style="--height:30.13%" class="gain"></b></span><span title="$124,330.39 USD"><strong>+124.3</strong><small>Year 3</small></span></div><div class="cash-year"><span class="cash-plot"><b style="--height:48.98%" class="gain"></b></span><span title="$202,099.89 USD"><strong>+202.1</strong><small>Year 4</small></span></div><div class="cash-year"><span class="cash-plot"><b style="--height:67.83%" class="gain"></b></span><span title="$279,869.39 USD"><strong>+279.9</strong><small>Year 5</small></span></div></div></figure>
+    </div>
+    <div class="finance-sheets">
+      <div class="finance-sheet"><table class="ledger"><caption>Annual operating assumptions <small>Projected amounts in USD</small></caption><thead><tr><th scope="col">Model input</th><th scope="col">Annual amount</th></tr></thead><tbody><tr><th scope="row">Labor savings</th><td>$25,445.58</td></tr><tr><th scope="row">Rejection and rework savings</th><td>$53,000.17</td></tr><tr><th scope="row">Traceability benefits</th><td>$1,272.28</td></tr><tr><th scope="row">Total benefits</th><td>$79,718.04</td></tr><tr><th scope="row">Maintenance</th><td>$1,604.68</td></tr><tr><th scope="row">Additional energy</th><td>$343.86</td></tr><tr><th scope="row">Total operating costs</th><td>$1,948.54</td></tr></tbody></table></div>
+      <div class="finance-sheet"><table class="ledger"><caption>Detailed cash flow <small>Projected amounts in USD</small></caption><thead><tr><th scope="col">Year</th><th scope="col">Net cash flow</th><th scope="col">Cumulative cash flow</th></tr></thead><tbody><tr><th scope="row">0</th><td>−$108,978.11</td><td>−$108,978.11</td></tr><tr><th scope="row">1</th><td>$77,769.50</td><td>−$31,208.61</td></tr><tr><th scope="row">2</th><td>$77,769.50</td><td>$46,560.89</td></tr><tr><th scope="row">3</th><td>$77,769.50</td><td>$124,330.39</td></tr><tr><th scope="row">4</th><td>$77,769.50</td><td>$202,099.89</td></tr><tr><th scope="row">5</th><td>$77,769.50</td><td>$279,869.39</td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>
 
-<script>
-/* Align the bottom of the robotic-process flowchart with the Plant Simulation diagram.
-   Respects each image's natural aspect ratio and the existing mobile layout. */
-(function () {
-  const left = document.querySelector('#proposed-robotic-cell img[src="carrier-process-flowchart.png"]');
-  const right = document.querySelector('#production-modeling-plant-simulation img[src="carrier-plant-simulation-flow.png"]');
-  if (!left || !right) return;
-  const figure = left.closest('figure');
-  const mobile = window.matchMedia('(max-width:700px)');
-  function alignFlowchart() {
-    if (mobile.matches) { figure.style.removeProperty('width'); return; }
-    if (!left.naturalWidth || !left.naturalHeight || !right.complete) return;
-    // Reset first to avoid cumulative changes between window resizes.
-    figure.style.removeProperty('width');
-    const top = left.getBoundingClientRect().top;
-    const bottom = right.getBoundingClientRect().bottom;
-    const targetHeight = bottom - top;
-    const maxWidth = figure.parentElement.clientWidth * 0.92;
-    const width = Math.min(maxWidth, targetHeight * left.naturalWidth / left.naturalHeight);
-    if (width > 0 && targetHeight > 0) figure.style.width = width.toFixed(1) + 'px';
-  }
-  let scheduled = false;
-  function scheduleAlign() {
-    if (scheduled) return;
-    scheduled=true;
-    requestAnimationFrame(() => {scheduled=false;alignFlowchart();});
-  }
-  [left,right].forEach(img => { if(!img.complete) img.addEventListener('load',scheduleAlign,{once:true}); });
-  window.addEventListener('load',scheduleAlign);
-  window.addEventListener('resize',scheduleAlign,{passive:true});
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleAlign);
-  scheduleAlign();
-})();
-</script>
+<section class="chapter shell contribution" id="contribution" aria-labelledby="contribution-title">
+  <header class="chapter-heading">
+    <h2 id="contribution-title">My Engineering Contribution</h2>
+    <p class="contribution-subtitle">From Cell Layout to Robotic Motion</p>
+  </header>
+<div class="role-exhibits" data-roles><article><h3>Design</h3><figure class="artifact"><a class="image-link" href="carrier-fixture-model.png" data-gallery aria-label="Enlarge Cell layout and equipment arrangement"><img src="carrier-fixture-model.png" alt="Cell layout and equipment arrangement" loading="lazy"><span class="expand" aria-hidden="true">↗</span></a><figcaption>Cell layout and equipment arrangement</figcaption></figure><p>I laid out the robotic cell and arranged the conveyor and equipment. I checked access to the fixture and the pickup and placement workspace for both UR5e robots.</p></article>
+<article><h3>Simulate</h3><figure class="artifact"><a class="image-link" href="carrier-sequence-editor.png" data-gallery aria-label="Enlarge Process Simulate sequence editor"><img src="carrier-sequence-editor.png" alt="Process Simulate sequence editor" loading="lazy"><span class="expand" aria-hidden="true">↗</span></a><figcaption>Process Simulate sequence editor</figcaption></figure><p>I developed the conveyor and robotic cell model in Siemens Process Simulate and built the UR5e sequences around the proposed transfer workflow.</p></article>
+<article><h3>Evaluate</h3><figure class="artifact"><a class="image-link" href="carrier-plant-simulation-flow.png" data-gallery aria-label="Enlarge Plant Simulation production model"><img src="carrier-plant-simulation-flow.png" alt="Plant Simulation production model" loading="lazy"><span class="expand" aria-hidden="true">↗</span></a><figcaption>Plant Simulation production model</figcaption></figure><p>I evaluated robot motion, reach, and equipment placement in Process Simulate. I also helped the team compare the Plant Simulation results with the manual production reference and present the findings.</p></article></div>
+</section>
+<section class="chapter shell case-skills" id="skills" aria-labelledby="skills-title"><div><p class="eyebrow">08 / Project methods</p><h2 id="skills-title">Software &amp; Engineering Tools</h2><p>Tools used by the project team.</p></div><figure class="artifact software-evidence"><a class="image-link" href="carrier-software-logos.png" data-gallery aria-label="Inspect original project software logos"><img src="carrier-software-logos.png" width="883" height="238" alt="Process Simulate, Plant Simulation, Universal Robots, SOLIDWORKS and Excel logos" loading="lazy"></a><figcaption>Process Simulate · Plant Simulation · Universal Robots · SOLIDWORKS · Excel</figcaption></figure><dl class="software-use"><div><dt>Process Simulate</dt><dd>Cell layout, UR5e sequences and reach</dd></div><div><dt>Plant Simulation</dt><dd>Material flow and modeled output</dd></div><div><dt>Universal Robots</dt><dd>UR5e loading and shield placement</dd></div><div><dt>SOLIDWORKS</dt><dd>Fixture and end-effector CAD</dd></div><div><dt>Excel</dt><dd>Projected cash flow and payback</dd></div></dl></section>
+<nav class="full-case-return shell" aria-label="Return to portfolio from end of case study"><a href="anatomy-review/index.html?project=carrier">&#8592; Back to Project Preview</a><a class="archive-return" href="index.html#projects"><span aria-hidden="true">←</span> Back to Project Archive</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="shell"><span>© Luciana Rios Cruz · Engineering Portfolio</span></div>
+</footer>
 
-<script id="carrier-review-slider-script">
-(()=>{
- 'use strict';
- const root=document.getElementById('project-review');if(!root)return;
- const stage=root.querySelector('.cinematic-stage');
- const slides=[...root.querySelectorAll('.cinematic-slide')];
- const thumbs=[...root.querySelectorAll('.cinematic-thumb')];
- const progress=root.querySelector('.cinematic-progress span');
- const toggle=root.querySelector('.cinematic-play-toggle');
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- let selected=0, elapsed=0, last=0, raf=0;
- let paused=reduced.matches, hovered=false, visible=false;
- const duration=7500;
- function goto(idx){selected=(idx+slides.length)%slides.length;elapsed=0;
-  slides.forEach((slide,i)=>{const current=i===selected;slide.classList.toggle('is-current',current);slide.setAttribute('aria-hidden',String(!current));slide.inert=!current;});
-  thumbs.forEach((button,i)=>{const current=i===selected;button.classList.toggle('is-current',current);button.setAttribute('aria-current',String(current));});
-  progress.style.width='0%';
- }
- function choose(idx){goto(idx);}
- root.querySelector('.cinematic-back').addEventListener('click',()=>choose(selected-1));
- root.querySelector('.cinematic-next').addEventListener('click',()=>choose(selected+1));
- thumbs.forEach((button,i)=>button.addEventListener('click',()=>choose(i)));
- toggle.addEventListener('click',()=>{paused=!paused;toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Play gallery animation':'Pause gallery animation');});
- stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();choose(selected+1);}else if(e.key==='ArrowLeft'){e.preventDefault();choose(selected-1);}});
- root.addEventListener('mouseenter',()=>{hovered=true});root.addEventListener('mouseleave',()=>{hovered=false});
- root.addEventListener('focusin',()=>{hovered=true});root.addEventListener('focusout',()=>{requestAnimationFrame(()=>{if(!root.contains(document.activeElement))hovered=false;});});
- const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{threshold:.35});observer.observe(root);
- function tick(now){if(!last)last=now;const delta=Math.min(now-last,100);last=now;
- if(visible&&!paused&&!hovered&&!document.hidden&&!reduced.matches){elapsed+=delta;if(elapsed>=duration)goto(selected+1);else progress.style.width=`${Math.min(100,elapsed/duration*100)}%`;}
- raf=requestAnimationFrame(tick);
- }
- reduced.addEventListener('change',e=>{paused=e.matches;toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Play gallery animation':'Pause gallery animation');});
- goto(0);toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Play gallery animation':'Pause gallery animation');raf=requestAnimationFrame(tick);
- window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);observer.disconnect();},{once:true});
-})();
-</script>
+<dialog class="lightbox" aria-labelledby="lightbox-caption">
+  <div class="lightbox-layout">
+    <div class="lightbox-head">
+      <p id="lightbox-caption"></p>
+      <button type="button" data-close aria-label="Close image viewer">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="lightbox-stage" tabindex="0" aria-label="Evidence image. Use arrow keys to pan when zoomed."></div>
+    <div class="lightbox-controls">
+      <button type="button" data-prev aria-label="Previous image">←</button>
+      <span data-position aria-live="polite"></span>
+      <button type="button" data-next aria-label="Next image">→</button>
+      <button type="button" data-zoom aria-pressed="false">Zoom</button><a data-original target="_blank" rel="noopener noreferrer">Open original ↗</a>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
 
-<script id="carrier-parallax-script">
-(()=>{
-  'use strict';
-  const root=document.getElementById('project-review');
-  if(!root) return;
-  const stage=root.querySelector('.cinematic-stage');
-  const slides=[...root.querySelectorAll('.cinematic-slide')];
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const depthSets={0:[1.25,.8],1:[.65,1.05,1.15,1.25],2:[1.1,.7,.75,1.0]};
 
-  slides.forEach((slide,sceneIdx)=>{
-    const arts=[...slide.querySelectorAll('.cinematic-art')];
-    arts.forEach((art,i)=>{art.dataset.depth=(depthSets[sceneIdx]&&depthSets[sceneIdx][i])||(.75+i*.18);});
-  });
-
-  let pointerX=0,pointerY=0,targetX=0,targetY=0,raf=0,active=true;
-
-  function currentSlide(){return root.querySelector('.cinematic-slide.is-current');}
-
-  function getScrollFactor(){
-    const rect=root.getBoundingClientRect();
-    const vh=window.innerHeight||document.documentElement.clientHeight;
-    const center=rect.top + rect.height/2;
-    const delta=(center - vh/2)/(vh/2);
-    return Math.max(-1, Math.min(1, delta));
-  }
-
-  function updateStageGlow(){
-    const mx=((targetX+1)/2*100).toFixed(2)+'%';
-    const my=((targetY+1)/2*100).toFixed(2)+'%';
-    stage.style.setProperty('--mx',mx);
-    stage.style.setProperty('--my',my);
-  }
-
-  function apply(){
-    raf=0;
-    if(!active) return;
-    if(reduced.matches){
-      const slide=currentSlide();
-      if(slide){slide.querySelectorAll('.cinematic-art').forEach(art=>art.style.transform='translate3d(0,0,0) scale(1)');}
-      return;
-    }
-    pointerX += (targetX-pointerX)*0.09;
-    pointerY += (targetY-pointerY)*0.09;
-    const scrollShift=getScrollFactor();
-    const slide=currentSlide();
-    if(slide){
-      slide.querySelectorAll('.cinematic-art').forEach((art,idx)=>{
-        const depth=Number(art.dataset.depth||1);
-        const x=pointerX*18*depth;
-        const y=pointerY*11*depth + scrollShift*14*depth;
-        const rz=pointerX*depth*2.8;
-        const ry=pointerX*depth*5.5;
-        const rx=-pointerY*depth*4.0;
-        const scale=1 + depth*0.012;
-        art.style.transform=`translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-      });
-    }
-    updateStageGlow();
-    if(Math.abs(targetX-pointerX)>.002 || Math.abs(targetY-pointerY)>.002 || Math.abs(scrollShift)>.01){raf=requestAnimationFrame(apply);}
-  }
-
-  function request(){ if(!raf) raf=requestAnimationFrame(apply); }
-
-  function setPointerFromEvent(e){
-    const rect=stage.getBoundingClientRect();
-    const x=((e.clientX-rect.left)/rect.width)*2-1;
-    const y=((e.clientY-rect.top)/rect.height)*2-1;
-    targetX=Math.max(-1,Math.min(1,x));
-    targetY=Math.max(-1,Math.min(1,y));
-    request();
-  }
-
-  stage.addEventListener('mousemove',setPointerFromEvent);
-  stage.addEventListener('mouseenter',setPointerFromEvent);
-  stage.addEventListener('mouseleave',()=>{targetX=0;targetY=0;request();});
-  stage.addEventListener('focusin',()=>{targetX=0;targetY=0;request();});
-  window.addEventListener('scroll',request,{passive:true});
-  window.addEventListener('resize',request,{passive:true});
-  document.addEventListener('visibilitychange',()=>{active=!document.hidden;if(active) request();});
-
-  const slideObserver=new MutationObserver(request);
-  slides.forEach(slide=>slideObserver.observe(slide,{attributes:true,attributeFilter:['class']}));
-  reduced.addEventListener('change',request);
-  request();
-  window.addEventListener('pagehide',()=>{slideObserver.disconnect();if(raf) cancelAnimationFrame(raf);},{once:true});
-})();
-</script>
-
-</body></html>

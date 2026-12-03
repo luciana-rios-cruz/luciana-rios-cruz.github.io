@@ -1,78 +1,157 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="dark" name="color-scheme"/><meta content="Cognex industrial camera and xArm robotic pick and place project" name="description"/><title>Machine Vision for Robotic Pick &amp; Place | Luciana Rios Cruz</title><link href="style.css" rel="stylesheet"/>
-<style>
-/* Specific project styling: self-contained so existing style.css need not be changed. */
-:root{--mv-blue:#98c7ff;--mv-line:#55565c}
-#main.mv-page{max-width:1320px;margin:auto;padding:28px 26px 48px;color:#f5f6fa}
-.mv-page .project-top{margin-bottom:28px}
-.mv-page .project-top h1{font-size:clamp(1.75rem,3.3vw,2.8rem)!important;line-height:1.2;font-weight:400;color:var(--mv-blue);margin:20px 0 18px}
-.mv-page .project-top .meta{font-size:1rem;margin:0 0 14px;text-align:left}
-.mv-page .project-top .subtitle{font-size:1.08rem;margin:0;text-align:left}
-.mv-page .project-top .back{color:#fff;text-decoration:underline;font-size:.9rem}
-.mv-page .mv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px;align-items:stretch}
-.mv-page .mv-card{min-width:0;border:1px solid var(--mv-line);border-radius:6px;padding:22px 22px 18px;background:#050505;display:flex;flex-direction:column;box-sizing:border-box}
-.mv-page .mv-card section + section{margin-top:24px}
-.mv-page .mv-card h2{font-size:clamp(1.15rem,1.65vw,1.65rem);font-weight:400;line-height:1.22;color:var(--mv-blue);text-align:center;margin:0 0 13px}
-.mv-page .mv-card p,.mv-page .mv-card li{font-size:clamp(.96rem,1.15vw,1.08rem);line-height:1.48}
-.mv-page .mv-card p{text-align:justify;text-justify:inter-word;hyphens:auto;margin:0 0 14px}
-.mv-page .mv-card ul{padding-left:24px;margin:0 0 12px}
-.mv-page .mv-card ul li{margin:8px 0;text-align:justify}
-.mv-page .mv-card ol{margin:0;padding-left:28px}
-.mv-page .mv-card ol li{margin:0 0 9px;text-align:justify;hyphens:auto}
-.mv-page .mv-card figure{display:block;max-width:100%;padding:0;margin:13px auto 17px;text-align:center}
-.mv-page .mv-card figure a{display:block;text-decoration:none;line-height:0;border-radius:7px;outline-offset:3px}
-.mv-page .mv-card figure img{display:block;max-width:100%;height:auto;object-fit:contain;margin:auto;border-radius:6px;transition:transform .23s ease,box-shadow .23s ease;transform-origin:center}
-.mv-page .mv-card figure a:hover img,.mv-page .mv-card figure a:focus-visible img{transform:scale(1.055);box-shadow:0 12px 30px #000b;position:relative;z-index:5}
-.mv-page .mv-card figure a:focus-visible{outline:2px solid var(--mv-blue)}
-.mv-page .mv-card figure.photo{width:min(76%,400px)}
-.mv-page .mv-card figure.interface{width:min(95%,550px)}
-.mv-page .mv-card figure.flowchart{width:min(78%,450px)}
-.mv-page .mv-card figure.circle{width:min(80%,400px)}
-.mv-page .mv-card figure.results{width:min(90%,530px)}
-.mv-page .mv-card figure.calibration{width:min(60%,330px)}
-.mv-page .mv-card figure.orientation{width:min(93%,540px)}
-.mv-page .mv-card figure.code{width:min(90%,500px)}
-.mv-page .mv-card .video-container{position:relative;aspect-ratio:16/9;width:100%;max-width:590px;margin:14px auto 0;border-radius:8px;overflow:hidden;background:#111}
-.mv-page .mv-card .video-container iframe{border:0;display:block;width:100%;height:100%}
-.mv-page .mv-card.videos{justify-content:space-between}
-.mv-page .mv-card.videos .video-container{margin-top:16px}
-.mv-page .mv-card .footnote{color:#b7b8bd;font-size:.85rem;text-align:center}
-.mv-page .mv-closing{border:1px solid var(--mv-line);border-radius:7px;margin-top:25px;overflow:hidden;background:#050505}
-.mv-page .mv-closing-header{height:68px;background:#3b3b3f;display:flex;justify-content:center;align-items:center;border-bottom:1px solid var(--mv-line)}
-.mv-page .mv-closing-header img{height:36px;width:auto;object-fit:contain}
-.mv-page .mv-closing-body{padding:23px 29px 27px}
-.mv-page .mv-closing h2{color:var(--mv-blue);font-weight:400;font-size:1.55rem;margin:15px 0 13px}
-.mv-page .mv-closing h2:first-child{margin-top:0}
-.mv-page .mv-closing p{font-size:1.08rem;line-height:1.6;text-align:justify;hyphens:auto;margin:0 0 16px}
-.mv-page .mv-tags{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:0;margin:13px 0 25px}
-.mv-page .mv-tags li{border:1px solid var(--mv-line);padding:8px 12px;border-radius:5px;white-space:nowrap;font-size:.98rem}
-.mv-page .mv-logos{max-width:285px;width:90%;height:auto;display:block;margin:auto;border-radius:10px}
-.mv-page .project-navigation{margin-top:28px}
-@media(max-width:750px){#main.mv-page{padding:20px 15px 38px}.mv-page .mv-grid{grid-template-columns:minmax(0,1fr);gap:16px}.mv-page .mv-card{padding:19px 15px}.mv-page .mv-card figure.flowchart{width:min(70%,390px)}.mv-page .mv-closing-body{padding:19px}.mv-page .mv-card figure.code{width:min(92%,510px)}}
-@media(prefers-reduced-motion:reduce){.mv-page .mv-card figure img{transition:none!important}.mv-page .mv-card figure a:hover img{transform:none!important}}
-</style><style>
-/* Closing section: justify prose but center Tools & Methods title and badges. */
-.mv-page .mv-closing-body #my-contribution p,
-.mv-page .mv-closing-body #what-i-learned p {text-align:justify!important;text-justify:inter-word;hyphens:auto}
-.mv-page #tools-and-methods > h2 {text-align:center!important}
-.mv-page #tools-and-methods .mv-tags {display:flex;justify-content:center!important;align-items:center;flex-wrap:wrap;gap:8px;margin:14px auto 20px;padding:0}
-.mv-page #tools-and-methods .mv-tags li {text-align:center;list-style:none}
-.mv-page #tools-and-methods .mv-logos {display:block;margin:15px auto 0}
-</style></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><nav aria-label="Main navigation" class="wrap"><a class="brand" href="index.html">Luciana Rios Cruz</a><div class="nav-links"><a href="index.html#about">About</a><a href="index.html#projects">Projects</a><a href="background.html">Background</a><a href="index.html#contact">Contact</a></div></nav></header>
-<main class="wrap mv-page" id="main"><div class="project-top"><a class="back" href="index.html#projects">Back to all projects</a><h1>Machine Vision for Robotic Pick &amp; Place</h1><p class="meta">Academic Team Project | Tecnológico de Monterrey | March–May 2026</p><p class="subtitle">Vision-guided robotic manipulation using Cognex, Python, and TCP/IP communication.</p></div>
-<div class="mv-grid">
-<article class="mv-card"><section id="project-overview"><h2>PROJECT OVERVIEW</h2><p>Integrated a <strong>Cognex industrial camera</strong> with an <strong>xArm robot</strong> to detect a part’s position and orientation and execute a physical pick-and-place sequence through a Python TCP server.</p></section>
-<section id="the-engineering-challenge"><h2>THE ENGINEERING CHALLENGE</h2><p>Convert image measurements into robot coordinates and align the gripper with rotated parts. Key challenges included pixel-to-millimeter conversion, camera-to-robot offsets, yaw correction, and lighting sensitivity.</p>
-<figure class="photo"><a href="mv-calibration-setup.png" rel="noopener" target="_blank"><img alt="Cognex calibration checkerboard on the robotic inspection station" loading="lazy" src="mv-calibration-setup.png"/></a></figure><figure class="interface"><a href="mv-cognex-interface.png" rel="noopener" target="_blank"><img alt="Cognex industrial machine vision interface during camera configuration" loading="lazy" src="mv-cognex-interface.png"/></a></figure></section></article>
-<article class="mv-card"><section id="system-architecture"><h2>SYSTEM ARCHITECTURE</h2><ul><li><strong>Cognex camera:</strong> Detects the part and sends position and angle data as a TCP client.</li><li><strong>Python server:</strong> Receives measurements, applies coordinate offsets, and generates robot commands.</li><li><strong>xArm robot:</strong> Executes the handling sequence through the xArm SDK.</li></ul><figure class="flowchart"><a href="mv-system-flowchart.png" rel="noopener" target="_blank"><img alt="Flowchart of Cognex data transfer and xArm pick-and-place motion through Python" loading="lazy" src="mv-system-flowchart.png"/></a></figure></section></article>
-<article class="mv-card"><section id="machine-vision-position-detection"><h2>MACHINE VISION &amp; POSITION DETECTION</h2><p>Used pattern matching, circle detection, edge detection, and distance measurements to locate the part relative to a fixed conveyor sensor plate. Horizontal and vertical distances provided the part’s position.</p><figure class="circle"><a href="mv-circle-detection.png" rel="noopener" target="_blank"><img alt="Green circular features detected by industrial vision" loading="lazy" src="mv-circle-detection.png"/></a></figure><figure class="results"><a href="mv-detection-results.png" rel="noopener" target="_blank"><img alt="Cognex pattern matching and circle diameter measurements" loading="lazy" src="mv-detection-results.png"/></a></figure></section>
-<section id="pixel-to-millimeter-conversion"><h2>PIXEL-TO-MILLIMETER CONVERSION</h2><p>Established a reference scale of <strong>70.172 pixels = 10 mm</strong>, equivalent to approximately <strong>0.1425 mm per pixel</strong>. Image distances were converted into millimeters before transmission to the robot.</p><figure class="calibration"><a href="mv-pixel-calibration.png" rel="noopener" target="_blank"><img alt="Cognex distance measurement of 70.172 pixels used for scale calibration" loading="lazy" src="mv-pixel-calibration.png"/></a></figure></section></article>
-<article class="mv-card"><section id="orientation-coordinate-transformation"><h2>ORIENTATION &amp; COORDINATE TRANSFORMATION</h2><p>Calculated part orientation using <strong>atan2</strong> from the center-to-corner displacement, with a <strong>45° reference correction</strong>. Camera-to-robot offsets and yaw adjustments aligned the gripper with the detected part.</p><figure class="orientation"><a href="mv-orientation.png" rel="noopener" target="_blank"><img alt="Cognex tool measuring distance and reference position on robot workspace" loading="lazy" src="mv-orientation.png"/></a></figure></section>
-<section id="tcp-ip-communication"><h2>TCP/IP COMMUNICATION</h2><p>The Python server listened on <strong>port 3000</strong>, receiving comma-separated messages containing a leading flag, X, Y, and angle. The program parsed these values and checked robot availability before executing a sequence.</p><figure class="code"><a href="mv-python-server.png" rel="noopener" target="_blank"><img alt="Python TCP server using xArm SDK and socket binding on port 3000" loading="lazy" src="mv-python-server.png"/></a></figure></section></article>
-<article class="mv-card videos"><section id="pick-and-place-sequence"><h2>PICK-AND-PLACE SEQUENCE</h2><ol><li><strong><u>Detect:</u></strong> Locate the part and calculate its orientation.</li><li><strong><u>Transmit:</u></strong> Send coordinates and angle to Python.</li><li><strong><u>Approach:</u></strong> Open the gripper and move above the pickup point.</li><li><strong><u>Pick:</u></strong> Descend, grip the part, and lift.</li><li><strong><u>Place:</u></strong> Move to the predefined destination and release the part.</li></ol></section><div class="video-container"><iframe allow="accelerometer; autoplay; encrypted-media; picture-in-picture; clipboard-write; gyroscope; web-share" allowfullscreen="" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/47PhyedMwIg?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=47PhyedMwIg&amp;playsinline=1&amp;rel=0" title="Pick-and-place sequence using Cognex and xArm"></iframe></div></article>
-<article class="mv-card videos"><section id="testing-results"><h2>TESTING &amp; RESULTS</h2><p>Validated communication, positioning above the part, and complete pick-and-place cycles with aligned and rotated parts. The robot adjusted its yaw to match the detected orientation before gripping. Tests confirmed that pixel-to-millimeter conversion and camera-to-robot offsets enabled the robot to locate, grasp, and transfer the part to a predefined destination.</p></section><div class="video-container"><iframe allow="accelerometer; autoplay; encrypted-media; picture-in-picture; clipboard-write; gyroscope; web-share" allowfullscreen="" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/eiO2zzAL1m8?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=eiO2zzAL1m8&amp;playsinline=1&amp;rel=0" title="Testing and results of Cognex xArm pick-and-place"></iframe></div></article>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Machine Vision for Robotic Pick-and-Place | Luciana Rios Cruz</title>
+<link rel="stylesheet" href="carrier-redesign.css">
+<link rel="stylesheet" href="editorial.css">
+<link rel="stylesheet" href="carrier-exhibition.css">
+<link rel="stylesheet" href="machine-vision-case.css?v=engineering-tools">
+<script defer src="carrier-environment.js?v=vision-case"></script>
+<script defer src="machine-vision-case.js?v=engineering-tools"></script>
+<link rel="stylesheet" href="full-case-theme.css?v=viewport-composition">
+</head>
+<body class="vision-case full-case">
+<canvas class="carrier-environment" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="shell head-inner"><a class="identity" href="index.html"><span class="identity-mark" aria-hidden="true">LR</span><span>Luciana Rios Cruz<small>Mechatronics engineering</small></span></a><a class="head-link" href="#my-contribution">My contribution ↘</a></div></header>
+<nav class="full-case-return shell" aria-label="Return to portfolio"><a href="anatomy-review/index.html?project=machine-vision">&#8592; Back to Project Preview</a><a class="archive-return" href="index.html#projects"><span aria-hidden="true">←</span> Back to Project Archive</a></nav>
+<main id="main">
+<section id="project-overview" class="shell chapter vc-hero" aria-labelledby="title">
+<div><p class="eyebrow">Project 02 / 08 · 01 / Project Overview</p><h1 id="title">Machine Vision for Robotic Pick-and-Place</h1><p class="vc-subtitle">Cognex &amp; xArm</p><p>To pick a rotated workpiece, the robot needed both a target position and a gripper angle. A Cognex camera measured the workpiece against a fixed conveyor reference. A Python server received the measurements, applied coordinate offsets and issued commands through the xArm SDK.</p><p class="context">Academic team project · Tecnológico de Monterrey · March–May 2026</p></div>
+<div class="vc-video vc-hero-video">
+<iframe src="https://www.youtube-nocookie.com/embed/47PhyedMwIg?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=47PhyedMwIg&amp;playsinline=1&amp;controls=1" title="Original physical xArm pick-and-place demonstration" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div class="vc-video-caption"><span>Original physical demonstration</span><a href="https://www.youtube.com/watch?v=47PhyedMwIg">Watch original recording ↗</a></div>
 </div>
-<div class="mv-closing"><div class="mv-closing-header"><span aria-hidden="true">▣</span></div><div class="mv-closing-body"><section id="my-contribution"><h2>MY CONTRIBUTION</h2><p>I configured Cognex edge detection and distance measurements, established the pixel-to-millimeter conversion, and helped integrate camera-to-robot offsets and TCP/IP communication.</p></section><section id="what-i-learned"><h2>WHAT I LEARNED</h2><p>Strengthened my skills in industrial vision, coordinate transformation, and robot integration. I learned how lighting, reference selection, and angular calibration affect detection reliability and gripping performance.</p></section><section id="tools-and-methods"><h2>TOOLS &amp; METHODS</h2><ul class="mv-tags"><li>Cognex</li><li>Python</li><li>xArm SDK</li><li>TCP/IP Sockets</li><li>Pattern Matching</li><li>Edge Detection</li><li>Pixel-to-mm Conversion</li><li>atan2</li><li>Coordinate Offsets</li></ul><img alt="Cisco Packet Tracer, In-Sight Explorer, Python and UF software logos" class="mv-logos" src="mv-software-logos.png"/></section></div></div>
-<nav aria-label="Project navigation" class="project-navigation"><a href="carrier.html">Previous project</a><a class="button light" href="index.html#projects">All projects</a><a href="puzzlebot.html">Next project</a></nav>
-</main><footer><div class="wrap">© Luciana Rios Cruz · Engineering Portfolio<a href="index.html#contact">Contact</a></div></footer></body></html>
+</section>
+<nav class="shell vc-contents" aria-label="Case study sections"><a href="#detect">Detect</a><a href="#calibration">Calibration</a><a href="#transform">Transform</a><a href="#communication">TCP/IP</a><a href="#testing-results">Results</a><a href="#my-contribution">Contribution</a><a href="#tools-and-methods">Tools</a></nav>
+<section id="detect" class="shell chapter" aria-labelledby="detect-title">
+<header class="chapter-heading"><p class="eyebrow">02 / Detect &amp; Measure</p><h2 id="detect-title">Locate the workpiece</h2></header>
+<div class="vc-split">
+<figure class="vc-figure"><div class="vc-marked" data-feature="part"><a data-vc-inspect href="mv-orientation.png"><img src="mv-orientation.png" alt="Cognex workspace with the workpiece and fixed sensor plate"></a><span class="vc-marker" data-region="part" aria-hidden="true"></span><span class="vc-marker" data-region="edge" aria-hidden="true"></span></div><figcaption>Original Cognex inspection screen</figcaption></figure>
+<div class="vc-stack"><p>Pattern matching located the workpiece. Circle tools identified circular features, while edge detection established the fixed sensor plate reference. Horizontal and vertical distance measurements located the part relative to that reference.</p>
+<div class="vc-controls" role="group" aria-label="Highlight features"><button type="button" data-vc-mark="part" aria-pressed="true">Workpiece</button><button type="button" data-vc-mark="edge" aria-pressed="false">Fixed reference</button></div>
+<div class="vc-detect-notes"><p data-feature-note="part">Pattern matching and circle tools identify the workpiece and its circular features.</p><p data-feature-note="edge" aria-hidden="true">Edge detection establishes the fixed plate reference for the horizontal and vertical distance measurements.</p></div>
+<figure class="vc-figure"><a data-vc-inspect href="mv-detection-results.png"><img src="mv-detection-results.png" loading="lazy" alt="Cognex results for pattern matching and circle diameters"></a><figcaption>Pattern and circle outputs</figcaption></figure>
+<a data-vc-inspect href="mv-circle-detection.png">Inspect the circular features ↗</a></div>
+</div></section>
+<section id="calibration" class="shell chapter vc-split vc-calibration" aria-labelledby="cal-title">
+<div><header class="chapter-heading"><p class="eyebrow">03 / Camera Calibration</p><h2 id="cal-title">From pixels to millimetres</h2></header><strong class="vc-metric">70.172 px = 10 mm</strong><p>The known reference distance gives approximately 0.1425 mm per pixel. Multiplying the measured pixel distance by that scale expresses the displacement in physical units before applying camera-to-robot offsets.</p><a data-vc-inspect href="mv-cognex-interface.png">Inspect the checkerboard in Cognex ↗</a> · <a data-vc-inspect href="mv-calibration-setup.png">View physical setup ↗</a></div>
+<div class="vc-evidence-pair vc-calibration-pair">
+<figure class="vc-figure"><a data-vc-inspect href="mv-pixel-calibration.png"><img src="mv-calibration-configuration.png" loading="lazy" alt="Cognex Distance_2 tool status and measurement configuration"></a><figcaption>Measurement configuration · inspect original ↗</figcaption></figure>
+<figure class="vc-figure"><a data-vc-inspect href="mv-pixel-calibration.png"><img src="mv-calibration-reference.png" loading="lazy" alt="Cognex reference measurement of 70.172 pixels and its settings"></a><figcaption>Reference measurement · 70.172 px</figcaption></figure>
+</div>
+</section>
+<section id="transform" class="shell chapter" aria-labelledby="transform-title">
+<header class="chapter-heading"><p class="eyebrow">04 / Coordinate Transformation</p><h2 id="transform-title">Align the robot to the part</h2></header>
+<div class="vc-split"><div class="vc-panel vc-transform" data-transform data-phase="0">
+<svg class="vc-coordinate" viewBox="0 0 540 263" role="img" aria-label="Schematic camera and robot frames showing the detected target, measured displacement, X and Y offsets, and the 45-degree reference correction">
+<defs><marker id="vc-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z"/></marker></defs>
+<rect x="8" y="8" width="253" height="245" rx="4"/><rect x="279" y="8" width="253" height="245" rx="4"/>
+<g data-coordinate-scene>
+<g data-coordinate-fade="0 420">
+<text class="vc-frame-label" x="23" y="34">Camera frame</text>
+<text x="234" y="198">X</text><text x="43" y="54">Y</text>
+<circle cx="48" cy="193" r="3"/><text x="23" y="228">Camera origin</text>
+</g>
+<path class="vc-axis" data-coordinate-draw="0 500" pathLength="1" d="M48 193H231"/>
+<path class="vc-axis" data-coordinate-draw="0 500" pathLength="1" d="M48 193V59"/>
+<g data-coordinate-fade="520 380">
+<text class="vc-frame-label" x="294" y="34">Robot frame</text>
+<text x="505" y="198">X</text><text x="314" y="54">Y</text>
+<circle cx="319" cy="193" r="3"/><text x="294" y="228">Robot origin</text>
+</g>
+<path class="vc-axis" data-coordinate-draw="420 500" pathLength="1" d="M319 193H502"/>
+<path class="vc-axis" data-coordinate-draw="420 500" pathLength="1" d="M319 193V59"/>
+<g data-coordinate-fade="950 400"><circle class="vc-coordinate-target" cx="146" cy="112" r="7"/><text x="157" y="106">Detected target</text></g>
+<path class="vc-displacement" data-coordinate-draw="1750 520" pathLength="1" d="M48 193L146 112"/>
+<path class="vc-guide" data-coordinate-draw="2290 430" pathLength="1" d="M48 112H138"/>
+<text data-coordinate-fade="2720 220" x="88" y="105">ΔX</text>
+<path class="vc-guide" data-coordinate-draw="2740 430" pathLength="1" d="M146 121V193"/>
+<text data-coordinate-fade="3170 210" x="154" y="157">ΔY</text>
+<path class="vc-guide" data-coordinate-transfer d="M146 112C190 159 306 142 404 142"/>
+<circle class="vc-moving-target" data-coordinate-point cx="146" cy="112" r="4"/>
+<path class="vc-guide" data-coordinate-draw="4250 440" pathLength="1" d="M404 142H441"/>
+<path class="vc-guide" data-coordinate-draw="4690 440" pathLength="1" d="M441 142V112"/>
+<text data-coordinate-fade="4290 300" x="398" y="169">X offset</text>
+<text data-coordinate-fade="4740 300" x="451" y="145">Y offset</text>
+<circle data-coordinate-fade="5050 320" cx="441" cy="112" r="7"/>
+<path class="vc-input-heading" data-coordinate-fade="5500 260" d="M441 112L478 98"/>
+<path class="vc-yaw" data-coordinate-fade="5500 260" d="M441 112L478 98" marker-end="url(#vc-tip)"/>
+<path class="vc-guide" data-coordinate-draw="5700 950" pathLength="1" d="M469 101A30 30 0 0 0 453 84"/>
+<text data-coordinate-fade="6070 400" x="475" y="86">45°</text>
+<g data-coordinate-fade="7100 550"><circle class="vc-coordinate-halo" cx="441" cy="112" r="12"/><text x="391" y="246">Target pose + yaw</text></g>
+</g>
+</svg>
+<div class="vc-transform-controls"><p data-transform-status>Detect the target in the camera frame.</p><button type="button" data-transform-next>Next step</button><button type="button" data-transform-play>Pause</button></div>
+</div>
+<div class="vc-stack"><p>The team used <code>atan2(Δy, Δx)</code> on the displacement from the detected centre to a corner, then applied the documented 45° reference correction. Camera-to-robot offsets shifted the measured target into the robot frame, and the resulting yaw aligned the gripper.</p><a data-vc-inspect href="anatomy-review/mv-rotated-workpiece.jpg">Inspect the rotated workpiece ↗</a></div></div></section>
+<section id="communication" class="shell chapter" aria-labelledby="tcp-title">
+<header class="chapter-heading"><p class="eyebrow">05 / TCP/IP Communication</p><h2 id="tcp-title">How the target pose reaches the robot</h2></header>
+<ol class="vc-flow" aria-label="Cognex camera sends measurements over TCP to Python, which issues motion commands through the xArm SDK"><li><strong>Cognex camera</strong><span>TCP client · flag, X, Y and angle</span></li><li><strong>Python TCP server</strong><span>Port 3000 · parse pose and check availability</span></li><li><strong>xArm robot</strong><span>xArm SDK · issue motion and gripper commands</span></li></ol>
+<p class="vc-communication-copy">The Cognex camera acted as the TCP client, sending comma-separated position and orientation measurements to the Python socket server on port 3000. Python processed the measurements and checked robot availability before issuing motion and gripper commands through the xArm SDK.</p>
+<div class="vc-evidence-pair vc-code-pair">
+<figure class="vc-figure"><a data-vc-inspect href="mv-code-robot.png"><img src="mv-code-robot.png" loading="lazy" alt="Original Python code connecting to the xArm SDK, enabling motion and setting robot state"></a><figcaption>Robot initialization · inspect code ↗</figcaption></figure>
+<figure class="vc-figure"><a data-vc-inspect href="mv-code-socket.png"><img src="mv-code-socket.png" loading="lazy" alt="Original TCP socket code binding port 3000, listening and accepting the client connection"></a><figcaption>TCP socket communication · inspect code ↗</figcaption></figure>
+</div>
+</section>
+<section id="testing-results" class="shell chapter" aria-labelledby="results-title">
+<header class="chapter-heading"><p class="eyebrow">06 / Testing &amp; Results</p><h2 id="results-title">Tested with aligned and rotated parts</h2></header>
+<div class="vc-results-layout">
+  <div class="vc-video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/eiO2zzAL1m8?playsinline=1&amp;enablejsapi=1&amp;loop=1&amp;playlist=eiO2zzAL1m8" title="Original physical validation recording" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=eiO2zzAL1m8">Watch original test recording ↗</a></div>
+  <div class="vc-results-support">
+    <ul class="vc-results"><li>Verified communication from the camera through Python.</li><li>Checked camera-to-robot offsets by positioning the gripper above the part.</li><li>Verified that the robot adjusted yaw to match the detected orientation.</li><li>Completed physical pick-and-place cycles to the predefined destination.</li></ul>
+    <figure class="vc-figure vc-results-flowchart">
+  <a data-vc-inspect href="mv-results-flowchart.png" aria-label="Enlarge the robotic pick-and-place control sequence flowchart">
+    <img src="mv-results-flowchart.png" width="2048" height="682" loading="lazy" alt="Horizontal pick-and-place control sequence. If camera data arrives, apply offsets, adjust yaw, pick, place and return. Otherwise, wait and check again.">
+  </a>
+  <figcaption>Robotic Pick-and-Place — Control Sequence Flowchart ↗</figcaption>
+</figure>
+  </div>
+</div>
+<div class="vc-results-workflow" data-results-workflow>
+  <div class="vc-results-workflow-head">
+    <h3>Pick-and-place workflow</h3>
+    <div role="group" aria-label="Workflow playback"><button type="button" data-workflow-play>Pause</button><button type="button" data-workflow-replay>Replay</button></div>
+  </div>
+  <ol aria-label="Workflow stages">
+    <li><button type="button" data-summary="Cognex measures the workpiece position and orientation against the fixed reference." aria-current="step"><span aria-hidden="true">01</span>Camera detection</button></li>
+    <li><button type="button" data-summary="The camera sends the measured position and angle to the Python TCP server."><span aria-hidden="true">02</span>TCP/IP communication</button></li>
+    <li><button type="button" data-summary="Python parses the measurements and applies the camera-to-robot offsets and orientation correction."><span aria-hidden="true">03</span>Coordinate processing</button></li>
+    <li><button type="button" data-summary="The xArm moves above the detected pickup point and aligns its yaw with the workpiece."><span aria-hidden="true">04</span>Robot alignment</button></li>
+    <li><button type="button" data-summary="The gripper lowers, grips the workpiece and lifts it clear."><span aria-hidden="true">05</span>Pick</button></li>
+    <li><button type="button" data-summary="The robot moves above the fixed destination, lowers the part and opens the gripper."><span aria-hidden="true">06</span>Place</button></li>
+    <li><button type="button" data-summary="The robot raises the gripper to clearance height and waits for the next camera update."><span aria-hidden="true">07</span>Return to ready state</button></li>
+  </ol>
+  <div class="vc-workflow-progress" aria-hidden="true"><span></span></div>
+  <p data-workflow-summary>Cognex measures the workpiece position and orientation against the fixed reference.</p>
+</div>
+<script defer src="machine-vision-results.js?v=workflow"></script>
+</section>
+<section id="my-contribution" class="shell chapter vc-contribution" aria-labelledby="contribution-title">
+<header class="chapter-heading"><p class="eyebrow">07 / Individual Contribution</p><h2 id="contribution-title">My Engineering Contribution</h2></header>
+<div data-vc-contribution aria-label="Contribution evidence" data-step="0">
+<div class="vc-controls" role="group" aria-label="Select contribution"><button type="button" aria-pressed="true" aria-controls="vc-contribution-0">Inspection configuration</button><button type="button" aria-pressed="false" aria-controls="vc-contribution-1">Calibration &amp; transformation</button><button type="button" aria-pressed="false" aria-controls="vc-contribution-2">TCP/IP &amp; robotic integration</button></div>
+<div class="vc-contribution-states"><article id="vc-contribution-0" class="vc-contribution-slide" data-active="true"><div class="vc-contribution-media"><figure class="vc-figure"><a data-vc-inspect href="mv-orientation.png" aria-label="Inspect Cognex In-Sight inspection"><img src="mv-orientation.png" alt="Original Cognex distance and edge inspection screen"></a><figcaption>Cognex In-Sight inspection ↗</figcaption></figure></div><div class="vc-contribution-copy"><h3>Inspection configuration</h3><p>I configured Cognex edge detection and distance measurement tools to locate the workpiece relative to the fixed conveyor reference.</p><p class="vc-contribution-methods">Pattern matching, circle detection, edge detection and distance measurement</p></div></article><article id="vc-contribution-1" class="vc-contribution-slide" data-active="false" inert aria-hidden="true"><div class="vc-contribution-media"><figure class="vc-figure"><a data-vc-inspect href="mv-pixel-calibration.png" aria-label="Inspect Cognex reference measurement"><img src="mv-calibration-reference.png" alt="Original measured reference of 70.172 pixels"></a><figcaption>Cognex reference measurement ↗</figcaption></figure></div><div class="vc-contribution-copy"><h3>Calibration &amp; transformation</h3><p>I established the pixel-to-millimeter reference and contributed to the coordinate offsets and orientation correction used to align the robot with detected workpieces.</p><p class="vc-contribution-methods">70.172 px = 10 mm · 45° reference correction</p><figure class="vc-figure vc-contribution-support"><a data-vc-inspect href="anatomy-review/mv-rotated-workpiece.jpg" aria-label="Inspect Rotated workpiece"><img src="anatomy-review/mv-rotated-workpiece.jpg" alt="Original Cognex image of the rotated workpiece"></a><figcaption>Rotated workpiece ↗</figcaption></figure></div></article><article id="vc-contribution-2" class="vc-contribution-slide" data-active="false" inert aria-hidden="true"><div class="vc-contribution-media"><figure class="vc-figure"><a data-vc-inspect href="mv-code-socket.png" aria-label="Inspect Socket communication"><img src="mv-code-socket.png" alt="Original Python socket code listening on port 3000"></a><figcaption>Socket communication ↗</figcaption></figure></div><div class="vc-contribution-copy"><h3>TCP/IP &amp; robotic integration</h3><p>I helped integrate the camera measurements with a Python TCP server and the xArm robotic handling sequence, enabling the detected position and orientation to be translated into robot actions.</p><p class="vc-contribution-methods">Cognex camera · Python TCP server on port 3000 · xArm SDK</p><figure class="vc-figure vc-contribution-support"><a data-vc-inspect href="mv-code-robot.png" aria-label="Inspect Robot initialization"><img src="mv-code-robot.png" alt="Original Python code initializing the xArm SDK"></a><figcaption>Robot initialization ↗</figcaption></figure></div></article></div>
+<div class="vc-controls vc-playback"><button type="button" data-prev aria-label="Previous slide">←</button><button type="button" data-next aria-label="Next slide">→</button><button type="button" data-play>Pause</button><button type="button" data-replay>Replay</button></div>
+</div>
+<p>Lighting, reference selection and angular calibration showed me how small changes in the vision setup can affect gripping reliability.</p></section>
+<section id="tools-and-methods" class="chapter shell vc-toolkit" aria-labelledby="tools-title">
+<header class="chapter-heading"><p class="eyebrow">08 / Engineering Tools &amp; Methods</p><h2 id="tools-title">Software &amp; Engineering <span>Tools</span></h2></header>
+<figure class="vc-figure vc-tools-logo-frame"><a data-vc-inspect href="mv-software-logos.png"><img src="mv-software-logos.png" alt="Cisco Packet Tracer, Cognex In-Sight Explorer, Python, and UFACTORY" loading="lazy"></a><figcaption>Cisco Packet Tracer · Cognex In-Sight Explorer · Python · UFACTORY <span aria-hidden="true">↗</span></figcaption></figure>
+<ul class="vc-tools">
+  <li><strong><a data-vc-inspect href="mv-tool-in-sight.png">Cognex In-Sight Explorer</a></strong><p>Industrial vision configuration, feature measurements, and calibration.</p></li>
+  <li><strong><a data-vc-inspect href="mv-tool-python.svg">Python</a></strong><p>TCP server communication, parsing, coordinate transformations, and robot control logic.</p></li>
+  <li><strong><a data-vc-inspect href="mv-tool-ufactory.png">xArm SDK / UFACTORY</a></strong><p>Robot motion commands, gripper actuation, and orientation correction.</p></li>
+  <li><strong>TCP/IP Communication</strong><p>Transferred camera measurements to the Python server on port 3000.</p></li>
+</ul>
+<p class="vc-tools-methods">Methods include pixel-to-millimeter calibration, camera-to-robot coordinate transformation, orientation correction, TCP/IP communication, and robotic pick-and-place.</p>
+<div class="vc-tools-actions"><p><a data-vc-inspect href="mv-tool-packet-tracer.png">Cisco Packet Tracer ↗</a> appears in the project software evidence as a network simulation tool.</p><button type="button" data-vc-tools-pause>Pause highlights</button></div>
+<nav class="full-case-return" aria-label="Return to portfolio from end of case study"><a href="anatomy-review/index.html?project=machine-vision">&#8592; Back to Project Preview</a><a class="archive-return" href="index.html#projects"><span aria-hidden="true">←</span> Back to Project Archive</a></nav>
+</section>
+</main>
+<dialog class="vc-viewer" aria-label="Original engineering evidence"><header><a target="_blank" rel="noopener">Open original ↗</a><button type="button" autofocus>Close ×</button></header><img alt=""></dialog>
+</body>
+</html>

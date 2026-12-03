@@ -1,0 +1,68 @@
+﻿/* Shared art direction for portfolio, project studies and technical exhibits. */
+:root {
+  color-scheme: dark;
+  --ink:#05070D; --midnight:#0B1426; --elevated:#142746; --steel:#5684C4; --ice:#A9CAFF; --paper:#F0F4FF;
+  --bg:var(--ink); --surface:var(--midnight); --panel:var(--elevated); --accent:var(--ice);
+  --text:var(--paper); --muted:color-mix(in srgb,var(--paper) 72%,var(--steel));
+  --line:color-mix(in srgb,var(--steel) 34%,var(--ink)); --blue:var(--ice); --strong:var(--ice);
+}
+body {background:var(--ink);color:var(--paper);font-family:"Segoe UI",Arial,sans-serif}
+.site-header,.site-head,.chapter-nav,.site-footer,footer {background:var(--ink);border-color:var(--line)}
+.brand::before,.signal {background:var(--ice)}
+a:focus-visible,button:focus-visible,select:focus-visible {outline:2px solid var(--ice);outline-offset:3px}
+small,.eyebrow,figcaption,.meta {color:var(--ice)}
+.opening,.case-opening,.hero {position:relative;isolation:isolate;background:radial-gradient(ellipse at 76% 51%,var(--elevated),transparent 62%),var(--ink)}
+.opening::before,.case-opening::before,.hero::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),radial-gradient(var(--steel) .7px,transparent .8px);
+  background-size:25% 100%,9px 9px;opacity:.24;mask-image:linear-gradient(90deg,transparent 8%,black);
+}
+.opening {grid-template-columns:1fr .8fr;gap:7%;padding:clamp(3rem,6vw,6rem) clamp(1rem,4vw,4rem);border-inline:1px solid var(--line)}
+.opening figure {position:relative;border:0;padding:0;background:none}
+.opening figure img {height:auto;max-height:54svh;border-radius:48% 48% 2px 2px;box-shadow:0 22px 60px #05070d88}
+.opening figcaption {position:relative;margin:1rem auto 0;padding-top:.6rem;border-top:1px solid var(--line);max-width:24rem}
+.opening h1,.studio-home h2,.hero h1,.chapter-heading h2,.studio-study .case-opening h1 {font-weight:350;letter-spacing:-.055em}
+.opening h1 em,.hero h1 span {color:var(--ice)}
+.discipline-index {display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.discipline-index a {display:grid;grid-template-columns:1fr auto;gap:.35rem;padding:clamp(.8rem,2vw,2rem);text-decoration:none;border-left:1px solid var(--line)}
+.discipline-index span,.cash-chart figcaption span {grid-column:1/-1;color:var(--ice);font:.75rem/1.5 Consolas,monospace}
+.discipline-index strong {font-size:clamp(1rem,2vw,1.6rem);font-weight:450}.discipline-index i {font-style:normal;color:var(--ice)}
+.discipline-index a:hover,.reel-controls button:hover {background:var(--elevated)}
+.work-slide {background:linear-gradient(120deg,var(--midnight),var(--ink));border-block:1px solid var(--line);padding:clamp(.75rem,2vw,2rem)}
+.work-image img,.review-frame img {background:var(--midnight)}
+.hero-actions a:first-child,.studio-link,.action {background:var(--paper);color:var(--ink);border-radius:5px}
+.case-opening {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);align-items:center;gap:clamp(1.25rem,4vw,4rem);
+ padding:clamp(1.2rem,3.8vw,4rem);margin:1.6rem 0 4rem;border-block:1px solid var(--line);text-align:left}
+.case-opening>* {min-width:0}
+.studio-study .case-opening :is(.project-top,.intro,.review) {padding:0;margin:0;text-align:left;background:transparent;border:0}
+.studio-study .case-opening h1 {font-size:clamp(2.1rem,3.9vw,4.6rem)!important;line-height:1.03!important;color:var(--paper);white-space:normal!important;margin:1.1rem 0}
+.case-opening .back {font-size:.82rem;color:var(--ice)}
+.case-opening .review>small {display:block;text-align:left;margin-bottom:.65rem}
+.case-opening .review-frame img,.case-opening .review-frame iframe {height:clamp(16rem,31vw,31rem);width:100%;max-width:none;object-fit:contain}
+.case-opening .review-frame figcaption {text-align:left;font: .82rem/1.5 Consolas,monospace;color:var(--ice)}
+.reel-controls {border-top:1px solid var(--line);margin-top:.7rem;align-items:center;flex-wrap:wrap}
+.reel-controls select {flex:1;min-width:7rem;width:8rem;max-width:20rem;margin-right:auto;min-height:44px;background:var(--midnight);border:1px solid var(--line);color:var(--paper);padding:.4rem}
+.studio-study :is(.panel,.mv-card,.closing,.project-panel),.background-grid>.project-panel {background:var(--midnight)!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important}
+.studio-study :is(.panel,.mv-card,.closing,.project-panel) :is(h2,h3) {color:var(--ice)}
+.hero-frame {border:0;border-radius:0;background:var(--midnight)}
+.hero-grid {min-height:calc(92svh - 4.5rem)}
+.hero-art {position:relative;padding:1rem 0 0 1rem;border-left:1px solid var(--line)}
+.chapter-surface {background:linear-gradient(145deg,var(--midnight),var(--ink))}
+.performance-spread {display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:center;border-block:1px solid var(--line);padding:clamp(1rem,3vw,2.5rem) 0;margin-bottom:2rem}
+.performance-spread .metrics {border:none;padding:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.metrics>div:first-child {grid-column:1/-1}.performance-spread .metrics>div {border:0;padding:.75rem}
+.metrics strong {font-size:clamp(2.5rem,4.4vw,4.5rem);font-weight:350}
+.comparison {background:var(--midnight);border-radius:0;border:0;margin:0}
+.performance-spread .bar-row {display:grid;grid-template-columns:1fr auto}.performance-spread .track {grid-row:2;grid-column:1/-1}
+.cash-chart {margin:2.5rem 0;padding:clamp(.75rem,2.5vw,2rem);background:linear-gradient(105deg,var(--midnight),var(--ink));border-block:1px solid var(--line)}
+.cash-chart figcaption {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+.cash-series {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:1rem}
+.cash-year {text-align:center;border-left:1px solid var(--line)}
+.cash-year strong,.cash-year small {display:block;font-variant-numeric:tabular-nums;font-weight:450}
+.cash-plot {display:block;position:relative;height:clamp(7rem,13vw,11rem);background:linear-gradient(transparent calc(68% - 1px),var(--steel) 68%,transparent calc(68% + 1px))}
+.cash-plot b {position:absolute;left:32%;width:36%;height:var(--height);background:linear-gradient(var(--ice),var(--steel))}
+.cash-plot .gain {bottom:32%}.cash-plot .loss {top:68%;background:var(--steel)}
+@media(max-width:800px){.opening,.case-opening,.performance-spread {grid-template-columns:1fr}.opening figure img {max-height:40svh}.discipline-index a{grid-template-columns:1fr}.discipline-index i{display:none}.hero-art{padding:.5rem 0;border:0}.case-opening{padding:1rem}.studio-study .case-opening h1{max-width:20ch}.case-opening .review-frame img{height:clamp(12rem,52vw,24rem)}}
+@media(max-width:420px){.discipline-index {grid-template-columns:1fr}.discipline-index a {grid-template-columns:1fr 1fr;align-items:center;border-bottom:1px solid var(--line)}.discipline-index span{grid-column:auto}.cash-year strong,.cash-year small{font-size:.75rem}}
+@media(prefers-reduced-motion:no-preference){.discipline-index a,.work-image img,.review-frame img{transition:background-color .2s,filter .25s}.work-image:hover img,.review-frame a:hover img{filter:brightness(1.06)}}
+

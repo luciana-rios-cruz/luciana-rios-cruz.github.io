@@ -1,0 +1,276 @@
+:is(#machine-vision,#puzzlebot,#computed-torque,#sign-classification) .step-nav{position:relative;display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:thin}
+:is(#machine-vision,#puzzlebot,#computed-torque,#sign-classification) .step-nav button{flex:1 0 max-content;text-align:left;white-space:nowrap;padding:.55rem .65rem;color:var(--muted);transition:color .3s,background-color .3s}
+:is(#machine-vision,#puzzlebot,#computed-torque,#sign-classification) .step-nav [aria-selected=true]{background:var(--navy);color:var(--white);font-weight:600}
+:is(#machine-vision,#puzzlebot,#computed-torque,#sign-classification) .step-nav button:focus-visible{outline:2px solid var(--white);outline-offset:-4px}
+:is(#machine-vision,#puzzlebot,#computed-torque,#sign-classification) .step-nav::after{content:"";position:absolute;bottom:0;left:0;height:2px;width:var(--tab-width,0px);transform:translateX(var(--tab-left,0px));background:var(--white);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){:is(#machine-vision,#puzzlebot,#computed-torque,#sign-classification) .step-nav[data-ready]::after{transition:transform .3s ease-in-out,width .3s ease-in-out}}
+@media(prefers-reduced-motion:reduce){:is(#machine-vision,#puzzlebot,#computed-torque,#sign-classification) .step-nav button{transition:none}}
+/* The illuminated backing and underline travel together. */
+:is(#machine-vision,#puzzlebot,#computed-torque,#sign-classification) .step-nav button{position:relative;z-index:1}
+:is(#machine-vision,#puzzlebot,#computed-torque,#sign-classification) .step-nav [aria-selected=true]{background:transparent}
+:is(#machine-vision,#puzzlebot,#computed-torque,#sign-classification) .step-nav::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:var(--tab-width,0px);
+  transform:translateX(var(--tab-left,0px));background:linear-gradient(0deg,var(--deep),transparent);
+  pointer-events:none
+}
+:is(#machine-vision,#puzzlebot,#computed-torque,#sign-classification) .step-nav::after{z-index:2;box-shadow:0 -1px 4px rgba(241,241,235,.22)}
+@media(prefers-reduced-motion:no-preference){
+  :is(#machine-vision,#puzzlebot,#computed-torque,#sign-classification) .step-nav[data-ready]::before{transition:transform .3s ease-in-out,width .3s ease-in-out}
+}
+#puzzlebot .explore-grid{grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);align-items:start;gap:16px clamp(18px,2.5vw,45px)}
+#puzzlebot .system-view{align-self:start}
+#puzzlebot .image-plane{display:grid;place-items:center;padding:clamp(12px,1.6vw,25px);background:var(--navy);border:1px solid var(--rule)}
+#puzzlebot .pb-plate{position:relative;width:min(100%,calc(var(--pb-ratio,1.5) * clamp(300px,49vh,500px)))}
+#puzzlebot .system-image{width:100%;height:auto;max-height:none;filter:none}
+#puzzlebot .markers{position:absolute;inset:0;pointer-events:none}
+#puzzlebot .markers button{width:40px;height:40px;min-width:0;font: .85rem Consolas,monospace;background:var(--navy);color:var(--white);box-shadow:0 2px 8px #05070d55}
+#puzzlebot .markers [aria-pressed=true]{background:var(--white);color:var(--black)}
+#puzzlebot .explanation{border-left:1px solid var(--rule);padding-left:clamp(12px,1.5vw,22px)}
+#puzzlebot .stage-id{border-bottom:1px solid var(--rule);padding-bottom:.6rem}
+#puzzlebot .evidence{display:block;background:var(--navy);padding:7px;margin-top:.85rem}
+#puzzlebot .evidence img{height:auto;max-height:clamp(150px,20vh,230px);width:100%;object-fit:contain}
+#puzzlebot .evidence span,#puzzlebot .pb-options{font:.78rem/1.5 Consolas,monospace}
+#puzzlebot .evidence span{display:block;padding:.5rem .25rem 0;text-transform:uppercase;letter-spacing:.08em}
+.pb-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:.7rem}
+.pb-options:empty{display:none}
+.pb-options button{background:none;border:0;border-bottom:1px solid var(--rule);min-height:44px;padding:4px .25rem;color:var(--muted)}
+.pb-options [aria-pressed=true]{border-color:var(--white);color:var(--white)}
+#puzzlebot .pb-film{position:relative;display:block;overflow:hidden;width:100%;height:96px;background:var(--navy)}
+.pb-film img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.25)}
+.pb-film.film-0{background:#e9edf1}.pb-film.film-0 img{object-fit:contain}
+.pb-film .pb-alternate{position:absolute;inset:0;opacity:0}
+.pb-film .pb-overview{position:absolute;inset:0;opacity:0}
+.pb-film.film-1 img{object-position:50% 32%}
+.pb-film .pb-sweep{position:absolute;inset:0 auto 0 0;width:2px;background:white;opacity:0}
+.pb-film .pb-progress{position:absolute;bottom:0;left:0;height:3px;width:93.333%;background:#f0f4ff;transform-origin:left}
+#puzzlebot .pb-compare{height:var(--inspection-height);justify-items:start}
+#puzzlebot .pb-compare .pb-plate{width:27%}
+@media(min-width:781px){#puzzlebot .image-plane{padding:clamp(14px,1.2vw,22px)}}
+@media(max-width:780px){#puzzlebot .explore-grid{grid-template-columns:1fr}#puzzlebot .explanation{padding:0;border:0}#puzzlebot .pb-plate{width:min(100%,calc(var(--pb-ratio,1.5) * 380px))}}
+
+#puzzlebot .markers button{width:auto;min-width:44px;height:28px;padding:0 6px;border-radius:3px;font: .7rem/1 Consolas,monospace;z-index:1}
+.pb-region{position:absolute;border:1.5px solid var(--white);outline:1px solid var(--deep);background:#14274618;pointer-events:none}
+.pb-annotation{font-size:.95rem;color:var(--muted);margin:.8rem 0}
+.pb-annotation b{display:block;color:var(--white);font:.82rem/1.65 Consolas,monospace}
+.pb-annotation:empty,#puzzlebot [hidden]{display:none}
+.pb-timing{margin-top:1.25rem;padding:1.05rem;border-block:1px solid var(--rule);background:linear-gradient(110deg,var(--navy),var(--black))}
+.pb-timing figcaption,.pb-timing small{font:.8rem/1.6 Consolas,monospace;color:var(--muted)}
+.pb-timing p{display:flex;align-items:baseline;gap:.5rem;margin:.7rem 0;font-size:.85rem}
+.pb-timing strong{font:350 clamp(2rem,3vw,3rem)/1 "Segoe UI",sans-serif}
+.pb-timing p span{margin-left:auto}
+.pb-time-track{height:10px;border-right:2px solid var(--white);background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 11.111%);margin:1rem 0}
+.pb-time-track i{display:block;width:93.333%;height:3px;position:relative;top:3px;background:var(--muted);transform-origin:left}
+.pb-film svg{width:100%;height:100%;display:block}
+.pb-film .pb-route{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:1;opacity:.85}
+.pb-film .pb-transfer{fill:#0b1426;stroke:#fff;stroke-width:3}
+@media(max-width:500px){#puzzlebot .markers button{font-size:.65rem;min-width:37px;padding:0 3px}}
+
+#puzzlebot .inspect-main{cursor:default}
+#puzzlebot .system-view{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:.75rem}
+#puzzlebot .system-view .image-plane{grid-column:1/-1}
+#puzzlebot .pb-inspect{min-height:44px;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--white);font:500 .8rem/1.4 Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;cursor:zoom-in}
+#puzzlebot .pb-inspect:is(:hover,:focus-visible){border-color:var(--white)}
+#puzzlebot .markers button{opacity:.84}
+#puzzlebot .markers button:is(:hover,:focus-visible,[aria-pressed=true]){opacity:1;outline:1px solid var(--white);outline-offset:2px}
+#puzzlebot[data-stage=architecture] .pb-annotation{background:var(--navy);border-inline-start:2px solid var(--muted);padding:.75rem 1rem}
+#puzzlebot .pb-annotation small{display:block;text-transform:uppercase;letter-spacing:.12em;font:.72rem/1.5 Consolas,monospace}
+#puzzlebot[data-stage=architecture] .pb-annotation b{font-weight:500;font-family:inherit;font-size:1.12rem;margin:.18rem 0}
+#puzzlebot .film-0 img{filter:none}
+#puzzlebot[data-stage=robots] :is(.system-image,.evidence img),
+.inspection-viewer img:is([src$="/pb-1200-envelope.png"],[src$="/pb-1300-envelope.png"],[src$="/pb-irb1200-reach.png"],[src$="/pb-irb1300-reach.png"]){filter:grayscale(1)}
+#puzzlebot[data-stage=architecture] .system-view{align-self:start}
+
+#puzzlebot .pb-strip{margin-top:clamp(16px,1.35vw,22px)}
+#puzzlebot .case-link{margin-top:clamp(12px,1.1vw,18px)}
+#puzzlebot .pb-annotation{margin-block:.55rem}
+#puzzlebot .evidence{margin-top:.6rem}
+
+#puzzlebot .pb-equipment-rails{
+  position:absolute;inset:0;display:grid;
+  grid-template-columns:var(--rail-width) 1fr var(--rail-width);
+  align-items:center;pointer-events:none
+}
+#puzzlebot .pb-identity,#puzzlebot .pb-function{padding-inline:14px}
+#puzzlebot .pb-identity small{display:block;color:var(--muted);font:.78rem/1.5 Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+#puzzlebot .pb-identity strong{display:block;font-weight:500;font-size:1.3rem;line-height:1.25;margin-top:.35rem}
+#puzzlebot .pb-function{grid-column:3;margin:0;font-size:1rem;line-height:1.45}
+#puzzlebot .pb-equipment-rails.below-image{
+  position:static;width:100%;grid-template-columns:minmax(6rem,1fr) minmax(0,2fr);
+  gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)
+}
+#puzzlebot .below-image .pb-function{grid-column:2}
+#puzzlebot .below-image :is(.pb-identity,.pb-function){padding:0}
+
+#puzzlebot .pb-film .pb-layer{position:absolute;inset:0;width:100%;height:100%;display:block}
+#puzzlebot .pb-film.film-0{background:#e9edf1}
+#puzzlebot .pb-film .pb-second{opacity:0;background:var(--navy)}
+#puzzlebot .film-0 .pb-second{background:#e9edf1}
+#puzzlebot .pb-ink,#puzzlebot .pb-flow{fill:none;stroke:#f0f4ff;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #05070d)}
+#puzzlebot .pb-ink>*{vector-effect:non-scaling-stroke;stroke-width:1.7}
+#puzzlebot .pb-flow{stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1}
+#puzzlebot .pb-runner{fill:#f0f4ff;stroke:#142746;stroke-width:3}
+#puzzlebot :is(.pb-runner,.pb-stations circle,.pb-detect circle,.pb-label-target,.pb-contact,.pb-cups ellipse,.pb-scan,.pb-label-scan,.pb-jaw-a,.pb-jaw-b){opacity:0}
+#puzzlebot .motion-scene:is(:hover,:focus-visible) .pb-ink>*{stroke-width:2.2}
+
+#puzzlebot .pb-playback:not([hidden]){
+  display:block;min-height:32px;margin:4px 0;padding:3px 8px;
+  border:1px solid var(--rule);background:var(--navy);color:var(--white);
+  font:.78rem/1.3 Consolas,monospace;cursor:pointer
+}
+#puzzlebot .pb-playback:hover{border-color:var(--muted)}
+#puzzlebot .pb-process-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#puzzlebot .pb-process-layer g{display:none;fill:none;stroke:#eaf5ff;filter:drop-shadow(0 1px 2px #081323)}
+#puzzlebot .pb-process-layer :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:1.8}
+#puzzlebot .pb-process-layer[data-active=pack] [data-process=pack],
+#puzzlebot .pb-process-layer[data-active=inspect] [data-process=inspect],
+#puzzlebot .pb-process-layer[data-active=palletize] [data-process=palletize]{display:block;animation:pb-process-presence 3s ease both}
+#puzzlebot .pb-process-layer [pathLength]{stroke-dasharray:1;animation:pb-process-trace 1.8s ease both}
+#puzzlebot .pb-process-layer rect{fill:#a6c9e3;stroke:#243c51}
+#puzzlebot .pb-pack-part{animation:pb-pack-part 1.8s ease-in-out both}
+#puzzlebot .pb-pallet-box{animation:pb-pallet-box 1.8s ease-in-out both}
+#puzzlebot .pb-process-scan{animation:pb-process-scan 1.45s ease-in-out .3s both}
+#puzzlebot .pb-process-check{animation:pb-process-check .4s ease 1.2s both}
+#puzzlebot .pb-process-check + .pb-process-check{animation-delay:1.5s}
+#puzzlebot.pb-paused .pb-process-layer *{animation-play-state:paused}
+#puzzlebot .pb-workflow li>div{padding-block:3px;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+#puzzlebot .pb-workflow .pb-process-active>div{border-color:#8aafce;color:#dcedff}
+#puzzlebot .pb-outgoing{position:absolute;inset:0;width:100%;pointer-events:none;z-index:1}
+#puzzlebot[data-stage=robots] :is(.pb-plate,.inspect-main,.evidence){position:relative}
+#puzzlebot[data-stage=robots] .pb-plate{width:100%}
+#puzzlebot[data-stage=robots] .system-image{height:var(--pb-main-height,360px);object-fit:contain}
+#puzzlebot[data-stage=robots] .evidence img{height:var(--pb-evidence-height,150px);object-fit:contain}
+#puzzlebot[data-stage=robots] .description{min-block-size:3lh}
+@keyframes pb-process-presence{0%,100%{opacity:0}12%,87%{opacity:1}}
+@keyframes pb-process-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pb-pack-part{0%,12%{transform:translate(0,0)}36%{transform:translate(8px,-4px)}100%{transform:translate(21px,-12px)}}
+@keyframes pb-pallet-box{0%,15%{transform:translate(0,0)}55%{transform:translate(3px,9px)}100%{transform:translate(7px,16px)}}
+@keyframes pb-process-scan{from{transform:translateY(0)}to{transform:translateY(5px)}}
+@keyframes pb-process-check{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  #puzzlebot .pb-process-layer{display:none}
+  #puzzlebot .pb-workflow li>div{transition:none}
+}
+@media(min-width:1025px){
+  #puzzlebot.project-route-active{
+    --pb-main-height:clamp(205px,calc(53svh - 105px),420px);
+    --pb-evidence-height:clamp(85px,calc(24svh - 74px),167px);
+    --section-gap:5px;--strip-height:clamp(60px,9svh,94px);padding-block:5px 0
+  }
+  html[data-project-view] .landing:has(#puzzlebot.project-route-active){padding-bottom:0}
+  #puzzlebot.project-route-active > h2{margin-block:3px 5px;font-size:clamp(1.9rem,min(3.2vw,4.7svh),3.3rem)}
+  #puzzlebot.project-route-active .pb-plate{width:min(100%,calc(var(--pb-ratio,1.5) * var(--pb-main-height)))}
+  #puzzlebot.project-route-active[data-stage=robots] .pb-plate{width:100%}
+  #puzzlebot.project-route-active .pb-film{height:var(--strip-height)}
+  #puzzlebot.project-route-active .pb-options{margin-top:3px}
+  #puzzlebot.project-route-active .pb-options button{min-height:32px}
+  #puzzlebot.project-route-active .pb-workflow{margin-block:5px;padding-block:4px}
+  #puzzlebot.project-route-active .pb-workflow p{font-size:.93rem}
+  #puzzlebot.project-route-active .pb-objective{grid-column:1/-1;margin-block:4px;padding-block:5px}
+  #puzzlebot.project-route-active .evidence img{height:var(--pb-evidence-height);max-height:none}
+  #puzzlebot.project-route-active :is(.motion-strip,.case-link){margin-top:5px}
+  #puzzlebot.project-route-active .case-link{min-height:40px;padding-block:4px}
+  #puzzlebot.project-route-active .pb-timing{margin-top:8px;padding:12px}
+}
+
+@media(min-width:1025px){
+  #puzzlebot.project-route-active .explanation{position:relative}
+  #puzzlebot.project-route-active .pb-playback:not([hidden]){
+    position:absolute;right:0;top:0;min-height:24px;margin:0;padding-block:1px
+  }
+  #puzzlebot.project-route-active:is([data-stage=architecture],[data-stage=robots]) .stage-id{min-height:25px;padding-right:135px}
+}
+@media(min-width:1025px) and (max-height:820px){
+  #puzzlebot.project-route-active{
+    --pb-main-height:clamp(190px,calc(57svh - 160px),310px);
+    --pb-evidence-height:clamp(78px,calc(29svh - 124px),114px);
+    --strip-height:clamp(50px,calc(16svh - 60px),72px)
+  }
+  #puzzlebot.project-route-active .explore-grid{grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);column-gap:18px}
+  #puzzlebot.project-route-active .evidence:not([hidden]){display:flex;align-items:center;gap:8px}
+  #puzzlebot.project-route-active .evidence img{width:50%;max-width:60%;flex:none}
+  #puzzlebot.project-route-active .evidence span{padding:4px}
+  #puzzlebot.project-route-active[data-stage=architecture] .evidence img{height:clamp(89px,calc(30svh - 118px),123px)}
+}
+
+#puzzlebot:is([data-stage=grippers],[data-stage=vision]) :is(.inspect-main,.evidence){position:relative}
+@media(min-width:1025px){
+  #puzzlebot.project-route-active:is([data-stage=grippers],[data-stage=vision]) .stage-id{
+    min-height:25px;padding-right:135px
+  }
+}
+@media(min-width:1025px) and (max-width:1600px){
+  #puzzlebot.project-route-active:is([data-stage=grippers],[data-stage=vision]) .description{min-block-size:3lh}
+}
+
+/* Use the primary frame height for the wider plan, with room for equipment labels. */
+@media (min-width: 781px) {
+  #puzzlebot[data-image-role=plan] .pb-plate {
+    width: min(100%, calc((1030 / 609) * var(--pb-main-height, clamp(300px, 49vh, 500px))));
+  }
+}
+@media (min-width: 1025px) {
+  #puzzlebot[data-image-role=plan].project-route-active .pb-plate {
+    max-width: calc(100% - 210px);
+    min-height: var(--pb-main-height);
+    align-content: center;
+  }
+  #puzzlebot[data-image-role=plan] .pb-function {
+    padding-inline: 8px;
+  }
+}
+
+/* Preserve the mobile primary frame and the original secondary image box. */
+#puzzlebot[data-image-role=plan] .system-image {
+  aspect-ratio: 1030 / 609;
+  object-fit: contain;
+}
+@media (max-width: 780px) {
+  #puzzlebot[data-image-role=plan] .system-image { aspect-ratio: 825 / 754; }
+}
+#puzzlebot[data-image-role=plan] .evidence img {
+  aspect-ratio: 1030 / 609;
+}
+#puzzlebot[data-image-role=plan] .markers {
+  visibility: hidden;
+}
+
+/* Keep the existing dotted background layers over a Puzzlebot-only navy base. */
+html[data-project-view] body:has(#puzzlebot.project-route-active),
+html:not([data-project-view]) body:has(#puzzlebot:target) {
+  background-color: #090f1c;
+}
+
+/* Keep the CAD grayscale while letting the navy panel show around it. */
+#puzzlebot[data-stage=robots] :is(.system-image,.evidence img) {
+  background: transparent;
+}
+
+/* Retain the previous image boxes while containing the replacement artwork. */
+#puzzlebot[data-image-role=cell] .evidence img[src$="/pb-station-plan-english.png"] {
+  aspect-ratio: 1030 / 609;
+}
+#puzzlebot[data-stage=vision] img[src$="/pb-component-inspection-results.png"] {
+  aspect-ratio: 1280 / 682;
+}
+#puzzlebot[data-stage=vision] img[src$="/pb-label-qr-inspection.png"] {
+  aspect-ratio: 1280 / 766;
+}
+
+/* Give both Vision Inspection screenshots the full primary media width. */
+#puzzlebot[data-stage=vision] .image-plane {
+  padding: 2px;
+}
+#puzzlebot[data-stage=vision] .pb-plate {
+  width: 100%;
+}
+#puzzlebot[data-stage=vision] .system-image {
+  height: clamp(230px, 42svh, 450px);
+  max-height: none;
+  object-fit: contain;
+}
+@media (max-width: 780px) {
+  #puzzlebot[data-stage=vision] .system-image {
+    height: auto;
+    aspect-ratio: 1576 / 829;
+  }
+}

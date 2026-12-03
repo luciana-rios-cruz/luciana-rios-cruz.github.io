@@ -1,0 +1,167 @@
+#computed-torque .explore-grid{grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);align-items:center;gap:clamp(16px,2vw,32px)}
+#computed-torque .system-view{align-self:center}
+#computed-torque .image-plane{display:grid;align-items:center;background:transparent;padding:0}
+#computed-torque .system-image{width:100%;height:auto;max-height:clamp(300px,49vh,540px);object-fit:contain}
+#computed-torque .evidence img{width:100%;height:auto;max-height:clamp(155px,24vh,245px);object-fit:contain}
+#computed-torque .stage-id{border-bottom:1px solid var(--rule);padding-bottom:.6rem}
+#computed-torque .ctc-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;border-block:1px solid var(--rule);background:var(--navy)}
+.ctc-strip button{min-width:0;display:grid;justify-items:stretch;gap:5px;text-align:left;padding:14px 18px;background:transparent;border:0}
+.ctc-strip button+button{border-left:1px solid var(--rule)}
+.ctc-module-name{display:flex;justify-content:space-between;font:.82rem/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.09em}
+.ctc-module-name i{font-style:normal}.ctc-strip svg{width:100%;height:94px}
+
+.ctc-strip button{padding:7px 12px;gap:3px}
+.ctc-strip svg{height:110px;display:block}
+.ctc-arm .axis,.ctc-tracking .axis{fill:none;stroke:var(--muted);opacity:.23}
+.ctc-arm .links{fill:none;stroke:var(--white);stroke-width:5.5;stroke-linecap:round}
+.ctc-arm circle{fill:var(--navy);stroke:var(--white);stroke-width:2}
+.ctc-arm .tip-path,.ctc-arm .tip-trail{fill:none;stroke:var(--muted)}
+.ctc-arm .tip-path{stroke-dasharray:2 3;opacity:.55}
+.ctc-arm .tip-trail{stroke-width:2}
+.ctc-flow .wire{stroke:var(--muted);fill:none;marker-end:url(#ctc-arrow);transition:stroke .2s}
+.ctc-flow rect{fill:var(--deep);stroke:var(--rule)}
+.ctc-flow text{fill:var(--white);font:12px Consolas,monospace;text-anchor:middle}
+.ctc-flow .pulse{fill:var(--white);pointer-events:none}
+.ctc-flow:has([data-node=reference]:hover) [data-route=reference],
+.ctc-flow:has([data-node=controller]:hover) [data-route=torque],
+.ctc-flow:has([data-node=dynamics]:hover) [data-route=return]{stroke:var(--white);stroke-width:2}
+.ctc-flow [data-node]:hover rect{stroke:var(--muted)}
+.ctc-tracking .desired,.ctc-tracking .response{fill:none;stroke-linecap:round}
+.ctc-tracking .desired{stroke:var(--white);stroke-width:3.2}
+.ctc-tracking .response{stroke:#8e98a6;stroke-width:1.8;stroke-dasharray:5 3}
+.ctc-tracking .desired-dot{fill:var(--white)}
+.ctc-tracking .response-dot{fill:#8e98a6;stroke:var(--navy);stroke-width:1}
+@media(max-width:780px){#computed-torque .explore-grid{grid-template-columns:1fr}#computed-torque .ctc-strip{grid-template-columns:1fr}.ctc-strip button+button{border-left:0;border-top:1px solid var(--rule)}}
+#computed-torque .markers:empty{display:none}
+#computed-torque .ctc-strip small{font:.82rem/1.5 Consolas,monospace;color:var(--muted)}
+#computed-torque [data-control-stage="2"] .system-image{max-height:clamp(320px,63vh,650px)}
+
+#computed-torque [data-control-stage="2"] .system-image{background:transparent}
+#computed-torque [data-control-stage="3"] .system-image{max-height:clamp(360px,56vh,590px);background:transparent}
+.inspection-viewer[data-ctc] .inspection-pan img{margin-inline:auto}
+.inspection-viewer[data-ctc] header{padding:4px 1vw}
+
+.inspection-viewer[data-ctc] .inspection-pan:not(.zoomed):has(img[src$="/ctc-control-strategy.png"]){display:grid;place-items:center}
+.inspection-viewer[data-ctc] .inspection-pan:not(.zoomed) img[src$="/ctc-control-strategy.png"]{width:90vw;height:auto;max-height:90dvh;object-fit:contain}
+
+#computed-torque .ctc-document{display:none;margin:0}
+#computed-torque [data-control-stage="0"] .ctc-document{display:block}
+.ctc-document figcaption{font:.78rem/1.5 Consolas,monospace;letter-spacing:.1em;color:var(--muted);margin:.75rem 0 .45rem}
+.ctc-document-frame{position:relative;border:1px solid var(--rule);background:var(--navy)}
+.ctc-document-scroll{height:clamp(240px,30vh,320px)}
+#computed-torque [data-control-stage="0"] .evidence{display:inline-flex;width:auto;margin:.25rem 0 0;padding:.3rem 0;min-height:44px;background:transparent;border:0}
+#computed-torque [data-control-stage="0"] .evidence img{display:none}
+#computed-torque [data-control-stage="0"] .evidence span{text-transform:none;margin:0;padding:0}
+
+#computed-torque .ctc-extended{display:none}
+#computed-torque [data-control-stage="0"] .image-plane{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#computed-torque [data-control-stage="0"] .inspect-main{display:block;height:clamp(210px,28vw,420px);min-width:0;background:#303030}
+#computed-torque [data-control-stage="0"] .inspect-main img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;background:transparent}
+@media(max-width:560px){
+  #computed-torque [data-control-stage="0"] .inspect-main{height:clamp(220px,71vw,340px)}
+}
+
+#computed-torque [data-control-stage="0"] .image-plane > .ctc-workflow {
+  grid-column: 1 / -1;
+  background: var(--navy);
+}
+#computed-torque [data-control-stage="0"] .ctc-document-scroll > .ctc-workflow {
+  background: transparent;
+}
+#computed-torque [data-control-stage="0"] .ctc-document-scroll .inspect-main {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+#computed-torque [data-control-stage="0"] .ctc-document-scroll .inspect-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ctc-secondary-configurations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 8px;
+  height: 100%;
+}
+
+/* Retain the original media height while giving either asset the full slot. */
+#computed-torque [data-control-stage][data-ctc-pair-swapped] .image-plane .inspect-main {
+  width: 100%;
+}
+#computed-torque [data-control-stage][data-ctc-pair-swapped] :is(.system-image, .evidence img) {
+  display: block;
+  width: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* The concept shares the existing graph slot only while States is primary. */
+#computed-torque [data-control-stage="3"] .image-plane:has(.ctc-joint-response:not([hidden])) {
+  container-type: inline-size;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(8px, 1vw, 14px);
+}
+#computed-torque [data-control-stage="3"]:not([data-ctc-pair-swapped]) .system-image {
+  height: min(calc(100cqw * 607 / 507), var(--visual-height, clamp(360px, 56vh, 590px)));
+  object-fit: contain;
+}
+.ctc-joint-response:not([hidden]) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  min-width: 0;
+  height: min(calc(100cqw * 607 / 507), var(--visual-height, clamp(360px, 56vh, 590px)));
+  min-height: 0;
+  padding: clamp(6px, 1vw, 12px);
+  border: 1px solid var(--rule);
+  background: var(--navy);
+  color: var(--muted);
+  text-align: center;
+  font: .78rem/1.35 Consolas, monospace;
+}
+.ctc-joint-response svg { width: 100%; height: 100%; min-height: 0; }
+.ctc-concept-datum { fill: none; stroke: #657587; stroke-width: 1.5; }
+.ctc-concept-links { fill: none; stroke: #e6edf2; stroke-width: 5; stroke-linecap: round; }
+.ctc-concept-halo { fill: none; stroke: #a9d8ef; stroke-width: 2; }
+.ctc-concept-joint { fill: #0b1426; stroke: #e6edf2; stroke-width: 2; }
+.ctc-concept-tip { fill: #b7dced; }
+.ctc-joint-response text { fill: #cbd9e3; font: 15px Consolas, monospace; }
+
+@media (max-width: 560px) {
+  #computed-torque [data-control-stage="3"]:not([data-ctc-pair-swapped]) .system-image,
+  .ctc-joint-response:not([hidden]) {
+    height: calc((100cqw - 8px) * 607 / 1014);
+  }
+}
+
+/* The original code image still sizes the slot and opens on explicit inspection. */
+#computed-torque [data-control-stage="2"] .image-plane:has(.ctc-tracking-code:not([hidden])) .system-image {
+  visibility: hidden;
+}
+.ctc-tracking-code:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.ctc-tracking-code svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ctc-code-progress {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: .2rem .55rem;
+  color: var(--white);
+  background: var(--navy);
+  font: .78rem/1.35 Consolas, monospace;
+}

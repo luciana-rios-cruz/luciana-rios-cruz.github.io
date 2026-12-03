@@ -1,0 +1,186 @@
+@import url("portfolio-navigation.css");
+/* Shared visual layer for the eight full case studies. Page sheets own layout. */
+body.full-case {
+  color-scheme:dark;
+  --case-ink:#040506;
+  --case-inset:#07090b;
+  --case-panel:#0a0c0f;
+  --case-raised:#101317;
+  --case-rule:#495057;
+  --case-ice:#a8ddf2;
+  --case-text:#f2f5f7;
+  --case-muted:#bcc6ce;
+  --case-surface:linear-gradient(154deg,#101317,#07090b 57%,#0d1013);
+  --case-control:linear-gradient(160deg,#131619,#08090b);
+  --case-active:radial-gradient(ellipse at 50% 0%,#7dc6e326,transparent 72%),#101519;
+
+  --bg:var(--case-ink);--ink:var(--case-ink);
+  --panel:var(--case-raised);--surface:var(--case-panel);
+  --midnight:var(--case-panel);--elevated:var(--case-raised);
+  --line:var(--case-rule);--accent:var(--case-ice);--ice:var(--case-ice);
+  --text:var(--case-text);--muted:var(--case-muted);--paper:var(--case-text);
+  --ctc-panel:var(--case-panel);--ctc-line:var(--case-rule);
+  --pb-surface:var(--case-surface);--pb-line:var(--case-rule);
+  --sign-surface:var(--case-surface);--tr-surface:var(--case-surface);--hc-surface:var(--case-surface);
+  --navy:var(--case-panel);--black:var(--case-ink);--rule:var(--case-rule);
+  --white:var(--case-text);--inspection-ink:var(--case-ink);
+  background:var(--case-ink);color:var(--case-text);
+}
+
+.full-case .carrier-environment {opacity:.33}
+.full-case :is(.site-head,.chapter-nav,.site-footer) {background-color:var(--case-ink);border-color:var(--case-rule)}
+.full-case :is(.hero,.chapter-surface) {background:transparent}
+.full-case .chapter::before {background-color:#64757f}
+.full-case :is(.hero,.case-opening)::before {opacity:.13}
+
+/* Evidence and working surfaces retain their existing footprints. */
+.full-case :is(
+  .vc-panel,[data-vc-carousel],.vc-flow li,
+  .pb-cell,.pb-series,.pb-batch,.pb-budget,.pb-metrics div,.pb-architecture li,.pb-tools li,
+  .ctc-panel,.ctc-switch article,.ctc-evidence,.ctc-equations>div,.ctc-metrics>div,.ctc-tools>li,
+  .sign-panel,.sign-tools li,.sign-stage-note,
+  .tr-panel,.tr-cards>*,.tr-metrics>div,.hc-panel,.hc-metrics>div,
+  .sequence-visual,.network-traces,.plant-study,.finance-sheet,.cash-chart,
+  .baseline-story,.baseline-comparison,.cycle-visual,.role-exhibits article,.software-use>div,.validation-results div
+) {background:var(--case-surface);border-color:var(--case-rule)}
+
+.full-case :is(
+  .vc-contents,.pb-contents,.ctc-contents,.sign-contents,.tr-contents,.hc-contents,
+  .ctc-signal li,.ctc-decision strong,.ctc-code-flow li,.ctc-topic,
+  .ctc-code-excerpt,.sign-matlab,.sign-class-flow,.sign-result-evidence dl,.sign-prepared dl,
+  .tr-chain li,.tr-status,.tr-findings details,.hc-selector .hc-detail-deck,
+  .hc-note,.cc-diagram,.cell-diagram,.network-traces details[open]
+) {background:var(--case-panel);border-color:var(--case-rule)}
+
+.full-case :is(
+  .hero-frame,.hero-player,.hero-playback,.comparison,.lightbox-stage,
+  .image-link,.story-visual,.step-image,.transition-scene img,.collection-menu img,
+  .vc-figure a,.vc-evidence-pair .vc-figure a,.vc-video iframe,
+  .pb-evidence a,.pb-video iframe,.ctc-figure a,.ctc-video iframe,.ctc-robot,
+  .sign-evidence a,.tr-figure a,.tr-marker-map,.tr-video-frame,.tr-peripheral-layout>figure,
+  .hc-figure a,.hc-cad-image,.hc-concept svg,.hc-video-frame
+) {background-color:var(--case-inset);border-color:var(--case-rule)}
+
+.full-case :is(.vc-panel,[data-vc-carousel],.vc-flow li,.pb-cell,.pb-series,.pb-batch,.pb-budget,.pb-evidence a,.ctc-figure a) {border-radius:8px}
+
+/* Keep the reference controller's corner treatment and remove residual fills elsewhere. */
+.full-case.ctc-case :is(#overview,#implementation,#gains,#language,.ctc-hero).shell,
+.full-case.ctc-case :is(#results article,#results .ctc-results-tracking,#results .ctc-results-joints,#contribution .ctc-contribution>li,#contribution .ctc-contribution-reflection,#tools .ctc-tools),
+.full-case.sign-case #classification-workflow .sign-workflow {background:var(--case-surface)}
+.full-case.ctc-case :is(#implementation,#gains) :is(.ctc-metrics>div,[role=tabpanel],.ctc-gain,.ctc-figure,.ctc-source-card) {background:var(--case-surface)}
+.full-case.ctc-case :is(#controller,#architecture) {--engineering-surface:var(--case-surface)}
+.full-case.ctc-case #overview {--overview-surface:var(--case-surface)}
+.full-case.ctc-case #language {--opening-surface:var(--case-surface)}
+.full-case.ctc-case #implementation .ctc-source-flow li {background:var(--case-panel)}
+.full-case.ctc-case :is(#results button,#tools button,#tools .ctc-tools-return a) {background:var(--case-control);border-color:var(--case-rule)}
+.full-case .finance-sheet .ledger thead {background:var(--case-raised)}
+.full-case.ctc-case .ctc-opening-frame {--opening-surface:var(--case-surface)}
+.full-case.vision-case #testing-results :is(.vc-results-flowchart,.vc-results-workflow) {background:var(--case-panel);border-color:var(--case-rule)}
+
+/* Transport, navigation, selectors, and disclosures share a quieter control treatment. */
+.full-case :is(
+  button,select,summary,[role=tab],.case-return-nav a,.production-strip a,
+  .ctc-return a,.ctc-opening-return a,.ctc-tools-return a,.ctc-contents a,
+  .sign-return a,.sign-contents a,.tr-return a,.tr-contents a,.tr-controls a,
+  .hc-return a,.hc-contents a,.vc-contents a,.pb-contents a,.expand
+) {
+  background:var(--case-control);border-color:var(--case-rule);
+  color:var(--case-text);
+}
+.full-case :is(button,select,[role=tab],.case-return-nav a,.vc-contents a,.pb-contents a) {border-radius:7px}
+.full-case :is(.cell-pin,.hc-marker,.tr-marker-map button) {border-radius:50%}
+.full-case :is(.vc-contents,.pb-contents) a {border:1px solid var(--case-rule);padding:.25em .6em}
+.full-case summary {border-radius:5px}
+.full-case :is(button,select,summary,[role=tab],.case-return-nav a,.ctc-contents a,.sign-contents a,.tr-contents a,.hc-contents a,.vc-contents a,.pb-contents a):not(:disabled):hover {border-color:#86a8b8}
+
+.full-case :is(button,a,[role=tab]):is([aria-pressed=true],[aria-selected=true],[aria-current=location]),
+.full-case.ctc-case #controller .ctc-loop-steps [aria-pressed=true],
+.full-case.ctc-case :is(#implementation,#gains,#results) :is([aria-selected=true],[aria-pressed=true]),
+.full-case.vision-case #testing-results .vc-results-workflow [aria-current=step],
+.full-case.ctc-case #architecture .ctc-ros .ctc-signal-active,
+.full-case.ctc-case #tools .ctc-tools li[data-tool-active] {
+  background:var(--case-active);border-color:#91bfd1;
+  box-shadow:inset 0 0 10px #8cd8f315;
+}
+.full-case :is(a,button,input,select,summary,[tabindex]):focus-visible {outline-color:var(--case-ice)}
+.full-case input[type=range] {accent-color:var(--case-ice)}
+
+.full-case :is(.inspection-float,.inspection-viewer button,.lightbox button,.lightbox a) {background:var(--case-control);border-color:var(--case-rule)}
+.full-case :is(.inspection-viewer[open],.lightbox,.ctc-viewer,.pb-viewer,.vc-viewer) {background:var(--case-ink);border-color:var(--case-rule)}
+.full-case :is(.inspection-viewer header,.vc-viewer header,.pb-viewer figure:fullscreen) {background:var(--case-panel)}
+.full-case dialog::backdrop {background:#040506eb}
+
+/* Portfolio return links share one layout independently of section navigation. */
+.full-case .full-case-return {
+  position:relative;display:flex;flex-wrap:wrap;gap:.5rem;
+  align-items:center;padding-block:.65rem;
+}
+.full-case .full-case-return > a {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:.4rem .8rem;border:1px solid var(--case-rule);border-radius:7px;
+  background:var(--case-control);color:var(--case-text);font:500 .875rem/1.2 system-ui,sans-serif;
+  text-decoration:none;transition:border-color .18s ease,background-color .18s ease;
+}
+.full-case .full-case-return > a:hover {border-color:#86a8b8;background:var(--case-raised)}
+.full-case :is(.sign-top,.sign-ending) {padding-block:0}
+.full-case .sign-ending .full-case-return {margin-block-end:.65rem}
+@media (prefers-reduced-motion:reduce) {.full-case .full-case-return > a {transition:none}}
+
+/* Compact the chapter rhythm without changing evidence, type sizes, or control targets. */
+@media (min-width:1000px) {
+  .full-case main :is(.chapter,.pb-chapter,.ctc-chapter,.sign-chapter,.tr-chapter,.hc-chapter):not(:is(.hero,.pb-hero,.ctc-hero,.sign-hero,.tr-hero,.hc-hero)) {
+    padding-block:clamp(22px,3.8svh,38px);
+  }
+  .full-case main :is(.chapter-heading,.pb-chapter > header,.ctc-chapter > header,.sign-chapter > header,.tr-chapter > header,.hc-chapter > header) {
+    margin-bottom:clamp(12px,2.1svh,21px);
+  }
+  .full-case.tractor-case .tr-wide img {max-height:min(46svh,490px)}
+  .full-case.hydraulic-case .hc-route-figure img {max-height:min(49svh,515px)}
+}
+@media (min-width:1000px) and (max-height:940px) {
+  .full-case #baseline .baseline-stages article {padding:clamp(16px,2.4svh,24px)}
+  .full-case #baseline :is(.baseline-stages figure .image-link,.cycle-visual,.baseline-comparison) {height:clamp(270px,49svh,420px)}
+  .full-case.ctc-case #overview .ctc-overview-poses .ctc-figure img {height:clamp(170px,27svh,245px)}
+  .full-case.tractor-case .tr-overview .tr-figure img {height:clamp(210px,36svh,325px)}
+  .full-case.hydraulic-case .hc-cost-scroll {max-height:clamp(300px,54svh,510px)}
+}
+
+/* Compact independent evidence blocks on short desktops. Source viewers retain full resolution. */
+@media (min-width:1000px) and (max-height:940px) {
+  .full-case main :is(.chapter,.pb-chapter,.ctc-chapter,.sign-chapter,.tr-chapter,.hc-chapter):not(:is(.hero,.pb-hero,.ctc-hero,.sign-hero,.tr-hero,.hc-hero)) {
+    padding-block: clamp(18px, 2.8svh, 30px);
+  }
+  .full-case .pb-production {
+    margin-top: clamp(20px, 3svh, 38px);
+    padding-top: clamp(14px, 2.2svh, 27px);
+  }
+  .full-case .pb-production-plans figure:first-child img {max-height: 25svh}
+  .full-case .pb-finance-evidence img {height: clamp(145px, 26svh, 220px)}
+  .full-case.ctc-case #overview .ctc-overview-main .ctc-figure img {max-height: 29svh}
+  .full-case.ctc-case #overview .ctc-overview-poses .ctc-figure img {height: clamp(150px, 23svh, 215px)}
+  .full-case.ctc-case #implementation .ctc-source-card a {min-height: 0}
+  .full-case.ctc-case #implementation .ctc-source-card svg {max-height: clamp(120px, 18svh, 170px)}
+  .full-case.ctc-case #results .ctc-figure img {max-height: 24svh}
+  .full-case.ctc-case #gains .ctc-gain-docs img {max-height: 24svh}
+  .full-case.tractor-case .tr-recording-gallery .tr-video-frame {
+    width: min(100%, 76svh);
+  }
+  .full-case.cab-climate-case .cc-fabrication .hc-figure > a,
+  .full-case.cab-climate-case .cc-test-media :is(.hc-figure > a,.hc-video-frame) {
+    max-height: 34svh;
+  }
+  .full-case.cab-climate-case .cc-subtitle-grid .hc-figure > a {height: clamp(100px, 15svh, 140px)}
+  .full-case.sign-case #dataset-augmentation .sign-photo-page img {height: clamp(110px, 21svh, 190px)}
+}
+
+/* Contain the recorded results player even when its iframe has an intrinsic width. */
+.full-case.ctc-case #results .ctc-result-player {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.full-case.ctc-case #results .ctc-result-player iframe {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}

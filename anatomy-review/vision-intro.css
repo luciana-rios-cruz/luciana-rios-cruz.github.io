@@ -1,0 +1,28 @@
+#machine-vision .vision-preview-intro{max-width:none;margin:0 0 .45rem;color:#cbd6e1;text-align:justify;text-align-last:start;text-wrap:pretty;line-height:1.4;font-size:clamp(.92rem,1.05vw,1rem)}
+@media(min-width:1025px) and (min-height:740px){
+  #machine-vision.project-route-active{padding-block:7px 0}
+  #machine-vision.project-route-active > h2{margin-block:4px 7px;font-size:clamp(2rem,2.7vw,3.3rem)}
+  #machine-vision.project-route-active .system-image{max-height:clamp(200px,39svh,408px)}
+  #machine-vision.project-route-active .explanation .evidence img{max-height:clamp(95px,19svh,200px);object-fit:contain}
+  #machine-vision.project-route-active .case-link{margin-top:7px}
+  html[data-project-view] .landing:has(#machine-vision.project-route-active){padding-bottom:0}
+}
+
+@media(min-width:1025px) and (max-height:950px){
+  #machine-vision.project-route-active{--section-gap:5px;--strip-height:clamp(53px,10svh,87px);padding-block:5px 0}
+  #machine-vision.project-route-active > h2{margin-block:3px 5px;font-size:clamp(1.85rem,min(2.7vw,4.7svh),3.3rem)}
+  #machine-vision.project-route-active .system-image{max-height:clamp(160px,calc(56svh - 104px),390px)}
+  #machine-vision.project-route-active .explanation .evidence img{max-height:clamp(75px,17svh,155px)}
+  #machine-vision.project-route-active .evidence[data-stage=Execute]{height:clamp(100px,calc(31svh - 100px),195px)}
+  #machine-vision.project-route-active :is(.motion-strip,.case-link){margin-top:5px}
+  html[data-project-view] .landing:has(#machine-vision.project-route-active){padding-bottom:0}
+}
+
+@media(min-width:1025px) and (max-height:780px){
+  #machine-vision.project-route-active{--strip-height:clamp(52px,calc(20svh - 80px),75px)}
+  #machine-vision.project-route-active .system-image{max-height:clamp(155px,calc(62svh - 176px),310px)}
+  #machine-vision.project-route-active .explanation .evidence img{max-height:clamp(75px,calc(27svh - 90px),125px)}
+  #machine-vision.project-route-active .evidence[data-stage=Execute]{height:clamp(90px,calc(41svh - 190px),130px)}
+  #machine-vision.project-route-active .explanation .evidence[data-stage=Execute] img{max-height:calc(clamp(90px,41svh - 190px,130px) - 12px)}
+  #machine-vision.project-route-active .case-link{min-height:40px;padding-block:4px}
+}

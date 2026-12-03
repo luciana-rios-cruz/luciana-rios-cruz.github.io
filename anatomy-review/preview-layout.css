@@ -1,0 +1,250 @@
+/* Size the composition against available height. Content still defines each row. */
+.tr-profile-overlay { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.tr-profile-guide { padding:6px 10px; background:#0b1426; border-top:1px solid var(--trline); }
+.tr-profile-controls { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.tr-motion-lane { display:flex; align-items:center; gap:8px; flex:1 1 145px; }
+.tr-motion-lane svg { width:clamp(70px,8vw,130px); height:27px; }
+.tr-profile-segment { opacity:0; transition:opacity .28s ease; }
+.tr-profile-segment.active { opacity:1; }
+#scale-tractor .tr-profile-segment text { font:600 26px/1 Consolas,monospace; fill:#203750; text-anchor:middle; paint-order:stroke; stroke:white; stroke-width:4px; }
+#scale-tractor [data-speed-phase] { position:relative; }
+#scale-tractor [data-speed-phase][aria-pressed="true"]::after { content:""; position:absolute; inset:auto 0 -1px; height:2px; background:#f0f4ff; transform-origin:left; transform:scaleX(var(--phase-progress,0)); }
+@media (prefers-reduced-motion:reduce) { .tr-profile-segment { transition:none; } }
+#scale-tractor .tr-profile-controls button { min-height:30px; padding:3px 8px; border-bottom:1px solid transparent; text-transform:uppercase; }
+#scale-tractor .tr-profile-controls [aria-pressed="true"] { background:#142746; border-color:#d1d8e3; }
+#tr-panel .tr-profile-guide p { margin:3px 0; font-size:14px; }
+@media (min-width:1025px) {
+  #scale-tractor #tr-panel[aria-labelledby="tr-tab-1"] .tr-main { grid-template-rows:1fr auto; }
+  #tr-panel[aria-labelledby="tr-tab-1"] .tr-main .tr-photo { grid-template-rows:minmax(clamp(235px,32vh,400px),1fr) auto; }
+}
+@media (max-width:620px) {
+  .tr-motion-lane { flex-basis:100%; }
+  #tr-panel .tr-profile-guide p { min-height:4.5em; }
+}
+@media (min-width: 1025px) {
+  #scale-tractor:has(#tr-tab-3[aria-selected="true"]) { --section-gap: 7px; }
+  #tr-panel[aria-labelledby="tr-tab-3"] .tr-image { max-width: none; }
+  #scale-tractor #tr-panel[aria-labelledby="tr-tab-3"] .tr-main img { max-height: clamp(285px, 44vh, 520px); }
+  #tr-panel[aria-labelledby="tr-tab-3"] aside > p { margin-block: 5px 8px; }
+  #tr-panel[aria-labelledby="tr-tab-3"] aside .tr-scene { margin-block: 5px; }
+  #tr-panel[aria-labelledby="tr-tab-3"] :is(.tr-detail, .tr-status) { padding-block: 5px; }
+}
+@media (min-width: 1025px) {
+  .project-preview {
+    --visual-height: clamp(255px, 38vh, 480px);
+    --strip-height: clamp(68px, 9vh, 104px);
+    --section-gap: clamp(10px, 1.65vh, 20px);
+    --preview-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    padding-block: clamp(20px, 2.8vh, 36px);
+  }
+  .project-preview > h2 {
+    max-width: none;
+    font-size: clamp(34px, min(3.3vw, 5.4vh), 58px);
+    margin: 5px 0 var(--section-gap);
+  }
+  .project-preview .step-nav { margin-bottom: var(--section-gap); }
+  .project-preview .system-view { align-self: start; margin-block: 0; }
+  :is(#carrier,#machine-vision,#puzzlebot,#computed-torque,#sign-classification,#hydraulic-attachment,#cab-climate) .explore-grid,
+  #scale-tractor #tr-panel:not(:has(.tr-reveal)) {
+    grid-template-columns: var(--preview-columns);
+    align-items: start;
+    gap: clamp(18px, 2vw, 36px);
+  }
+  .project-preview .explanation h2 { margin-block: 6px; }
+  .project-preview .description { max-width: 56ch; }
+  .project-preview .case-link { min-height: 48px; padding-block: 7px; margin-top: var(--section-gap); }
+  .project-preview :is(.motion-strip,.instruments,.results:not(:empty)) { margin-top: var(--section-gap); }
+  .project-preview .instrument { padding: clamp(12px, 1.6vh, 20px); }
+  .project-preview .reading { margin: 5px 0 9px; }
+  .project-preview .reading strong { font-size: clamp(48px, 6.4vh, 76px); }
+  .project-preview .motion-scene { gap: 6px; padding-block: 9px; }
+  .project-preview .scene-film, #puzzlebot .pb-film, #computed-torque .ctc-strip svg { height: var(--strip-height); }
+  /* The carrier markers and image share one proportional coordinate plane. */
+  #carrier .image-plane { max-width: calc(var(--visual-height) * 16 / 9); margin-inline: auto; }
+  #puzzlebot .pb-plate { width: min(100%, calc(var(--pb-ratio, 1.5) * var(--visual-height))); }
+  #puzzlebot .image-plane, #machine-vision .image-plane { padding-block: 6px; }
+  :is(#machine-vision,#hydraulic-attachment,#cab-climate) .system-image,
+  #computed-torque [data-control-stage] .system-image,
+  #scale-tractor .tr-main .tr-image img { max-height: var(--visual-height); object-fit: contain; }
+  #computed-torque [data-control-stage="0"] .inspect-main { height: var(--visual-height); }
+  .project-preview .evidence { margin-top: 9px; padding-block: 6px; }
+  .project-preview .evidence img { height: clamp(140px, 19vh, 220px); }
+  #scale-tractor #tr-panel { padding-block: var(--section-gap); }
+  #scale-tractor .tr-reveal { grid-template-columns: var(--preview-columns); align-items: start; row-gap: var(--section-gap); }
+  #scale-tractor .tr-camera { max-height: clamp(340px, 50vh, 560px); }
+  #scale-tractor .tr-mission-strip { padding-block: 6px; }
+  #scale-tractor .tr-strip > div { padding-block: 8px; }
+}
+@media (max-width: 1024px) {
+  .project-preview { padding-block: clamp(24px, 4vw, 40px); }
+  .project-preview > h2 { max-width: none; margin-block: 6px 16px; }
+}
+@media (min-width: 1025px) {
+  #scale-tractor .tr-evidence-first aside .tr-scene { height: clamp(128px, 17vh, 190px); }
+  #scale-tractor #tr-panel h3 { font-size: clamp(28px, 3.8vh, 42px); line-height: 1.08; }
+  #scale-tractor .tr-foot { padding-block: 3px; }
+  #sign-classification .analysis-photos { max-height: clamp(200px, 27vh, 320px); }
+  #sign-classification .analysis-plates { width: min(100%, 62vh); margin-inline: auto; }
+  #sign-classification [data-learning-stage="1"] .sign-canvas > .sign-inspect img { max-height: clamp(190px, 25vh, 300px); }
+  #sign-classification [data-learning-stage="1"] .explanation :is(.evidence,.sign-inspect) img { max-height: clamp(140px, 18vh, 205px); object-fit: contain; }
+  #puzzlebot .evidence img { max-height: clamp(140px, 17vh, 190px); }
+  #computed-torque .ctc-document-scroll { height: clamp(200px, 25vh, 275px); }
+}
+@media (min-width: 1025px) {
+  .classification-motion .motion-module { padding-block: 8px; }
+  .classification-motion :is(.score-stems,.rank-line,.confirm-line) { height: clamp(76px, 8vh, 88px); }
+  .project-preview .analysis-field { padding-block: 12px 8px; }
+}
+@media(min-width:1025px) and (max-height:800px){
+  #scale-tractor:has(#tr-tab-1[aria-selected="true"]) { --section-gap:6px; }
+  #tr-panel[aria-labelledby="tr-tab-1"] aside > p { margin-block:4px 8px; }
+  #tr-panel[aria-labelledby="tr-tab-1"] aside .tr-scene { margin-block:5px; }
+  #scale-tractor #tr-panel[aria-labelledby="tr-tab-3"] { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); padding-block: 3px; }
+  #scale-tractor #tr-panel[aria-labelledby="tr-tab-3"] h3 { margin-block: 4px; }
+  #tr-panel[aria-labelledby="tr-tab-3"] .tr-status { gap: 3px 8px; }
+  #tr-panel[aria-labelledby="tr-tab-3"] .tr-detail p { margin-top: 2px; }
+  #scale-tractor:has(#tr-panel[aria-labelledby="tr-tab-2"]){--section-gap:6px}
+  #scale-tractor #tr-panel[aria-labelledby="tr-tab-2"]{padding-block:4px 0}
+  #scale-tractor #tr-panel[aria-labelledby="tr-tab-2"] h3{margin-block:4px}
+  #tr-panel[aria-labelledby="tr-tab-2"]~.tr-strip>div{padding-block:6px}
+  #tr-panel[aria-labelledby="tr-tab-2"]~.tr-strip svg{height:46px;margin-top:4px}
+}
+
+/* The isolated preview includes a navigation header within its height budget. */
+@media (min-width: 1025px) {
+  html[data-project-view] body > header,
+  body:has(.project-preview:target) > header {
+    min-height: 48px;
+    padding-block: 3px;
+  }
+  :is(html[data-project-view],html:has(.project-preview:target)) .landing {
+    padding-block: 0 10px;
+  }
+  :is(.project-route-active,.project-preview:target) {
+    --section-gap: clamp(7px,1.05vh,11px);
+    padding-block: 13px 10px;
+  }
+  :is(.project-route-active,.project-preview:target) > h2 {
+    margin-block: 4px var(--section-gap);
+  }
+  :is(.project-route-active,.project-preview:target) .case-link {
+    margin-top: var(--section-gap);
+    min-height: 44px;
+    padding-block: 5px;
+  }
+  #computed-torque:is(.project-route-active,:target) [data-control-stage="2"] .system-image {
+    max-height: clamp(300px,44vh,490px);
+  }
+  #scale-tractor:is(.project-route-active,:target) :is(.tr-tabs,.tr-reveal,.tr-foot) {
+    margin-block-end: 5px;
+  }
+  #scale-tractor:is(.project-route-active,:target) #tr-panel { padding-block: 5px }
+  #scale-tractor:is(.project-route-active,:target) .tr-strip > div { padding-block: 5px }
+  #scale-tractor:is(.project-route-active,:target) .tr-strip svg { margin-top: 4px }
+  #scale-tractor:is(.project-route-active,:target) .tr-foot { padding-block: 3px }
+  #scale-tractor:is(.project-route-active,:target) .tr-foot button { min-height: 36px; padding-block: 4px }
+  #cab-climate:is(.project-route-active,:target) [data-stage="2"] .cc-layout {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  }
+  #cab-climate:is(.project-route-active,:target) [data-stage="2"] .cc-graphs .cc-photo button {
+    max-width: min(100%,75vh);
+  }
+  #scale-tractor:is(.project-route-active,:target) #tr-panel:has(.ov-system) { margin-top: 5px }
+  #scale-tractor:is(.project-route-active,:target) #tr-panel .ov-system { row-gap: 5px }
+  #scale-tractor:is(.project-route-active,:target) .ov-strip { padding-block: 4px }
+  #scale-tractor:is(.project-route-active,:target) .ov-strip .ov-exploded { height: clamp(84px,10.25vh,110px) }
+  #scale-tractor:is(.project-route-active,:target) #tr-panel[aria-labelledby="tr-tab-3"] aside .tr-scene {
+    height: clamp(112px,14.5vh,150px);
+    margin-block: 6px 4px;
+  }
+  #scale-tractor:is(.project-route-active,:target) #tr-panel[aria-labelledby="tr-tab-3"] aside > p { margin-block: 4px 7px }
+  #scale-tractor:is(.project-route-active,:target) #tr-panel[aria-labelledby="tr-tab-3"] :is(.tr-detail,.tr-status) {
+    padding-block: 5px;
+  }
+  #scale-tractor:is(.project-route-active,:target) #tr-panel[aria-labelledby="tr-tab-2"] .tr-route-study { padding-block: 4px }
+}
+
+@media (min-width: 1025px) and (max-height: 800px) {
+  :is(.project-route-active,.project-preview:target) {
+    --section-gap: 5px;
+    padding-block: 8px;
+  }
+  :is(.project-route-active,.project-preview:target) .instrument { padding-block: 8px }
+  :is(.project-route-active,.project-preview:target) .motion-scene { gap: 4px; padding-block: 6px }
+  :is(.project-route-active,.project-preview:target) .evidence { margin-top: 5px; padding-block: 4px }
+  #puzzlebot .image-plane, #machine-vision .image-plane { padding-block: 3px }
+}
+
+/* Keep route navigation and the final action inside compact desktop previews. */
+@media(min-width:1025px) and (min-height:820px){
+  html[data-project-view] .landing {padding-bottom:0}
+  html[data-project-view] .project-route-active {padding-bottom:0}
+  #scale-tractor.project-route-active #tr-panel[aria-labelledby="tr-tab-4"] :is(img,svg) {
+    max-height:clamp(190px,28dvh,320px);
+  }
+  #cab-climate.project-route-active [data-stage="1"] :is(.cc-primary,.cc-overview) .cc-photo img {
+    max-height:clamp(152px,24dvh,300px);object-fit:contain;
+  }
+}
+
+/* Short desktop screens keep the existing preview grids and fit the evidence inside them. */
+@media (min-width:1025px) and (max-height:820px) {
+  #sign-classification.project-route-active [data-learning-stage="0"] .sign-canvas {
+    padding-block: 4px;
+  }
+  #sign-classification.project-route-active [data-learning-stage="0"] .analysis-photos {
+    max-height: 23svh;
+  }
+  #sign-classification.project-route-active [data-learning-stage="1"] .explanation :is(.evidence,.sign-inspect) img {
+    max-height: 14svh;
+  }
+  #scale-tractor.project-route-active #tr-panel:is([aria-labelledby="tr-tab-1"],[aria-labelledby="tr-tab-2"],[aria-labelledby="tr-tab-4"]) .tr-main img,
+  #scale-tractor.project-route-active #tr-panel[aria-labelledby="tr-tab-4"] .tr-result-evidence img {
+    max-height: 36svh;
+    object-fit: contain;
+  }
+  #scale-tractor.project-route-active #tr-panel:is([aria-labelledby="tr-tab-1"],[aria-labelledby="tr-tab-2"]) ~ .tr-strip > div {
+    padding-block: 5px;
+  }
+  #hydraulic-attachment.project-route-active :is([data-hydraulic-stage="0"],[data-hydraulic-stage="3"]) .hy-plate {
+    width: fit-content;
+    max-width: 100%;
+  }
+  #hydraulic-attachment.project-route-active :is([data-hydraulic-stage="0"],[data-hydraulic-stage="3"]) .hy-plate img {
+    width: auto;
+    max-height: 43svh;
+    object-fit: contain;
+  }
+  #cab-climate.project-route-active [data-stage="1"] :is(.cc-primary,.cc-overview) .cc-photo img,
+  #cab-climate.project-route-active [data-stage="2"] .cc-graphs .cc-photo img {
+    max-height: 37svh;
+    object-fit: contain;
+  }
+}
+
+@media (min-width:1025px) and (max-height:820px) {
+  #sign-classification.project-route-active [data-learning-stage="0"] .collection-window {
+    max-height: 25svh;
+  }
+  #scale-tractor.project-route-active #tr-panel:is([aria-labelledby="tr-tab-1"],[aria-labelledby="tr-tab-2"]) aside .tr-scene {
+    height: auto;
+    max-height: 13svh;
+    margin-block: 4px;
+  }
+  #scale-tractor.project-route-active #tr-panel:is([aria-labelledby="tr-tab-1"],[aria-labelledby="tr-tab-2"]) ~ .tr-strip svg {
+    height: 40px;
+    margin-block-start: 4px;
+  }
+  #scale-tractor.project-route-active #tr-panel .tr-results-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #hydraulic-attachment.project-route-active [data-hydraulic-stage="0"] .hy-plate img {
+    max-height: 38svh;
+  }
+  #cab-climate.project-route-active [data-stage="1"] .cc-overview .cc-photo img {
+    max-height: 20svh;
+  }
+  #computed-torque.project-route-active [data-control-stage="1"] .evidence img {
+    max-height: 18svh;
+  }
+}

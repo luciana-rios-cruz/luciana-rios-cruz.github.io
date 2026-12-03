@@ -1,0 +1,60 @@
+.archive-return {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid #52565b;
+  border-radius: 6px;
+  background: #101317;
+  color: #f0f1f3;
+  font: 600 .9rem/1.3 system-ui, sans-serif;
+  text-decoration: none;
+  transition: background-color .2s, border-color .2s;
+}
+
+.archive-return:is(:hover, :focus-visible) {
+  border-color: #9da2a8;
+  background: #1b1e22;
+  text-decoration: none;
+}
+
+.archive-return:focus-visible {
+  outline: 2px solid #ced3d9;
+  outline-offset: 3px;
+}
+
+.archive-return span { transition: transform .2s ease; }
+.archive-return:hover span { transform: translateX(-3px); }
+
+.project-preview:is(#carrier, #machine-vision, #puzzlebot, #computed-torque,
+  #sign-classification, #scale-tractor, #hydraulic-attachment, #cab-climate) > .case-link {
+  display: inline-flex;
+  width: fit-content;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  min-height: 44px;
+  max-width: 100%;
+  gap: .7em;
+  margin: 10px 0 0;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid #51565c;
+  background: transparent;
+  color: #f1f2f4;
+  font: 650 clamp(.96rem, 1.65vw, 1.45rem)/1.35 Consolas, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.project-preview:is(#carrier, #machine-vision, #puzzlebot, #computed-torque,
+  #sign-classification, #scale-tractor, #hydraulic-attachment, #cab-climate) > .case-link:is(:hover, :focus-visible) {
+  border-color: #e2e5e9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-return, .archive-return span { transition: none; }
+}

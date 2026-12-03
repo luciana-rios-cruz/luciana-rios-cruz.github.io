@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="266" viewBox="0 0 1000 266" role="img" aria-labelledby="title desc">
+<title id="title">AlexNet transfer learning for four hand signs</title>
+<desc id="desc">A 227 by 227 image passes through five convolutional layers, then FC6 and FC7. The new FC8 has four outputs. Softmax and the replacement classification layer map them to letters A through D. Node spacing and feature maps are schematic.</desc>
+<defs>
+  <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#748393" stroke-opacity=".55" stroke-width=".7"/></pattern>
+  <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1l5 3-5 3" fill="none" stroke="#ccd1d8"/></marker>
+  <style>text{font:16px Consolas,monospace;fill:#d6d9de}.head{font:500 19px Arial,sans-serif;fill:#f4f5f7}.guide{stroke:#677484;fill:none}.pulse{stroke:white;fill:none;stroke-width:2;stroke-dasharray:4 96;animation:flow 4.4s linear infinite}@keyframes flow{0%{stroke-dashoffset:7;opacity:0}12%{opacity:.85}84%{opacity:.85}100%{stroke-dashoffset:-100;opacity:0}}@media(prefers-reduced-motion:reduce){.pulse{display:none}}</style>
+</defs>
+<rect width="1000" height="266" fill="#0b1424"/>
+<path d="M27 51H714 M740 51H973 M730 60V215" stroke="#566271" fill="none"/>
+<text class="head" x="27" y="36">Pretrained AlexNet</text><text class="head" x="742" y="36">Four-class adaptation</text>
+<image href="data:image/jpeg;base64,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" x="25" y="83" width="75" height="100"/>
+<text x="67" y="213" text-anchor="middle">227 × 227</text>
+<path class="guide" marker-end="url(#arrow)" d="M103 128H127"/>
+<polygon points="141,79.0 184,72.0 184,166.0 141,173.0" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="137,81.0 180,74.0 180,168.0 137,175.0" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="137,81.0 180,74.0 180,168.0 137,175.0" fill="url(#mesh)"/>
+<path d="M167 117l10 -2v10l-10 2z M177 115l32 13 -32 -3" fill="none" stroke="#c2cad3" stroke-width="1"/>
+<text x="158.5" y="213" text-anchor="middle">C1</text>
+<polygon points="226,86.0 265,79.0 265,155.0 226,162.0" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="222,88.0 261,81.0 261,157.0 222,164.0" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="218,90.0 257,83.0 257,159.0 218,166.0" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="218,90.0 257,83.0 257,159.0 218,166.0" fill="url(#mesh)"/>
+<path d="M244 117l10 -2v10l-10 2z M254 115l32 13 -32 -3" fill="none" stroke="#c2cad3" stroke-width="1"/>
+<text x="237.5" y="213" text-anchor="middle">C2</text>
+<polygon points="310,93.0 344,86.0 344,144.0 310,151.0" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="306,95.0 340,88.0 340,146.0 306,153.0" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="302,97.0 336,90.0 336,148.0 302,155.0" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="298,99.0 332,92.0 332,150.0 298,157.0" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="298,99.0 332,92.0 332,150.0 298,157.0" fill="url(#mesh)"/>
+<path d="M319 117l10 -2v10l-10 2z M329 115l32 13 -32 -3" fill="none" stroke="#c2cad3" stroke-width="1"/>
+<text x="315.0" y="213" text-anchor="middle">C3</text>
+<polygon points="385,95.5 416,88.5 416,141.5 385,148.5" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="381,97.5 412,90.5 412,143.5 381,150.5" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="377,99.5 408,92.5 408,145.5 377,152.5" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="373,101.5 404,94.5 404,147.5 373,154.5" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="373,101.5 404,94.5 404,147.5 373,154.5" fill="url(#mesh)"/>
+<path d="M391 117l10 -2v10l-10 2z M401 115l32 13 -32 -3" fill="none" stroke="#c2cad3" stroke-width="1"/>
+<text x="388.5" y="213" text-anchor="middle">C4</text>
+<polygon points="456,98.0 485,91.0 485,139.0 456,146.0" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="452,100.0 481,93.0 481,141.0 452,148.0" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="448,102.0 477,95.0 477,143.0 448,150.0" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="444,104.0 473,97.0 473,145.0 444,152.0" fill="#1d2b3e" stroke="#a8b2bf"/>
+<polygon points="444,104.0 473,97.0 473,145.0 444,152.0" fill="url(#mesh)"/>
+<text x="458.5" y="213" text-anchor="middle">C5</text>
+<path class="guide" marker-end="url(#arrow)" d="M495 128H542"/>
+<path d="M560 90L674 80" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 90L674 104" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 90L674 128" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 90L674 152" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 90L674 176" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 116L674 80" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 116L674 104" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 116L674 128" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 116L674 152" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 116L674 176" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 142L674 80" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 142L674 104" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 142L674 128" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 142L674 152" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 142L674 176" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 168L674 80" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 168L674 104" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 168L674 128" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 168L674 152" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M560 168L674 176" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 80L796 86" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 80L796 114" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 80L796 142" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 80L796 170" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 104L796 86" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 104L796 114" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 104L796 142" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 104L796 170" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 128L796 86" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 128L796 114" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 128L796 142" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 128L796 170" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 152L796 86" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 152L796 114" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 152L796 142" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 152L796 170" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 176L796 86" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 176L796 114" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 176L796 142" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M674 176L796 170" stroke="#84909f" stroke-width=".95" opacity=".57"/>
+<path d="M802 86H949" class="guide" marker-end="url(#arrow)"/><text x="959" y="91">A</text>
+<path d="M802 114H949" class="guide" marker-end="url(#arrow)"/><text x="959" y="119">B</text>
+<path d="M802 142H949" class="guide" marker-end="url(#arrow)"/><text x="959" y="147">C</text>
+<path d="M802 170H949" class="guide" marker-end="url(#arrow)"/><text x="959" y="175">D</text>
+<path class="pulse" pathLength="100" d="M560 116L674 128L796 86H948"/><path class="pulse" style="animation-delay:-2s" pathLength="100" d="M560 142L674 104L796 170H948"/>
+<circle cx="560" cy="90" r="5.8" fill="#162438" stroke="#cad2db"/>
+<circle cx="560" cy="116" r="5.8" fill="#162438" stroke="#cad2db"/>
+<circle cx="560" cy="142" r="5.8" fill="#162438" stroke="#cad2db"/>
+<circle cx="560" cy="168" r="5.8" fill="#162438" stroke="#cad2db"/>
+<circle cx="674" cy="80" r="5.8" fill="#162438" stroke="#cad2db"/>
+<circle cx="674" cy="104" r="5.8" fill="#162438" stroke="#cad2db"/>
+<circle cx="674" cy="128" r="5.8" fill="#162438" stroke="#cad2db"/>
+<circle cx="674" cy="152" r="5.8" fill="#162438" stroke="#cad2db"/>
+<circle cx="674" cy="176" r="5.8" fill="#162438" stroke="#cad2db"/>
+<circle cx="796" cy="86" r="5.8" fill="#dae0e8" stroke="#cad2db"/>
+<circle cx="796" cy="114" r="5.8" fill="#dae0e8" stroke="#cad2db"/>
+<circle cx="796" cy="142" r="5.8" fill="#dae0e8" stroke="#cad2db"/>
+<circle cx="796" cy="170" r="5.8" fill="#dae0e8" stroke="#cad2db"/>
+<text x="560" y="213" text-anchor="middle">FC6</text>
+<text x="674" y="213" text-anchor="middle">FC7</text>
+<text x="796" y="213" text-anchor="middle">New FC8</text>
+<text x="27" y="249">Conv 1–5 · feature extraction</text><text x="715" y="249">Softmax → class label</text></svg>
