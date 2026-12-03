@@ -370,3 +370,15 @@
   #carrier .cr-tabs {margin-bottom:4px}
   #carrier .cr-modules article {padding-block:5px}
 }
+
+@media (max-width: 768px) {
+  #carrier [data-operation="2"] .cr-media > .cr-select {
+    justify-self: stretch;
+    justify-content: center;
+    gap: 5px;
+  }
+  #carrier [data-operation="2"] .cr-media > .cr-select button {
+    min-height: 44px;
+    padding: 4px 7px;
+  }
+}
