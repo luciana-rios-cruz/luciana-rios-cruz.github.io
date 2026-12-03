@@ -244,3 +244,34 @@
 }
 #testing-results .vc-results-workflow-head [role="group"] {display:flex;gap:.35rem}
 @media(max-width:480px){#testing-results .vc-results-workflow li:last-child {grid-column:1/-1}}
+
+.vision-case #calibration .vc-calibration-pair > :is(.vc-calibration-board,.vc-calibration-controls) {display:none}
+
+@media (max-width: 768px) {
+  .full-case.vision-case .vc-contents {
+    display:flex;justify-content:center;align-items:stretch;gap:6px;padding:.65rem .25rem;
+  }
+  .full-case.vision-case .vc-contents a {
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+    padding:4px 9px;font-size:.86rem;text-align:center;
+  }
+  .vision-case #my-contribution .vc-controls:first-child {justify-content:center;gap:6px;}
+  .vision-case #my-contribution .vc-controls:first-child button,
+  .vision-case .vc-calibration-controls button {
+    min-height:44px;padding:4px 8px;font-size:.82rem;line-height:1.2;
+  }
+  .vision-case #testing-results .vc-results-flowchart {width:100%;max-width:none;padding:.25rem;}
+  .vision-case .vc-calibration-pair {grid-template-columns:minmax(0,1fr);}
+  .vision-case #calibration .vc-calibration-pair[data-rotation] > .vc-figure {
+    display:block;grid-area:1/1;visibility:hidden;min-width:0;
+  }
+  .vision-case #calibration .vc-calibration-pair[data-rotation] > [data-active="true"] {visibility:visible;}
+  .vision-case #calibration .vc-calibration-pair[data-rotation] > .vc-calibration-controls {
+    display:flex;justify-content:center;grid-row:2;margin:0;
+  }
+  .vision-case .vc-calibration-controls button[hidden] {display:none;}
+  @media (prefers-reduced-motion:no-preference) {
+    .vision-case #calibration .vc-calibration-pair[data-rotation] > [data-active="true"] {animation:vc-calibration-fade .35s ease-out;}
+  }
+}
+@keyframes vc-calibration-fade {from {opacity:.5} to {opacity:1}}

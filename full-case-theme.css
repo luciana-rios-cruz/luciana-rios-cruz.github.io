@@ -184,3 +184,52 @@ body.full-case {
   min-width: 0;
   max-width: 100%;
 }
+
+/* Shared phone controls. Media viewers, hotspot maps and diagram controls keep their own geometry. */
+@media (max-width: 768px) {
+  .full-case {
+    --phone-control-height: 44px;
+    --phone-control-font: .8rem;
+    --phone-control-gap: 6px;
+  }
+  .full-case main p:not(.eyebrow) {text-align:start;text-justify:auto}
+  .full-case :is(.vc-contents,.pb-contents,.ctc-contents,.sign-contents,.tr-contents,.hc-contents) {
+    display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch;
+    gap:var(--phone-control-gap); padding-block:8px;
+  }
+  .full-case :is(.vc-contents,.pb-contents,.ctc-contents,.sign-contents,.tr-contents,.hc-contents) > a {
+    display:inline-flex; align-items:center; justify-content:center; min-height:var(--phone-control-height);
+    padding:4px 8px; max-width:100%; font-size:var(--phone-control-font); line-height:1.2; text-align:center;
+  }
+  .full-case :is(.vc-controls,.pb-choices,.pb-transport,.ctc-loop-actions,.ctc-matlab-controls,.sign-flow-steps,.sign-transport,.tr-steps,.tr-recording-transport,.tr-recordings,.hc-choices,.hc-transport,.cc-photo-options) {
+    justify-content:center; gap:var(--phone-control-gap); flex-wrap:wrap;
+  }
+  .full-case :is(.vc-controls,.pb-choices,.pb-transport,.ctc-loop-actions,.ctc-matlab-controls,.sign-flow-steps,.sign-transport,.tr-steps,.tr-recording-transport,.tr-recordings,.hc-choices,.hc-transport,.cc-photo-options) > button {
+    min-width:0; max-width:100%; min-height:var(--phone-control-height); padding:4px 8px;
+    font-size:var(--phone-control-font); line-height:1.25; white-space:normal;
+  }
+  .full-case .full-case-return:has(> a + a) {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:var(--phone-control-gap);
+  }
+  .full-case .full-case-return:has(> a + a) > a {
+    width:100%; min-width:0; margin-inline:0; padding:5px 6px;
+    font-size:clamp(.73rem,3vw,.875rem); line-height:1.25; text-align:center; white-space:normal;
+  }
+  .full-case :is(.pb-tools,.ctc-tools,.vc-tools,.sign-tools,.software-use) > :last-child:nth-child(odd) {grid-column:1/-1}
+}
+
+@media (max-width: 480px) {
+  .full-case :is(.vc-chapter,.pb-chapter,.ctc-chapter,.sign-chapter,.tr-chapter,.hc-chapter) > header h2 {
+    font-size:clamp(1.65rem,7vw,2.4rem); line-height:1.12;
+    overflow-wrap:anywhere; text-wrap:balance;
+  }
+  .full-case :is(.vc-figure,.pb-evidence,.ctc-figure,.sign-evidence,.tr-figure,.hc-figure) {min-width:0}
+  .full-case :is(.vc-figure,.pb-evidence,.ctc-figure,.sign-evidence,.tr-figure,.hc-figure) img {max-width:100%}
+  .full-case :is(.cc-tools,.sign-tools ul) > :last-child:nth-child(odd) {grid-column:1/-1}
+}
+
+@media (max-width: 768px) {
+  /* Contain the wide Plant Simulation artwork while the pan wrapper initializes. */
+  .full-case #validation .plant-figure {min-width:0;max-width:100%;overflow:hidden}
+  .full-case #validation .plant-pan {max-width:100%;overscroll-behavior-x:contain}
+}

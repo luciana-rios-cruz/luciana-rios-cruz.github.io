@@ -132,3 +132,15 @@
 #machine-vision .vision-calibration-support-frame > img {
   display: block;
 }
+
+@media (max-width: 768px) {
+  #machine-vision .vision-calibration-pair {grid-template-columns:minmax(0,1fr);gap:0;padding:4px;}
+  #machine-vision .vision-calibration-pair > img {grid-area:1/1;aspect-ratio:auto;height:100%;}
+  #machine-vision .vision-calibration-pair > img:last-child {visibility:hidden;}
+  @media (prefers-reduced-motion:no-preference) {
+    #machine-vision .vision-calibration-pair > img:first-child {animation:vision-calibration-first 2.4s steps(1,end) forwards;}
+    #machine-vision .vision-calibration-pair > img:last-child {animation:vision-calibration-second 2.4s steps(1,end) forwards;}
+  }
+}
+@keyframes vision-calibration-first {to {visibility:hidden}}
+@keyframes vision-calibration-second {to {visibility:visible}}

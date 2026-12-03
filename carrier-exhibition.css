@@ -755,3 +755,44 @@ main > .case-return-nav { border-top:1px solid var(--line); padding-block:18px; 
     white-space: normal;
   }
 }
+
+@media (max-width: 768px) {
+  .full-case header + .full-case-return {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 6px;
+  }
+  .full-case header + .full-case-return > a {
+    min-width: 0;
+    width: 100%;
+    margin-inline: 0;
+    padding: 5px 6px;
+    font-size: clamp(.73rem, 3vw, .875rem);
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+  }
+  .cell-evidence .gallery-controls {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: clamp(3px, 1vw, 6px);
+    reading-flow: flex-visual;
+  }
+  .cell-evidence .gallery-controls > span {
+    order: -1;
+    flex: none;
+    white-space: nowrap;
+    font-size: clamp(.65rem, 3vw, .8rem);
+  }
+  .cell-evidence .gallery-controls > button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 4px 3px;
+    font-size: clamp(.7rem, 3vw, .84rem);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .cell-evidence .gallery-controls > button:nth-child(3),
+  .cell-evidence .gallery-controls > button:last-child { order: 1; }
+}

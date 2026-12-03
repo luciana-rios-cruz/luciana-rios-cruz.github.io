@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="carrier-redesign.css">
 <link rel="stylesheet" href="editorial.css">
 <link rel="stylesheet" href="carrier-exhibition.css">
-<link rel="stylesheet" href="machine-vision-case.css?v=engineering-tools">
+<link rel="stylesheet" href="machine-vision-case.css?v=mobile-calibration">
 <script defer src="carrier-environment.js?v=vision-case"></script>
-<script defer src="machine-vision-case.js?v=engineering-tools"></script>
-<link rel="stylesheet" href="full-case-theme.css?v=viewport-composition">
+<script defer src="machine-vision-case.js?v=mobile-calibration"></script>
+<link rel="stylesheet" href="full-case-theme.css?v=mobile-portfolio">
 </head>
 <body class="vision-case full-case">
 <canvas class="carrier-environment" aria-hidden="true"></canvas>
@@ -42,6 +42,13 @@
 <div class="vc-evidence-pair vc-calibration-pair">
 <figure class="vc-figure"><a data-vc-inspect href="mv-pixel-calibration.png"><img src="mv-calibration-configuration.png" loading="lazy" alt="Cognex Distance_2 tool status and measurement configuration"></a><figcaption>Measurement configuration · inspect original ↗</figcaption></figure>
 <figure class="vc-figure"><a data-vc-inspect href="mv-pixel-calibration.png"><img src="mv-calibration-reference.png" loading="lazy" alt="Cognex reference measurement of 70.172 pixels and its settings"></a><figcaption>Reference measurement · 70.172 px</figcaption></figure>
+<figure class="vc-figure vc-calibration-board"><a data-vc-inspect href="mv-calibration-setup.png"><img src="mv-calibration-setup.png" loading="lazy" alt="Checkerboard calibration target on the workcell table"></a><figcaption>Physical checkerboard setup</figcaption></figure>
+<div class="vc-controls vc-calibration-controls" role="group" aria-label="Calibration images">
+  <button type="button" aria-pressed="true">Configuration</button>
+  <button type="button" aria-pressed="false">Reference</button>
+  <button type="button" aria-pressed="false">Checkerboard</button>
+  <button type="button" data-calibration-play aria-label="Pause calibration image rotation">Pause</button>
+</div>
 </div>
 </section>
 <section id="transform" class="shell chapter" aria-labelledby="transform-title">

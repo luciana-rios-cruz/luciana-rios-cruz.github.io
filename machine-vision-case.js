@@ -27,6 +27,50 @@
   motion.addEventListener('change', sync);
   viewer.addEventListener('close', sync);
 
+  const calibration = document.querySelector('.vc-calibration-pair');
+  const calibrationFigures = [...calibration.querySelectorAll('figure')];
+  const calibrationButtons = [...calibration.querySelectorAll('button[aria-pressed]')];
+  const calibrationPlayback = calibration.querySelector('[data-calibration-play]');
+  const mobileCalibration = matchMedia('(max-width: 768px)');
+  let calibrationVisible = false;
+  let calibrationPaused = false;
+  const calibrationCycle = cycle(calibrationFigures.length, 4600, selected => {
+    calibrationFigures.forEach((figure, index) => {
+      const active = selected === index;
+      figure.dataset.active = active;
+      figure.inert = mobileCalibration.matches && !active;
+      calibrationButtons[index].setAttribute('aria-pressed', String(active));
+    });
+  }, () => mobileCalibration.matches && calibrationVisible && !calibrationPaused &&
+    !calibration.querySelector('figure :focus'));
+  function updateCalibrationPlayback() {
+    calibrationPlayback.hidden = motion.matches;
+    calibrationPlayback.textContent = calibrationPaused ? 'Play' : 'Pause';
+    calibrationPlayback.setAttribute('aria-label', (calibrationPaused ? 'Play' : 'Pause') + ' calibration image rotation');
+  }
+  calibrationButtons.forEach((button, index) => {
+    button.onclick = () => calibrationCycle.select(index);
+  });
+  calibrationPlayback.onclick = () => {
+    calibrationPaused = !calibrationPaused;
+    updateCalibrationPlayback();
+    calibrationCycle.schedule();
+  };
+  calibration.addEventListener('focusin', calibrationCycle.schedule);
+  calibration.addEventListener('focusout', () => queueMicrotask(calibrationCycle.schedule));
+  function updateCalibrationViewport() {
+    calibration.toggleAttribute('data-rotation', mobileCalibration.matches);
+    calibrationCycle.select(0);
+  }
+  new IntersectionObserver(([entry]) => {
+    calibrationVisible = entry.isIntersecting;
+    calibrationCycle.schedule();
+  }, {threshold: .2}).observe(calibration);
+  mobileCalibration.addEventListener('change', updateCalibrationViewport);
+  motion.addEventListener('change', updateCalibrationPlayback);
+  updateCalibrationViewport();
+  updateCalibrationPlayback();
+
   const contribution = document.querySelector('[data-vc-contribution]');
   const contributionButtons = [...contribution.querySelectorAll('[aria-controls]')];
   const contributionSlides = [...contribution.querySelectorAll('.vc-contribution-slide')];
