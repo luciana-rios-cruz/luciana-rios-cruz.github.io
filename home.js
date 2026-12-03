@@ -460,3 +460,44 @@ if (contactGrid) {
     observer.observe(contactGrid);
   }
 }
+
+const feedbackForm = document.querySelector('#feedback-form');
+if (feedbackForm && typeof fetch === 'function') {
+  const submitButton = feedbackForm.querySelector('button[type="submit"]');
+  const feedbackStatus = document.querySelector('#feedback-status');
+  feedbackForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submitButton.disabled) return;
+
+    const data = new FormData(feedbackForm);
+    if (!data.get('message').trim()) {
+      feedbackStatus.textContent = 'Please enter your feedback.';
+      feedbackForm.elements.message.focus();
+      return;
+    }
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending…';
+    feedbackStatus.textContent = 'Sending your feedback…';
+
+    try {
+      const response = await fetch(feedbackForm.action, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' }
+      });
+      if (response.ok) {
+        feedbackForm.reset();
+        feedbackStatus.textContent = 'Thank you! Your feedback has been sent.';
+      } else {
+        feedbackStatus.textContent = response.status === 429
+          ? 'Too many submissions. Please wait a moment and try again.'
+          : 'Your feedback could not be sent. Please try again.';
+      }
+    } catch {
+      feedbackStatus.textContent = 'Could not connect. Check your connection and try again.';
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Send Feedback';
+    }
+  });
+}

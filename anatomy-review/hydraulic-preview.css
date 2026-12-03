@@ -124,3 +124,21 @@
 .hy-blade-part{fill:#adbdca;stroke:#f3f6f8;stroke-width:7}
 .hy-integration output{width:13ch;font:13px/1.4 var(--hy-mono);color:#d9e2eb}
 .hy-integration small{display:block;margin-top:3px}
+
+@media (max-width:480px) {
+  #hydraulic-attachment .hy-layout {grid-template-columns:minmax(0,1fr);gap:12px}
+  #hydraulic-attachment .hy-evidence .ho-parts {
+    margin:8px 0 10px;padding:8px;border-block:1px solid var(--hy-line);background:#0b1424;
+  }
+  #hydraulic-attachment .hy-evidence .ho-parts small {display:block;text-align:center}
+  #hydraulic-attachment .hy-evidence .ho-controls {
+    display:flex;flex-wrap:wrap;justify-content:center;gap:4px;
+  }
+  #hydraulic-attachment .hy-evidence .ho-controls button {
+    min-height:44px;padding:4px 7px;font-size:.75rem;
+  }
+  #hydraulic-attachment .hy-evidence .ho-role {margin:6px 0 0;min-height:2.6em;text-align:center;font-size:.88rem}
+  #hydraulic-attachment .ho-overlay path {transition:none}
+  #hydraulic-attachment .ho-overlay path.selected {fill:#e5f4ff4d;stroke-width:3}
+  #hydraulic-attachment .hy-specs > div {min-width:0}
+}

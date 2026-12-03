@@ -43,6 +43,14 @@
     ['Loader interface','Mounting brackets connect the attachment.','M761 541 L790 520 L797 522 L799 550 L791 555 L786 548 L790 594 L775 603 L766 604 Z']
   ];
   let partIndex=0, observationIndex=0;
+  const compactOverview = matchMedia('(max-width: 480px)');
+  function placeOverviewParts(){
+    const parts=panel.querySelector('.ho-parts');
+    if(!parts)return;
+    const target=panel.querySelector(compactOverview.matches?'.hy-evidence figure':'.ho-observations');
+    if(parts.previousElementSibling!==target)target.after(parts);
+  }
+  compactOverview.addEventListener('change',()=>{placeOverviewParts();resetRotation?.();});
   function overviewInfo(s){
     return '<div class="ho-observations"><div class="ho-controls" role="group" aria-label="Design observations">'+buttons(s.details.map(x=>x[0]),'observation',observationIndex)+'</div><p class="ho-note" aria-live="polite">'+s.details[observationIndex][1]+'</p></div>'+
       '<div class="ho-parts"><small>Inspect a component</small><div class="ho-controls" role="group" aria-label="Attachment components" aria-describedby="ho-role">'+buttons(overviewParts.map(x=>x[0]),'part',partIndex)+'</div><p id="ho-role" class="ho-role">'+overviewParts[partIndex][1]+'</p></div>';
@@ -93,7 +101,7 @@
     if(isPart)panel.querySelectorAll('.ho-overlay path').forEach((p,i)=>p.classList.toggle('selected',i===index));
     const copy=panel.querySelector(isPart?'.ho-role':'.ho-note');
     copy.textContent=isPart?overviewParts[index][1]:stages[0].details[index][1];
-    if(!reduced.matches)copy.animate([{opacity:.5,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:230,easing:'ease-out'});
+    if(!reduced.matches && !(isPart && compactOverview.matches))copy.animate([{opacity:.5,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:230,easing:'ease-out'});
   }
   function renderEvidence(){
     const stage=stages[current], view=stage.views[states[current].view];
@@ -214,6 +222,7 @@
     renderEvidence();
     if(current===3)drawIntegration=mountIntegration();
     mountMotion();
+    if(current===0)placeOverviewParts();
     if(current===0)mountRotation(panel.querySelector('.ho-parts'),3000,()=>updateOverview('part',(partIndex+1)%overviewParts.length));
     if(current===1)selectMode(0);
     if(s.views.length>1)s.views.forEach(view=>{new Image().src=view.file});

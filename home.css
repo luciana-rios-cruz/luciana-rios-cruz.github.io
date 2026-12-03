@@ -571,3 +571,33 @@ body { background: #050506 }
   #contact .contact-animate .contact-enter:nth-child(n+3) { animation-delay: .12s }
 }
 @keyframes contact-arrive { from { opacity: .5; transform: translateY(5px) } to { opacity: 1; transform: translateY(0) } }
+
+#feedback {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(24px, 4vw, 48px);
+}
+#feedback h2 { margin-bottom: 6px; font-size: clamp(1.7rem, 3.5vw, 2.65rem); line-height: 1.15 }
+#feedback > p, #feedback small, #feedback-privacy { color: var(--muted) }
+#feedback-form {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px; max-width: 44rem; margin-top: 16px;
+}
+#feedback-form :is(.feedback-message, .feedback-actions, #feedback-status) { grid-column: 1 / -1 }
+#feedback-form label { display: block; margin-bottom: 4px; font-size: .9rem }
+#feedback-form :is(input, textarea, button) {
+  color: var(--paper); background: rgba(0, 0, 0, .35);
+  border: 1px solid var(--line); border-radius: 5px;
+  padding: 8px 10px; font: inherit; min-height: 44px;
+}
+#feedback-form :is(input, textarea) { width: 100%; min-width: 0 }
+#feedback-form textarea { display: block; resize: vertical; min-height: 105px }
+#feedback-form :is(input, textarea, button):focus-visible { outline: 2px solid var(--paper); outline-offset: 2px }
+#feedback-form .feedback-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center }
+#feedback-privacy { font-size: .84rem; flex: 1 1 18rem }
+#feedback-form button { cursor: pointer; background: #17191c }
+#feedback-form button:hover:not(:disabled) { border-color: #9c9fa6 }
+#feedback-form button:disabled { opacity: .7; cursor: wait }
+#feedback-status { min-height: 1.4em; font-size: .88rem }
+@media (max-width: 560px) {
+  #feedback-form { grid-template-columns: minmax(0, 1fr) }
+}

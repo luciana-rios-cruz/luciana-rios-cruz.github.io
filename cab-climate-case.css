@@ -201,3 +201,9 @@
 }
 @keyframes cc-contribution-in {from {opacity:.82;translate:0 6px} to {opacity:1;translate:0 0}}
 @keyframes cc-contribution-trace {to {stroke-dashoffset:-32}}
+
+@media (max-width:480px) {
+  .cab-climate-case .cc-subtitle-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cab-climate-case .cc-subtitle-grid > figure {grid-column:span 2;min-width:0}
+  .cab-climate-case .cc-subtitle-grid > figure:last-child {grid-column:2 / span 2;text-align:center}
+}

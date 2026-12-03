@@ -258,7 +258,8 @@
           <svg viewBox="0 0 360 100" role="img" aria-label="Illustrative startup sequence: initialization, sensor acquisition, controller active, drive command ready">
             <path d="M42 40H315" class="ov-wire"/><path d="M42 40H315" class="ov-progress" pathLength="1"/>
             ${[['Power','initialize'],['Acquire','sensors'],['Controller','active'],['Drive command','ready']].map(([first,last],i)=>`<g data-ready-step transform="translate(${42+91*i} 40)"><circle r="6"/><text y="28">${first}</text><text y="43">${last}</text></g>`).join('')}
-          </svg></figure>
+          </svg>
+          <ol class="ov-ready-mobile" aria-label="Illustrative startup sequence"><li>Power initialize</li><li>Acquire sensors</li><li>Controller active</li><li>Drive command ready</li></ol></figure>
         <button class="tr-motion-toggle" data-overview-motion>Pause</button>
       </div></div>`;
   }
