@@ -177,7 +177,7 @@ const carrierPlayback = (() => {
   }
 
   function startVideo() {
-    if (heroFrame || location.protocol === 'file:') return;
+    if (!window.portfolioYouTube.allowed || heroFrame || location.protocol === 'file:') return;
     const params = new URLSearchParams({
       autoplay:'1',mute:'1',playsinline:'1',controls:'1',loop:'1',playlist:videoId,enablejsapi:'1',origin:location.origin,
     });
@@ -261,6 +261,10 @@ const carrierPlayback = (() => {
     if (!userPaused) startVideo();
     videoCommand(userPaused ? 'pauseVideo' : 'playVideo');
   };
+  window.portfolioYouTube.offer(playControl);
+  document.addEventListener('portfolio-youtube-allowed', () => {
+    if (heroVisible && !document.hidden && !userPaused && !motion.matches) startVideo();
+  });
   document.addEventListener('visibilitychange',() => {
     if (document.hidden) videoCommand('pauseVideo');
     else if (heroVisible && !userPaused && !motion.matches) videoCommand('playVideo');

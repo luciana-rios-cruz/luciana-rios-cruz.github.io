@@ -142,10 +142,6 @@
   }
 
   videoFrames.forEach(frame => {
-    const source = new URL(frame.src);
-    source.searchParams.set('enablejsapi', '1');
-    source.searchParams.set('origin', location.origin);
-    frame.src = source;
     let visible = false;
     let initialized = false;
     let player;
@@ -161,9 +157,8 @@
       }
     }
 
-    new IntersectionObserver(async ([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible && !initialized) {
+    async function initializeWhenVisible() {
+      if (window.portfolioYouTube.allowed && visible && !initialized) {
         initialized = true;
         try {
           await loadVideoApi();
@@ -184,7 +179,13 @@
       } else {
         syncVideo();
       }
+    }
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      initializeWhenVisible();
     }, {threshold:.55}).observe(frame);
+    document.addEventListener('portfolio-youtube-allowed', initializeWhenVisible);
     document.addEventListener('visibilitychange', syncVideo);
     reduced.addEventListener('change', () => {
       if (reduced.matches) player?.pauseVideo();

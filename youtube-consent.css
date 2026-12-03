@@ -1,0 +1,30 @@
+.youtube-consent-host { position: relative; }
+.youtube-consent-control {
+  position: absolute;
+  z-index: 2;
+  inset: 12px 8px auto;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  pointer-events: none;
+  color: #eef0f3;
+  font: inherit;
+  font-size: .75rem;
+  text-align: center;
+}
+.youtube-consent-control button, .youtube-consent-control span {
+  background: #0c1016;
+  color: inherit;
+  border-radius: 5px;
+}
+.youtube-consent-control button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid #838c98;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.youtube-consent-control button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.youtube-consent-control span { padding: 2px 6px; }

@@ -171,26 +171,28 @@
 
   document.addEventListener('visibilitychange', reschedule);
   const inspection = controllers.get(document.querySelector('[data-pb-series="video"]'));
-  const api = document.createElement('script');
-  api.src = 'https://www.youtube.com/iframe_api';
-  window.onYouTubeIframeAPIReady = () => {
-    for (const frame of document.querySelectorAll('.pb-video iframe')) {
-      videoPlayers.set(frame, new YT.Player(frame, {
-        events: {
-          onReady(event) {
-            readyPlayers.add(frame);
-            event.target.mute();
-            if (frame === hero) syncHero();
-            else inspection.onVideoReady(frame);
-          },
-          onStateChange(event) {
-            if (frame !== hero) inspection.onVideoState(frame, event.data);
+  document.addEventListener('portfolio-youtube-allowed', () => {
+    const api = document.createElement('script');
+    api.src = 'https://www.youtube.com/iframe_api';
+    window.onYouTubeIframeAPIReady = () => {
+      for (const frame of document.querySelectorAll('.pb-video iframe')) {
+        videoPlayers.set(frame, new YT.Player(frame, {
+          events: {
+            onReady(event) {
+              readyPlayers.add(frame);
+              event.target.mute();
+              if (frame === hero) syncHero();
+              else inspection.onVideoReady(frame);
+            },
+            onStateChange(event) {
+              if (frame !== hero) inspection.onVideoState(frame, event.data);
+            }
           }
-        }
-      }));
-    }
-  };
-  document.head.append(api);
+        }));
+      }
+    };
+    document.head.append(api);
+  }, {once: true});
 
   reduced.addEventListener('change', () => {
     for (const controller of controllers.values()) controller.updateControls();

@@ -165,7 +165,7 @@
     }
 
     function mount() {
-      if (player || loading) return;
+      if (!window.portfolioYouTube.allowed || player || loading) return;
       loading = true;
       const src = new URL(frame.dataset.trPlayerSrc);
       src.searchParams.set('enablejsapi', '1');
@@ -267,13 +267,19 @@
       else player.unMute();
       sound.textContent = muted ? 'Enable sound' : 'Mute sound';
     });
-    const observeGallery = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
+    let galleryVisible = false;
+    function startVisibleGallery() {
+      if (!galleryVisible || !window.portfolioYouTube.allowed) return;
       if (!autoplayTried && !reduced.matches) wantsPlayback = true;
       autoplayTried = true;
       mount();
       observeGallery.disconnect();
+    }
+    const observeGallery = new IntersectionObserver(([entry]) => {
+      galleryVisible = entry.isIntersecting;
+      startVisibleGallery();
     }, {threshold:.2});
+    document.addEventListener('portfolio-youtube-allowed', startVisibleGallery);
     observeGallery.observe(gallery);
     window.addEventListener('pagehide', event => {
       if (event.persisted) {

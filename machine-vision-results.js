@@ -2,11 +2,6 @@
   const iframe = document.querySelector('#testing-results .vc-video iframe');
   if (!iframe || !('IntersectionObserver' in window)) return;
 
-  const source = new URL(iframe.src);
-  if (location.origin !== 'null') {
-    source.searchParams.set('origin', location.origin);
-    iframe.src = source;
-  }
 
   let player;
   let apiRequested = false;
@@ -57,7 +52,7 @@
   }
 
   function loadPlayer() {
-    if (apiRequested) return;
+    if (!window.portfolioYouTube.allowed || apiRequested) return;
     apiRequested = true;
     if (window.YT?.Player) {
       connectPlayer();
@@ -81,6 +76,7 @@
     syncPlayback();
   }, {threshold: [0, .25]}).observe(iframe);
 
+  document.addEventListener('portfolio-youtube-allowed', () => { if (readyToStart) loadPlayer(); });
   document.addEventListener('visibilitychange', syncPlayback);
   document.addEventListener('fullscreenchange', syncPlayback);
 })();

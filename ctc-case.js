@@ -3,10 +3,10 @@
   const viewer = document.querySelector('.ctc-viewer');
   let opener;
   const openingVideo = document.querySelector('[data-ctc-opening-video]');
-  const openingSource = openingVideo.getAttribute('src');
+  const openingSource = openingVideo.dataset.youtubeSrc;
   window.addEventListener('pagehide', () => openingVideo.removeAttribute('src'));
   window.addEventListener('pageshow', event => {
-    if (event.persisted) openingVideo.setAttribute('src', openingSource);
+    if (event.persisted && window.portfolioYouTube.allowed) openingVideo.setAttribute('src', openingSource);
   });
   document.addEventListener('click', event => {
     const link = event.target.closest('a[data-ctc-inspect]');
@@ -117,7 +117,7 @@
   }
 
   function loadResult() {
-    if (resultFrame) return;
+    if (!window.portfolioYouTube.allowed || resultFrame) return;
     const slot = resultsTabs.querySelector('[role=tabpanel]:not([hidden]) [data-video]');
     resultFrame = document.createElement('iframe');
     resultFrame.title = slot.dataset.title;
@@ -143,9 +143,11 @@
   }
 
   for (const slot of resultsTabs.querySelectorAll('[data-video]')) {
-    slot.querySelector('button').onclick = () => {
+    const button = slot.querySelector('button');
+    button.onclick = () => {
       if (canPlayResult()) loadResult();
     };
+    window.portfolioYouTube.offer(button);
   }
   resultsSequence.onclick = () => {
     sequenceEnabled = !sequenceEnabled;
@@ -168,13 +170,14 @@
     syncResults();
   }).observe(resultsTabs);
   new MutationObserver(syncResults).observe(viewer, {attributes:true, attributeFilter:['open']});
+  document.addEventListener('portfolio-youtube-allowed', syncResults);
   document.addEventListener('visibilitychange', syncResults);
   reduced.addEventListener('change', () => {
     if (reduced.matches && sequenceEnabled) resultsSequence.click();
   });
 
   new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && !openingVideo.hasAttribute('src') && !resultFrame) {
+    if (window.portfolioYouTube.allowed && entry.isIntersecting && !openingVideo.hasAttribute('src') && !resultFrame) {
       const url = new URL(openingSource);
       url.searchParams.set('autoplay', '0');
       openingVideo.src = url.href;

@@ -12,6 +12,7 @@
 <script defer src="carrier-environment.js?v=vision-case"></script>
 <script defer src="machine-vision-case.js?v=mobile-calibration"></script>
 <link rel="stylesheet" href="full-case-theme.css?v=mobile-portfolio">
+<link rel="stylesheet" href="portfolio-analytics.css"><link rel="stylesheet" href="youtube-consent.css">
 </head>
 <body class="vision-case full-case">
 <canvas class="carrier-environment" aria-hidden="true"></canvas>
@@ -22,7 +23,7 @@
 <section id="project-overview" class="shell chapter vc-hero" aria-labelledby="title">
 <div><p class="eyebrow">Project 02 / 08 · 01 / Project Overview</p><h1 id="title">Machine Vision for Robotic Pick-and-Place</h1><p class="vc-subtitle">Cognex &amp; xArm</p><p>To pick a rotated workpiece, the robot needed both a target position and a gripper angle. A Cognex camera measured the workpiece against a fixed conveyor reference. A Python server received the measurements, applied coordinate offsets and issued commands through the xArm SDK.</p><p class="context">Academic team project · Tecnológico de Monterrey · March–May 2026</p></div>
 <div class="vc-video vc-hero-video">
-<iframe src="https://www.youtube-nocookie.com/embed/47PhyedMwIg?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=47PhyedMwIg&amp;playsinline=1&amp;controls=1" title="Original physical xArm pick-and-place demonstration" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<iframe data-youtube-src="https://www.youtube-nocookie.com/embed/47PhyedMwIg?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=47PhyedMwIg&amp;playsinline=1&amp;controls=1" title="Original physical xArm pick-and-place demonstration" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <div class="vc-video-caption"><span>Original physical demonstration</span><a href="https://www.youtube.com/watch?v=47PhyedMwIg">Watch original recording ↗</a></div>
 </div>
 </section>
@@ -107,7 +108,7 @@
 <section id="testing-results" class="shell chapter" aria-labelledby="results-title">
 <header class="chapter-heading"><p class="eyebrow">06 / Testing &amp; Results</p><h2 id="results-title">Tested with aligned and rotated parts</h2></header>
 <div class="vc-results-layout">
-  <div class="vc-video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/eiO2zzAL1m8?playsinline=1&amp;enablejsapi=1&amp;loop=1&amp;playlist=eiO2zzAL1m8" title="Original physical validation recording" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=eiO2zzAL1m8">Watch original test recording ↗</a></div>
+  <div class="vc-video"><iframe loading="lazy" data-youtube-src="https://www.youtube-nocookie.com/embed/eiO2zzAL1m8?playsinline=1&amp;enablejsapi=1&amp;loop=1&amp;playlist=eiO2zzAL1m8" title="Original physical validation recording" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=eiO2zzAL1m8">Watch original test recording ↗</a></div>
   <div class="vc-results-support">
     <ul class="vc-results"><li>Verified communication from the camera through Python.</li><li>Checked camera-to-robot offsets by positioning the gripper above the part.</li><li>Verified that the robot adjusted yaw to match the detected orientation.</li><li>Completed physical pick-and-place cycles to the predefined destination.</li></ul>
     <figure class="vc-figure vc-results-flowchart">
@@ -135,6 +136,7 @@
   <div class="vc-workflow-progress" aria-hidden="true"><span></span></div>
   <p data-workflow-summary>Cognex measures the workpiece position and orientation against the fixed reference.</p>
 </div>
+<script defer src="youtube-consent.js"></script>
 <script defer src="machine-vision-results.js?v=workflow"></script>
 </section>
 <section id="my-contribution" class="shell chapter vc-contribution" aria-labelledby="contribution-title">
@@ -160,5 +162,6 @@
 </section>
 </main>
 <dialog class="vc-viewer" aria-label="Original engineering evidence"><header><a target="_blank" rel="noopener">Open original ↗</a><button type="button" autofocus>Close ×</button></header><img alt=""></dialog>
+<script defer src="portfolio-analytics.js"></script>
 </body>
 </html>

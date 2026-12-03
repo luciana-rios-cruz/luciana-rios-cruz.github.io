@@ -1,0 +1,67 @@
+
+#portfolio-privacy {
+  position: fixed;
+  inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+  z-index: 80;
+  width: min(335px, calc(100% - 24px));
+  padding: 14px;
+  color: #f0f0ed;
+  background: #101318;
+  border: 1px solid #ffffff30;
+  border-radius: 8px;
+  font: inherit;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+#portfolio-privacy[hidden] { display: none }
+#portfolio-privacy h2 { margin: 0 0 5px; font: inherit; font-size: 1rem; font-weight: 650; color: inherit }
+#portfolio-privacy p { margin: 0 0 7px; color: #c5cbd2 }
+#portfolio-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 3px }
+#portfolio-privacy .privacy-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 9px }
+#portfolio-privacy button {
+  min-height: 44px; padding: 4px 8px; border: 1px solid #ffffff35; border-radius: 5px;
+  color: inherit; background: #171b21; font: inherit; cursor: pointer;
+}
+#portfolio-privacy button:hover { border-color: #9da6b1; background: #20252c }
+#portfolio-privacy :is(button,a):focus-visible,.privacy-preferences-link:focus-visible { outline: 2px solid #f0f0ed; outline-offset: 3px }
+button.privacy-preferences-link {
+  display: inline-block; margin-inline-start: .65rem; min-height: 44px; color: inherit;
+  font: inherit; font-size: .82rem; padding: 4px 0; border: 0; background: transparent;
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.privacy-footer { padding-inline: max(12px, 4vw) }
+@media (max-width: 480px) {
+  #portfolio-privacy {
+    --privacy-left: max(12px, env(safe-area-inset-left, 0px));
+    --privacy-right: max(12px, env(safe-area-inset-right, 0px));
+    right: var(--privacy-right);
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    width: min(280px, calc(100% - var(--privacy-left) - var(--privacy-right)));
+    padding: 10px 12px;
+    font-size: .8125rem;
+  }
+  #portfolio-privacy h2 { font-size: .875rem; margin-bottom: 3px }
+  #portfolio-privacy p { margin-bottom: 4px }
+  #portfolio-privacy .privacy-actions { margin-top: 5px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #portfolio-privacy:not([hidden]) { animation: privacy-arrive .35s ease-out }
+  @keyframes privacy-arrive { from { opacity: 0; transform: translateY(12px) } }
+}
+
+#portfolio-privacy .privacy-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+#portfolio-privacy .privacy-customize {
+  min-height: 32px; padding: 0; border: 0; background: transparent;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+#portfolio-privacy .privacy-actions[hidden], #privacy-categories[hidden] { display: none; }
+#privacy-categories { display: grid; gap: 6px; margin-top: 7px; }
+#privacy-categories fieldset {
+  min-width: 0; margin: 0; padding: 0 7px 3px;
+  border: 1px solid #ffffff30; border-radius: 5px;
+}
+#privacy-categories legend { padding-inline: 3px; }
+#privacy-categories label { display: inline-flex; align-items: center; min-height: 36px; margin-inline-end: 8px; }
+#privacy-categories input { margin-inline: 0 5px; accent-color: #bac6d3; }
+#privacy-categories input:focus-visible { outline: 2px solid #f0f0ed; outline-offset: 2px; }
+#portfolio-privacy { max-height: calc(100dvh - 24px); overflow-y: auto; }
