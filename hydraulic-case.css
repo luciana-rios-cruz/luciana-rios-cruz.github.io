@@ -318,7 +318,7 @@
   .hc-evidence-aside .hc-equation {margin-bottom:.55rem;padding:.45rem;font-size:1.15rem}
 }
 
-.hc-idef0-mobile {display:none}
+.hc-cost-sheet-mobile {display:none}
 @media (max-width:480px) {
   .hydraulic-case #project-overview > .hc-metrics {
     grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;
@@ -326,8 +326,9 @@
   .hydraulic-case #project-overview > .hc-metrics > div {grid-column:span 2}
   .hydraulic-case #project-overview > .hc-metrics > div:last-child {grid-column:2 / span 2}
   .hydraulic-case #design-failure-analysis-dfmea .hc-source[aria-label="Full DFMEA sheets"],
-  .hydraulic-case .hc-idef0-desktop {display:none}
-  .hydraulic-case .hc-idef0-mobile {display:inline-flex;align-items:center;min-height:44px}
+  .hydraulic-case .hc-idef0-source,
+  .hydraulic-case .hc-cost-sheet-desktop {display:none}
+  .hydraulic-case .hc-cost-sheet-mobile {display:inline-flex;align-items:center;min-height:44px}
   .hydraulic-case :is(#manufacturing-process-planning,#project-outcomes-next-steps) .hc-flow {
     display:grid;gap:0;counter-reset:hc-mobile-step;
   }

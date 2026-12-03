@@ -142,3 +142,21 @@
   #hydraulic-attachment .ho-overlay path.selected {fill:#e5f4ff4d;stroke-width:3}
   #hydraulic-attachment .hy-specs > div {min-width:0}
 }
+
+@media (max-width:480px) {
+  #hydraulic-attachment [data-hydraulic-stage="1"] .hy-evidence figure:has(img[src$="/hydraulic-assembly-a.png"]) {
+    height:auto;
+    grid-template-rows:auto auto;
+    min-width:0;
+  }
+  #hydraulic-attachment [data-hydraulic-stage="1"] .hy-plate:has(img[src$="/hydraulic-assembly-a.png"]) {
+    max-height:none;
+    max-width:100%;
+  }
+  #hydraulic-attachment [data-hydraulic-stage="1"] .hy-plate img[src$="/hydraulic-assembly-a.png"] {
+    height:auto;
+    max-height:none;
+    max-width:100%;
+    object-fit:contain;
+  }
+}
