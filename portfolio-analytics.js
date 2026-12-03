@@ -6,15 +6,40 @@
   const key = 'portfolio-analytics-consent-v3';
   const cloudflare = document.getElementById('portfolio-cloudflare')?.content.querySelector('script');
   let cloudflareTag;
-  let reloading = false;
+  const blockCookie = 'portfolio-privacy-block';
+  const categoriesList = ['analytics', 'media'];
+  const blockedHere = new Set();
+  const preferenceChannel = typeof BroadcastChannel === 'function'
+    ? new BroadcastChannel('portfolio-privacy-withdrawal') : null;
+  let needsReload = false;
+
+  function blockedCategories() {
+    const prefix = blockCookie + '=';
+    const value = document.cookie.split('; ').find(cookie => cookie.startsWith(prefix));
+    return new Set([...blockedHere, ...(value?.slice(prefix.length).split(',') || [])]);
+  }
+
+  function writeBlockCookie(blocks) {
+    document.cookie = blockCookie + '=' + [...blocks].join(',') +
+      '; Path=/; SameSite=Lax; Max-Age=' + (blocks.size ? '31536000' : '0') +
+      (location.protocol === 'https:' ? '; Secure' : '');
+  }
+
+  function guardedChoice(saved) {
+    const blocks = blockedCategories();
+    return {
+      analytics: blocks.has('analytics') ? false : saved.analytics,
+      media: blocks.has('media') ? false : saved.media
+    };
+  }
 
   function readChoice() {
     try {
       const saved = JSON.parse(localStorage.getItem(key));
-      if (typeof saved?.analytics === 'boolean' && typeof saved.media === 'boolean') return saved;
+      if (typeof saved?.analytics === 'boolean' && typeof saved.media === 'boolean') return guardedChoice(saved);
       const previous = localStorage.getItem('portfolio-analytics-consent-v2') ||
         (localStorage.getItem('portfolio-analytics-consent-v1') === 'reject' ? 'reject' : null);
-      return {analytics: previous === 'accept' || previous === 'reject' ? previous === 'accept' : null, media: null};
+      return guardedChoice({analytics: previous === 'accept' || previous === 'reject' ? previous === 'accept' : null, media: null});
     } catch { return {analytics: null, media: null}; }
   }
 
@@ -44,6 +69,21 @@
   const project = Object.hasOwn(titles, candidate) ? candidate : '';
   const pageType = project ? (preview ? 'preview' : 'case_study') : filename === 'background.html' ? 'background' : filename === 'privacy.html' ? 'privacy' : 'home';
   const pageLocation = new URL(preview && project ? 'anatomy-review/index.html?project=' + project : project ? project + '.html' : pageType === 'home' ? 'index.html' : pageType + '.html', entry).href;
+  function readCampaign() {
+    const query = new URLSearchParams(location.search);
+    const fields = {utm_source:'campaign_source', utm_medium:'campaign_medium', utm_campaign:'campaign_name'};
+    const campaign = {};
+    for (const [parameter, field] of Object.entries(fields)) {
+      const values = query.getAll(parameter);
+      if (values.length !== 1) continue;
+      const value = values[0];
+      // Accept short campaign slugs, never free text, URLs, email or long numeric identifiers.
+      if (/^[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*$/i.test(value) && value.length <= 48 && !/\d{7}/.test(value)) {
+        campaign[field] = value;
+      }
+    }
+    return campaign;
+  }
   const context = project ? {project_id:project, project_name:titles[project], page_type:pageType} : {page_type:pageType};
   const pageTitle = project ? titles[project] : {home:'Engineering Portfolio', background:'My Background', privacy:'Privacy Policy'}[pageType];
   const cleanLabel = text => text.trim().replace(/\s+/g,' ').slice(0,100);
@@ -76,7 +116,8 @@
         <label><input type="radio" name="media" value="reject"> Reject</label>
       </fieldset>
       <button type="submit">Save preferences</button>
-    </form>`;
+    </form>
+    <p class="privacy-save-status" role="status" hidden></p>`;
   panel.querySelector('a').href = policyURL.href;
   let footer = document.querySelector('footer,.site-footer');
   if (!footer) {
@@ -232,18 +273,17 @@
     projectTime = sectionTime = 0;
     lastInput = -Infinity;
     if (!granted) {
-      if (initialized && !reloading) {
-        reloading = true;
+      if (initialized) {
+        needsReload = true;
         // Block collection during unload, including Cloudflare's final beacon.
         const policy = document.createElement('meta');
         policy.httpEquiv = 'Content-Security-Policy';
-        policy.content = "connect-src https://formspree.io; script-src 'none'; img-src 'self' data: blob:";
+        policy.content = "connect-src 'self' https://formspree.io; script-src 'self' https://www.youtube.com https://s.ytimg.com; img-src 'self' data: blob:";
         document.head.append(policy);
         cloudflareTag?.remove();
         gtag('consent','update',denied);
-        removeCookies();
-        location.reload();
-      } else if (consent === false) removeCookies();
+      }
+      if (consent === false || initialized) removeCookies();
       return;
     }
     if (!initialized) {
@@ -254,7 +294,7 @@
       gtag('config',id,{
         send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false,
         page_location:pageLocation, page_referrer:'', page_title:pageTitle,
-        cookie_domain:location.hostname, cookie_path:'/'
+        cookie_domain:location.hostname, cookie_path:'/', ...readCampaign()
       });
       const tag = document.createElement('script');
       tag.async = true;
@@ -275,6 +315,12 @@
     if (project) timer = setInterval(tick,1000);
   }
   let choice = readChoice();
+  if (blockedCategories().size && categoriesList.every(name => typeof choice[name] === 'boolean')) {
+    try {
+      // Replace the stale preference as soon as storage becomes writable again.
+      localStorage.setItem(key,JSON.stringify(choice));
+    } catch { /* Continue enforcing the denial marker. */ }
+  }
   applyAnalytics(choice.analytics);
   if (granted) startCloudflare();
   window.portfolioYouTube?.apply(choice.media === true);
@@ -414,7 +460,8 @@
       // Prevent still-running player code from remounting content before reload.
       const policy = document.createElement('meta');
       policy.httpEquiv = 'Content-Security-Policy';
-      policy.content = "frame-src 'none'; script-src 'none'";
+      policy.content = "frame-src 'none'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com";
+      needsReload = true;
       document.head.append(policy);
       window.portfolioYouTube.apply(false);
     }
@@ -422,30 +469,57 @@
     const analyticsChanged = previous.analytics !== next.analytics;
     const feedbackFields = document.querySelectorAll('#feedback-form input, #feedback-form textarea');
     // A fresh homepage document excludes Cloudflare's buffered pre-consent timings.
-    if (analyticsChanged && next.analytics && cloudflare && saved &&
-        ![...feedbackFields].some(field => field.value)) {
+    const freshCloudflarePage = analyticsChanged && next.analytics && cloudflare &&
+      ![...feedbackFields].some(field => field.value);
+    if (analyticsChanged && !next.analytics) applyAnalytics(next.analytics);
+    if (saved && (needsReload || freshCloudflarePage)) {
       location.reload();
       return;
     }
-
-    if (analyticsChanged) applyAnalytics(next.analytics);
-    if (reloading) return;
-    if (mediaWithdrawn && saved && window.portfolioYouTube) {
-      // Unload the YouTube API and its handlers after removing its frames.
-      location.reload();
-      return;
-    }
+    if (analyticsChanged && next.analytics) applyAnalytics(true);
     window.portfolioYouTube?.apply(next.media === true);
   }
 
+  const saveStatus = panel.querySelector('.privacy-save-status');
+  preferenceChannel?.addEventListener('message', event => {
+    if (!Array.isArray(event.data)) return;
+    for (const name of categoriesList) {
+      if (event.data.includes(name)) blockedHere.add(name);
+    }
+    updateChoice(guardedChoice(choice),false);
+  });
+
   function savePreferences(next) {
-    let saved = false;
+    saveStatus.hidden = true;
     try {
       localStorage.setItem(key,JSON.stringify(next));
-      saved = true;
-    } catch { /* Consent remains page-local. */ }
-    showPreferences(false,true);
-    updateChoice(next,saved);
+      blockedHere.clear();
+      writeBlockCookie(blockedHere);
+      const effective = readChoice();
+      showPreferences(false,true);
+      updateChoice(effective, categoriesList.every(name => effective[name] === next[name]));
+    } catch {
+      const blocks = blockedCategories();
+      for (const name of categoriesList) {
+        if (!next[name] || choice[name] !== true) {
+          blockedHere.add(name);
+          blocks.add(name);
+        }
+      }
+      writeBlockCookie(blocks);
+      preferenceChannel?.postMessage([...blocks]);
+      // If the browser also blocks cookies, remove stale grants where storage still allows deletion.
+      if (!document.cookie.split('; ').includes(blockCookie + '=' + [...blocks].join(','))) {
+        try {
+          for (const entry of ['portfolio-analytics-consent-v1', 'portfolio-analytics-consent-v2', key]) {
+            localStorage.removeItem(entry);
+          }
+        } catch { /* Keep the current document blocked even when neither store is writable. */ }
+      }
+      updateChoice(guardedChoice(choice),false);
+      saveStatus.textContent = 'Preferences could not be saved normally. Affected services are blocked.';
+      saveStatus.hidden = false;
+    }
   }
   for (const button of actions.querySelectorAll('[data-choice]')) {
     button.addEventListener('click', () => {
@@ -463,13 +537,20 @@
     const saved = readChoice();
     if (saved.analytics === choice.analytics && saved.media === choice.media) return;
     showPreferences(false);
-    updateChoice(saved,true);
+    updateChoice(saved,blockedHere.size === 0 && categoriesList.every(name => typeof saved[name] === 'boolean'));
   }
   window.addEventListener('storage',event => {
-    if (event.key === key || event.key === null) syncChoice();
+    if (event.key !== key && event.key !== null) return;
+    if (event.newValue && !document.cookie.split('; ').some(cookie => cookie.startsWith(blockCookie + '='))) {
+      blockedHere.clear();
+    }
+    syncChoice();
   });
   window.addEventListener('pageshow',event => {
     if (event.persisted) syncChoice();
+  },true);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && blockedCategories().size) syncChoice();
   },true);
 
   const trackedControls = [
