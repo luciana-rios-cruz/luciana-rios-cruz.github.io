@@ -219,7 +219,7 @@ body { background: #050506 }
 @media (max-width: 760px) {
   .intro { grid-template-columns: minmax(0,1fr); gap: 27px; padding-block: 34px 42px }
   .intro h1 { font-size: clamp(49px,12.7vw,72px) }
-  .portrait { width: min(79%,320px); justify-self: start }
+  .portrait { width: min(79%,320px); justify-self: center }
 }
 .title-sequence .intro:not(:focus-within) h1 .motion-letter { animation-name: spatial-title }
 @keyframes spatial-title {
@@ -370,7 +370,7 @@ body { background: #050506 }
 }
 #projects .section-title :is(small,p) {color:var(--archive-muted)}
 .archive {min-width:0}
-.archive-rail-hint {display:none}
+.archive-rail-hint,.archive-rail-controls {display:none}
 .shelf {
   display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
   gap:clamp(10px,1.15vw,19px);padding:14px 6px 25px;
@@ -444,16 +444,38 @@ body { background: #050506 }
 @media(prefers-reduced-motion:reduce){.featured a,.featured a span{transition:none}}
 @media (max-width:1100px) {
   .shelf {
-    grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(148px,23vw,192px);
-    overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:8px;
+    --rail-card:clamp(145px,38vw,260px);
+    --rail-gap:clamp(10px,1.15vw,19px);
+    grid-template-columns:repeat(8,var(--rail-card)) max(0px,calc(100% - var(--rail-card) - var(--rail-gap)));
+    grid-auto-flow:column;gap:var(--rail-gap);
+    overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-padding-inline:8px;
     scrollbar-color:#63666a #101113;padding-inline:8px;
   }
   .volume {scroll-snap-align:start}
   .cover-frame {aspect-ratio:.97}
-  #projects .section-title .archive-rail-hint {display:inline;margin:0}
+  /* End space lets the last card snap to the same leading edge. */
+  .shelf::after {content:""}
+  .shelf.is-nudging {scroll-snap-type:none}
+  .archive-rail-hint {display:flex;align-items:center;gap:8px;color:var(--archive-muted);font:500 .78rem/1.4 var(--mono);padding-inline:8px}
+  .archive-rail-hint span {display:inline-block}
+  .archive-rail-controls:not([hidden]) {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;margin-top:8px;padding-inline:8px}
+  .archive-rail-controls button {width:44px;height:44px;background:#111417;color:var(--archive-text);border:1px solid var(--archive-line);border-radius:5px;font:inherit;cursor:pointer}
+  .archive-rail-controls button[aria-disabled=true] {opacity:.45;cursor:default}
+  .archive-rail-controls button:hover:not([aria-disabled=true]) {border-color:#8792a2;background:#171e29}
+  .archive-rail-controls button:focus-visible {outline:2px solid #dadde1;outline-offset:2px}
+  .archive-rail-position {display:grid;gap:5px;text-align:center;color:var(--archive-muted);font:500 .72rem/1.4 var(--mono)}
+  .archive-rail-segments {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+  .archive-rail-segments span {height:3px;border-radius:2px;background:#3c4149}
+  .archive-rail-segments .is-current {background:#bac7db;box-shadow:0 0 6px #46597890}
+}
+@media (max-width:380px) {
+  .shelf {--rail-card:53vw}
+}
+@media (max-width:1100px) and (prefers-reduced-motion:no-preference) {
+  .archive-guidance .archive-rail-hint span {animation:archive-swipe-arrow .85s ease-in-out 2}
+  @keyframes archive-swipe-arrow {50% {transform:translateX(5px)}}
 }
 @media (max-width:560px) {
-  .shelf {grid-auto-columns:clamp(145px,44vw,174px)}
   .cover {padding:9px}
   .cover-title {font-size:16px}
 }

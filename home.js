@@ -42,8 +42,26 @@ function selectVolume(volume) {
   }
 }
 
+let archiveGesture;
+shelf.addEventListener('pointerdown', event => {
+  archiveGesture = {x: event.clientX, y: event.clientY, left: shelf.scrollLeft, moved: false};
+  stopArchiveGuidance();
+  archiveGesture.left = shelf.scrollLeft;
+}, {passive: true});
+shelf.addEventListener('pointermove', event => {
+  if (archiveGesture && Math.hypot(event.clientX - archiveGesture.x, event.clientY - archiveGesture.y) > 10) {
+    archiveGesture.moved = true;
+  }
+}, {passive: true});
+shelf.addEventListener('pointercancel', () => {
+  if (archiveGesture) archiveGesture.moved = true;
+});
 for (const volume of volumes) {
-  volume.addEventListener('click', () => selectVolume(volume));
+  volume.addEventListener('click', event => {
+    if (event.detail && archiveGesture &&
+        (archiveGesture.moved || Math.abs(shelf.scrollLeft - archiveGesture.left) > 4)) return;
+    selectVolume(volume);
+  });
 }
 shelf.addEventListener('keydown', event => {
   const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
@@ -56,9 +74,78 @@ shelf.addEventListener('keydown', event => {
 const journey = document.querySelector('.journey');
 const profile = journey.querySelector('.intro');
 const projects = journey.querySelector('#projects');
+const archive = shelf.closest('.archive');
+const archiveControls = archive.querySelector('.archive-rail-controls');
+const archiveSegments = [...archiveControls.querySelectorAll('.archive-rail-segments span')];
+const archiveCounter = archiveControls.querySelector('.archive-rail-count');
+const archivePrevious = archiveControls.querySelector('.archive-previous');
+const archiveNext = archiveControls.querySelector('.archive-next');
+const narrowArchive = matchMedia('(max-width: 1100px)');
+let archivePosition = 0;
+let archiveNudgeFrame;
+let archiveInteracted = false;
+
+function cardOffset(index) {
+  return volumes[index].offsetLeft - volumes[0].offsetLeft;
+}
+
+function updateArchivePosition() {
+  if (!narrowArchive.matches || shelf.classList.contains('is-nudging')) return;
+  const left = shelf.scrollLeft;
+  archivePosition = volumes.reduce((closest, _, index) =>
+    Math.abs(cardOffset(index) - left) < Math.abs(cardOffset(closest) - left) ? index : closest, 0);
+  archiveSegments.forEach((segment, index) => segment.classList.toggle('is-current', index === archivePosition));
+  archiveCounter.value = String(archivePosition + 1).padStart(2, '0') + ' / ' + String(volumes.length).padStart(2, '0') + ' PROJECTS';
+  archivePrevious.setAttribute('aria-disabled', archivePosition === 0);
+  archiveNext.setAttribute('aria-disabled', archivePosition === volumes.length - 1);
+}
+
+function stopArchiveGuidance() {
+  archiveInteracted = true;
+  cancelAnimationFrame(archiveNudgeFrame);
+  shelf.classList.remove('is-nudging');
+  archive.classList.remove('archive-guidance');
+}
+
+function introduceArchive() {
+  if (!narrowArchive.matches || reducedMotion.matches || archiveInteracted || shelf.scrollLeft > 1) return;
+  archive.classList.add('archive-guidance');
+  shelf.classList.add('is-nudging');
+  let started;
+  function nudge(now) {
+    started ??= now;
+    const progress = Math.min(1, (now - started) / 850);
+    shelf.scrollTo({left: 24 * Math.sin(Math.PI * progress) ** 2, behavior: 'instant'});
+    if (progress < 1) archiveNudgeFrame = requestAnimationFrame(nudge);
+    else shelf.classList.remove('is-nudging');
+  }
+  archiveNudgeFrame = requestAnimationFrame(nudge);
+}
+
+function sizeArchiveRail() {
+  archiveControls.hidden = !narrowArchive.matches;
+  updateArchivePosition();
+}
+sizeArchiveRail();
+new ResizeObserver(sizeArchiveRail).observe(shelf);
+narrowArchive.addEventListener('change', sizeArchiveRail);
+reducedMotion.addEventListener('change', stopArchiveGuidance);
+shelf.addEventListener('scroll', updateArchivePosition, {passive: true});
+archive.addEventListener('wheel', stopArchiveGuidance, {passive: true});
+archive.addEventListener('keydown', stopArchiveGuidance);
+for (const [button, step] of [[archivePrevious, -1], [archiveNext, 1]]) {
+  button.addEventListener('click', () => {
+    stopArchiveGuidance();
+    const next = archivePosition + step;
+    if (next < 0 || next >= volumes.length) return;
+    shelf.scrollTo({left: cardOffset(next), behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+  });
+}
+
 const archiveEntrance = new IntersectionObserver(([entry], observer) => {
   if (!entry.isIntersecting) return;
   projects.classList.add('archive-entered');
+  introduceArchive();
   observer.disconnect();
 }, {threshold: .10});
 archiveEntrance.observe(projects);
@@ -332,7 +419,7 @@ window.addEventListener('scroll', () => {
 }, {passive: true});
 document.addEventListener('visibilitychange', updateField);
 reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) clearSelectionMotion();
+  if (reducedMotion.matches) selectionAnimation?.cancel();
   updateField();
 });
 resizeField();
