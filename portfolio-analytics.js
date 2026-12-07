@@ -71,7 +71,7 @@
   const pageLocation = new URL(preview && project ? 'anatomy-review/index.html?project=' + project : project ? project + '.html' : pageType === 'home' ? 'index.html' : pageType + '.html', entry).href;
   function readCampaign() {
     const query = new URLSearchParams(location.search);
-    const fields = {utm_source:'campaign_source', utm_medium:'campaign_medium', utm_campaign:'campaign_name'};
+    const fields = {utm_source:'campaign_source', utm_medium:'campaign_medium', utm_campaign:'campaign_name', utm_content:'campaign_content'};
     const campaign = {};
     for (const [parameter, field] of Object.entries(fields)) {
       const values = query.getAll(parameter);
