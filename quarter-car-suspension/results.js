@@ -13,12 +13,14 @@
     step:{title:'What if the road rises and stays there?',brief:'A step represents a sudden change in road height. The wheel responds first, then the suspension oscillates as the system approaches its new equilibrium.',units:'10 mm · step at 1 s',source:'Simulink',asset:'step.webp',observation:'Unlike a sine wave, the step stops changing after the rise. The relative travel of this model oscillates and tends toward zero as both masses settle at the new height.',caption:'Original step-input Simulink model and Scope: the oscillations decrease as the displayed signal approaches a steady value.'}
   };
   const quantity={
-    position:{keys:['x1','x2'],units:'mm',observation:'Position shows how far each mass moves vertically. The body and wheel respond with different amplitudes and timing.',crop:[188,42,523,411],name:'position'},
-    velocity:{keys:['v1','v2'],units:'m/s',observation:'Velocity shows how quickly the body and wheel move. Positive and negative values indicate opposite vertical directions.',crop:[9,478,430,364],name:'velocity'},
-    acceleration:{keys:['a1','a2'],units:'m/s²',observation:'Acceleration shows how rapidly velocity changes. The body acceleration is particularly relevant to passenger comfort.',crop:[474,478,452,364],name:'acceleration'}
+    position:{keys:['x1','x2'],units:'mm',observation:'Position shows how far each mass moves vertically. The body and wheel respond with different amplitudes and timing.',crop:[115,0,976,763],name:'position'},
+    velocity:{keys:['v1','v2'],units:'m/s',observation:'Velocity shows how quickly the body and wheel move. Positive and negative values indicate opposite vertical directions.',crop:[0,783,571,481],name:'velocity'},
+    acceleration:{keys:['a1','a2'],units:'m/s²',observation:'Acceleration shows how rapidly velocity changes. The body acceleration is particularly relevant to passenger comfort.',crop:[591,783,616,486],name:'acceleration'}
   };
   const originalCrops={sine:[710,188,650,590],step:[689,237,615,560]};
-  const images={};
+  const images={}, models={};
+  const modelButton=document.createElement("button"); modelButton.type="button"; modelButton.id="result-model"; modelButton.textContent="Simulink Model"; $("result-full").after(modelButton);
+  let modelView=false;
   let scenario='states',metric='position',focused=true,time=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,last=0,hold=0,lastRead=-1;
   let data=sine,keys=quantity.position.keys,units=quantity.position.units,scale=30;
   function fitCanvas(canvas){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return null;const ratio=Math.min(devicePixelRatio,2);if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)}const ctx=canvas.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);return [ctx,w,h]}
@@ -35,15 +37,17 @@
     });
     const sample=data[Math.min(data.length-1,Math.floor(time/.02))];ctx.setLineDash([4,3]);line(ctx,x(time),t,x(time),b,'#b29a85');ctx.setLineDash([]);keys.forEach((key,j)=>{ctx.beginPath();ctx.fillStyle=colors[j];ctx.arc(x(sample.t),y(sample[key]),3.4,0,Math.PI*2);ctx.fill()});
   }
-  function drawEvidence(){const c=fitCanvas($('result-evidence-canvas'));if(!c)return;const [ctx,w,h]=c,im=images[scenario];ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);if(!im||!im.complete||!im.naturalWidth)return;const crop=focused?(scenario==='states'?quantity[metric].crop:originalCrops[scenario]):[0,0,im.naturalWidth,im.naturalHeight];const [sx,sy,sw,sh]=crop,fit=Math.min((w-10)/sw,(h-10)/sh);ctx.drawImage(im,sx,sy,sw,sh,(w-sw*fit)/2,(h-sh*fit)/2,sw*fit,sh*fit)}
+  function drawEvidence(){const c=fitCanvas($('result-evidence-canvas'));if(!c)return;const [ctx,w,h]=c,im=modelView?models[scenario]:images[scenario];ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);if(!im||!im.complete||!im.naturalWidth)return;const crop=focused&&!modelView&&scenario==='states'?quantity[metric].crop:[0,0,im.naturalWidth,im.naturalHeight];const [sx,sy,sw,sh]=crop,fit=Math.min((w-10)/sw,(h-10)/sh);ctx.drawImage(im,sx,sy,sw,sh,(w-sw*fit)/2,(h-sh*fit)/2,sw*fit,sh*fit)}
   for(const key of Object.keys(configs)){const im=new Image();im.onload=()=>{if(scenario===key)drawEvidence()};im.src='assets/'+configs[key].asset;images[key]=im}
+  for(const key of ['sine','step']){const im=new Image();im.onload=()=>{if(scenario===key&&modelView)drawEvidence()};im.src='assets/'+key+'-model.webp';models[key]=im}
+  modelButton.onclick=()=>{modelView=true;updateEvidence()};
   function readTime(){const slider=$('result-time');slider.value=time;slider.style.setProperty('--progress',time/duration*100+'%');$('result-time-value').textContent=time.toFixed(1)+' / 20 s'}
   function playLabel(){$('result-play').textContent=playing?'Pause':'Play'}
   function updateEvidence(){
-    const config=configs[scenario];$('result-image-button').dataset.img='assets/'+config.asset;$('result-image-button').setAttribute('aria-label','Enlarge original '+config.source+' screenshot');$('result-evidence-canvas').setAttribute('aria-label',scenario==='states'?'Original MATLAB '+(focused?metric+' response plot':'response plots'):'Original Simulink '+scenario+' '+(focused?'Scope':'diagram and Scope'));
+    const config=configs[scenario];$('result-image-button').dataset.img='assets/'+(modelView?scenario+'-model.webp':config.asset);$('result-image-button').setAttribute('aria-label','Enlarge original '+config.source+' screenshot');$('result-evidence-canvas').setAttribute('aria-label',scenario==='states'?'Original MATLAB '+(focused?metric+' response plot':'response plots'):'Original Simulink '+scenario+' '+(focused?'Scope':'diagram and Scope'));
     $('result-focus').textContent=scenario==='states'?'Focused plot':'Focused Scope';
-    $('result-focus').classList.toggle('active',focused);$('result-full').classList.toggle('active',!focused);$('result-focus').setAttribute('aria-pressed',String(focused));$('result-full').setAttribute('aria-pressed',String(!focused));
-    $('result-evidence-caption').textContent=scenario==='states'?'Original MATLAB '+metric+' plot showing body (blue) and wheel (red) over 20 seconds.':config.caption;
+    modelButton.hidden=scenario==='states'; modelButton.style.display=scenario==='states'?'none':''; modelButton.classList.toggle('active',modelView);modelButton.setAttribute('aria-pressed',String(modelView)); $('result-focus').classList.toggle('active',focused&&!modelView);$('result-full').classList.toggle('active',!focused&&!modelView);$('result-focus').setAttribute('aria-pressed',String(focused&&!modelView));$('result-full').setAttribute('aria-pressed',String(!focused&&!modelView));
+    $('result-evidence-caption').textContent=scenario==='states'?'Original MATLAB '+metric+' plot showing body (blue) and wheel (red) over 20 seconds.':modelView?'Original Simulink block diagram and Scope for '+scenario+' excitation.':config.caption;
     $('result-provenance').textContent=scenario==='states'?'The interactive graph is recomputed from the original parameters; the image is the saved MATLAB output.':'The replay uses the original quarter-car parameters over 20 s; the saved Scope has its own signal and simulation time.';
     drawEvidence();
   }
@@ -57,9 +61,9 @@
     section.querySelectorAll('[data-result-quantity]').forEach(btn=>{const on=btn.dataset.resultQuantity===metric;btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on))});
     updateEvidence();readTime();drawPlot();
   }
-  section.querySelectorAll('[data-result]').forEach(btn=>btn.onclick=()=>{scenario=btn.dataset.result;time=0;hold=0;focused=true;update()});
+  section.querySelectorAll('[data-result]').forEach(btn=>btn.onclick=()=>{scenario=btn.dataset.result;time=0;hold=0;focused=true;modelView=false;update()});
   section.querySelectorAll('[data-result-quantity]').forEach(btn=>btn.onclick=()=>{metric=btn.dataset.resultQuantity;update()});
-  $('result-focus').onclick=()=>{focused=true;updateEvidence()};$('result-full').onclick=()=>{focused=false;updateEvidence()};
+  $('result-focus').onclick=()=>{focused=true;modelView=false;updateEvidence()};$('result-full').onclick=()=>{focused=false;modelView=false;updateEvidence()};
   $('result-play').onclick=()=>{playing=!playing;playLabel()};
   $('result-replay').onclick=()=>{time=0;hold=0;playing=true;playLabel();readTime();drawPlot()};
   $('result-time').oninput=e=>{time=+e.target.value;hold=0;playing=false;playLabel();readTime();drawPlot()};
