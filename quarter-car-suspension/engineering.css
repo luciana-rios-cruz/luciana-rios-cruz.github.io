@@ -1,0 +1,133 @@
+#engineering .intro{max-width:none;text-align:justify}
+.eng-block{margin-top:30px}
+.eng-block h3{font-size:clamp(23px,2.4vw,32px);letter-spacing:-.035em;margin-bottom:10px}
+.eng-split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.eng-panel{border:1px solid var(--line);border-radius:11px;padding:24px;background:white;min-width:0}
+.eng-panel h4,.param-card h4{font-size:18px;margin:0 0 7px;line-height:1.3}
+.eng-panel p,.param-card p{font-size:15px;line-height:1.6}
+.eng-visual{height:350px;background:linear-gradient(#fff9f4,#fff);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.eng-law{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:#fff7e2;border-left:4px solid #f9c54c;padding:18px 22px;margin-top:22px}
+.eng-law b{font-size:28px;letter-spacing:-.035em;white-space:nowrap;color:#a52b1c}.eng-law p{margin:0;flex:1;min-width:220px}
+.eng-symbols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.eng-symbols div{border-top:2px solid #eadbd2;padding:10px 0}.eng-symbols b{display:block;color:#b72b1b;font-size:19px}.eng-symbols span{font-size:14px;color:var(--muted)}
+.eng-equation{padding:18px 14px;background:#fff7ef;border-left:3px solid #d6321e;border-radius:4px;font:clamp(14px,1.55vw,19px)/1.8 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:normal;margin:14px 0;color:#9e291b}
+.eng-equation .springterm{color:#b72b1b}.eng-equation .damperterm{color:#87610a}.eng-equation .roadterm{color:#51413b}
+.eng-terms{display:grid;gap:8px;margin:16px 0}
+.eng-term{padding:11px 12px;border:1px solid #e8ded6;border-radius:7px;display:grid;gap:4px;text-align:left;background:#fff;text-decoration:none}
+button.eng-term{width:100%;text-align:left;cursor:pointer}.eng-term.active{border-color:#d6321e;background:#fff4ea}
+.eng-term b{font:600 15px/1.5 ui-monospace,Consolas,monospace;color:#ac2b1d}.eng-term span{font-size:14px;color:#625854;line-height:1.5}
+.eng-caption{font-size:14px;color:var(--muted);margin:10px 0 0}
+.force-legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:9px}
+.force-note{background:#fff7df;padding:14px 16px;border-radius:6px;border-left:3px solid #f9c54c;margin-top:15px;font-size:14px}
+.param-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.param-card{border:1px solid var(--line);border-top:3px solid #d6321e;border-radius:9px;padding:18px;min-width:0;background:#fff;display:flex;flex-direction:column}
+.param-card:nth-child(3n+2){border-top-color:#e4ab20}
+.param-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.param-title strong{color:#b72b1b;font-size:24px;letter-spacing:-.04em}
+.param-demo{height:155px;border-block:1px solid #eaded7;background:linear-gradient(180deg,#fff8f1,#fff);margin:12px 0;overflow:hidden}
+.param-card p{margin:0}
+.param-card .unit{margin-top:auto;padding-top:10px;font-size:13px;color:#746355}
+.state-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.state-grid>div{border:1px solid var(--line);padding:15px;border-radius:7px;background:#fff9f4}.state-grid b{color:#b72b1b;font-size:20px;display:block}.state-grid span{font-size:14px;color:var(--muted)}
+.state-derivatives{display:grid;gap:6px;margin:15px 0}.state-derivatives div{border:1px solid #e9dfd7;border-radius:6px;padding:11px 14px;font:clamp(14px,1.4vw,17px)/1.7 ui-monospace,Consolas,monospace;color:#8f2d20;overflow-wrap:anywhere}
+.matrix-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:15px;margin-top:16px}.matrix-card{border:1px solid var(--line);padding:19px;border-radius:8px;min-width:0}.matrix-card h4{margin:0;font-size:20px}.matrix-card p{font-size:14px;color:var(--muted);margin:8px 0}
+.matrix-scroll{overflow:auto;padding:6px 0}.matrix{display:table;border-left:2px solid #be301e;border-right:2px solid #be301e;border-radius:6px;min-width:max-content;border-collapse:separate;border-spacing:5px;font:clamp(12px,1.1vw,15px)/1.5 ui-monospace,Consolas,monospace;color:#702d24;background:#fff8f1}.matrix tr td{padding:5px 7px;text-align:center;white-space:nowrap}.matrix tr:nth-child(2n){background:#fcece1}
+.eng-source{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.eng-source button{font-weight:600}.eng-source p{font-size:13px;margin:0}
+@media(max-width:850px){.eng-split,.matrix-grid{grid-template-columns:1fr}.param-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.eng-panel{padding:18px}.eng-visual{height:310px}.state-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.param-grid{grid-template-columns:1fr}.eng-symbols{grid-template-columns:repeat(2,1fr)}.eng-panel{padding:15px}}
+
+/* Common card rhythm: matching edges, evenly balanced content, no hanging formulas. */
+.eng-panel,.matrix-card{display:flex;flex-direction:column;min-width:0}
+.eng-panel h4,.matrix-card h4{margin-bottom:8px}
+.eng-panel p{margin:8px 0}
+.eng-panel>p:last-child{margin-bottom:0}
+.paired-intro .eng-symbols{flex:1;align-content:space-evenly;row-gap:12px}
+.paired-intro .force-note{margin-top:auto}
+.paired-intro #forceCaption{margin-top:auto;padding-top:12px;min-height:3.5em}
+.paired-intro .eng-visual{flex:1;min-height:350px;height: auto;aspect-ratio:1.55}
+.notation-example{margin:8px 0 16px;padding:12px 0;border-top:1px solid var(--line);display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.notation-example strong{color:#29211c;font-size:15px}
+.mini-calc{font-size:17px;font-variant-numeric:tabular-nums;color:#9e291b}
+.equation-pair .eng-terms{grid-template-rows:repeat(4,minmax(0,1fr));flex:1;margin:12px 0;gap:8px}
+.equation-pair .eng-term{align-content:center;min-height:76px}
+.eng-term.indirect{background:#fbfaf8;border-style:dashed}
+.eng-term.indirect b{color:#73665d}
+.equation-pair .eng-equation{display:block;min-height:118px;margin:12px 0;align-content:center}
+.equation-pair .eng-panel>p:last-child{margin-top:auto}
+.state-flow{display:grid;grid-template-columns:1fr 22px 1fr;gap:10px;align-items:center;margin:auto 0 0;padding-top:14px}
+.state-flow>div{border:1px solid #e8ded6;border-radius:7px;background:#fff8f1;padding:13px 10px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.state-flow b{color:#ad2c1c;font-size:15px}.state-flow div span{font-size:14px;color:#625854;line-height:1.5}.flow-link{text-align:center;color:#ad2c1c;font-weight:bold;font-size:21px}
+.state-pair .state-example{margin-top:12px}
+.state-pair .state-derivatives{flex:1;align-content:space-between}
+.matrix-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.matrix-card h4{font-size:20px}
+.matrix-card .matrix-scroll{margin-top:auto;padding-top:10px}
+.matrix-card .matrix{width:100%;font-size:clamp(12px,1.15vw,16px)}
+.matrix-card .matrix td{padding:7px 5px}
+.matrix-card p{font-size:15px}
+.road-equations{padding:22px;margin-top:18px;font-size:16px;background:#fff7df}
+.road-equations h4{font-size:21px;margin:0 0 6px}
+.road-equations p{margin:8px 0;color:#45382d}
+.road-formulas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.road-formulas>div{padding:15px 18px;background:#fffdf6;border:1px solid #eedcaa;border-radius:8px;display:grid;gap:6px;min-width:0}
+.road-formulas>div>span{font-size:14px;color:#776345;font-weight:600}
+.road-math{font-family:Cambria Math,Cambria,Georgia,serif;font-size:clamp(20px,2.2vw,29px);line-height:1.5;font-weight:600;color:#952c1d;overflow-wrap:anywhere}
+.road-math sub,.road-defs sub{font-size:.72em;line-height:0;vertical-align:-.22em}
+.road-defs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.road-defs>div{padding:10px 0;border-top:1px solid #e6d49c;display:grid;gap:3px}
+.road-defs b{font-size:18px;color:#952c1d;font-variant-numeric:tabular-nums}.road-defs span{font-size:14px;color:#6b5334}
+@media(min-width:851px){.equation-pair{grid-template-rows:auto auto 1fr auto auto;gap:0 22px}.equation-pair .eng-panel{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.equation-pair .eng-terms{margin:12px 0}.equation-pair .eng-panel>p:last-child{margin-top:0}.matrix-grid{grid-auto-rows:auto}.param-grid{grid-auto-rows:1fr}}
+@media(max-width:850px){.matrix-grid,.road-formulas{grid-template-columns:1fr}.paired-intro .eng-visual{flex:none;min-height:0;height:310px;aspect-ratio:auto}.road-defs{grid-template-columns:1fr}.equation-pair .eng-equation{min-height:0}}
+
+/* The force balances develop in matched, readable steps. */
+.derive-sequence{display:grid;grid-template-rows:repeat(4,auto);gap:10px;margin:12px 0}
+.derive-step{border-left:3px solid #d6321e;border-radius:6px;background:#fff7ef;padding:16px 14px;display:flex;flex-direction:column;min-width:0}
+.derive-step h5{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:650;line-height:1.35;color:#34211a;margin:0 0 7px}
+.derive-number{width:26px;height:26px;flex-shrink:0;display:grid;place-items:center;background:#d6321e;color:white;font-size:14px;border-radius:50%}
+.equation-pair .derive-step p{font-size:15px;line-height:1.55;margin:0 0 12px;color:#625854}
+.derive-math{display:flex;gap:9px;align-items:flex-start;justify-content:flex-start;padding:12px 10px;background:#fffdfa;border:1px solid #ebd8c8;border-radius:5px;font:600 clamp(14px,1.4vw,18px)/1.8 Cambria Math,Cambria,Georgia,serif;color:#822b20;margin-top:auto;min-width:0}
+.derive-math sub{vertical-align:-.22em;font-size:.73em;line-height:0}
+.derive-lhs{white-space:nowrap;display:block;flex-shrink:0}
+.derive-rhs{display:flex;flex-wrap:wrap;column-gap:7px;row-gap:2px;min-width:0}
+.derive-term{display:block;white-space:nowrap}
+.derive-term.spring{color:#b72b1b}.derive-term.damper{color:#88600b}
+.derive-fraction{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.derive-numerator{display:flex;flex-wrap:wrap;justify-content:center;gap:0 7px;border-bottom:1.6px solid #822b20;padding:0 3px 4px;line-height:1.6}
+.derive-denominator{text-align:center;padding-top:3px}
+.fraction-math{align-items:center}
+.derive-step:last-child{background:#fff2de;border-left-color:#e1a619}
+.derive-step:last-child .derive-number{background:#a26b0a}
+.derive-result{color:#5b4b42}
+@media(min-width:851px){.equation-pair{grid-template-rows:auto auto auto repeat(4,auto) auto;gap:0 22px}.equation-pair .eng-panel{grid-row:span 8}.derive-sequence{grid-row:span 4;grid-template-rows:subgrid;row-gap:10px}}
+@media(max-width:540px){.derive-math{font-size:14px;gap:5px;padding:10px 6px}.derive-numerator{column-gap:5px}.derive-step{padding:13px 10px}}
+.derive-bridge{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:0 10px 12px;color:#8f2d20;font:600 17px/1.45 Cambria Math,Cambria,Georgia,serif}
+.derive-bridge sub{font-size:.73em;line-height:0;vertical-align:-.22em}
+.derive-bridge .cancel-explain{font:500 13px/1.5 system-ui,sans-serif;color:#796341;margin-left:4px}
+.derive-bridge s{text-decoration-color:#c28a12;text-decoration-thickness:2px}
+
+/* State-space derivation mirrors the two force-balance columns. */
+.derivative-walk{scroll-margin-top:90px}
+.state-derive-pair{margin:18px 0}
+.state-derive-card{padding:20px;display:grid;grid-template-rows:auto 1fr}
+.state-derive-card h4{font-size:20px;line-height:1.35;padding-bottom:8px}
+.state-steps{display:grid;gap:10px}
+.state-step{min-width:0;display:flex;flex-direction:column}
+.state-step p{font-size:15px;line-height:1.55;margin:0 0 11px;color:#625854}
+.state-math{border:1px solid #ebd8c8;background:#fffdfa;border-radius:5px;padding:12px 10px;font:600 clamp(16px,1.5vw,20px)/1.7 Cambria Math,Cambria,Georgia,serif;color:#822b20;margin-top:auto;min-width:0;overflow-wrap:anywhere;display:flex;align-items:center;gap:8px}
+.state-math sub,.state-step p sub,.state-substitutions sub,.state-order-grid sub{font-size:.73em;line-height:0;vertical-align:-.22em}
+.state-frac .derive-fraction{flex:0 1 auto}
+.state-frac .derive-numerator{row-gap:0}
+.state-step.state-final{background:#fff2de;border-left-color:#e1a619}
+.state-step.state-final .derive-number{background:#a26b0a}
+.state-substitutions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px}
+.state-substitutions span{text-align:center;background:#fffdfa;border:1px solid #eedcaa;border-radius:5px;padding:7px 3px;color:#675343;font:600 16px/1.5 Cambria Math,Cambria,Georgia,serif;white-space:nowrap}
+.state-substitutions b{color:#b72b1b}
+.state-order{font-size:16px;padding:18px}
+.state-order h4{font-size:20px;margin:0 0 7px}
+.state-order-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.state-order-grid>div{background:#fffdf6;border:1px solid #eedcaa;padding:12px;border-radius:6px;display:grid;gap:4px}
+.state-order-grid b{font:600 20px/1.4 Cambria Math,Cambria,Georgia,serif;color:#9e291b}
+.state-order-grid span{font-size:14px;color:#675343}
+@media(min-width:851px){.state-derive-pair{gap:0 22px}.state-derive-pair.position-pair{grid-template-rows:auto repeat(3,auto)}.state-derive-pair.velocity-pair{grid-template-rows:auto repeat(4,auto)}.position-pair .state-derive-card{grid-row:span 4;grid-template-rows:subgrid}.velocity-pair .state-derive-card{grid-row:span 5;grid-template-rows:subgrid}.position-pair .state-steps{grid-row:span 3;grid-template-rows:subgrid}.velocity-pair .state-steps{grid-row:span 4;grid-template-rows:subgrid}.state-derive-card{row-gap:0}.state-steps{row-gap:10px}}
+@media(max-width:850px){.state-order-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.state-derive-card{padding:14px}.state-math{font-size:15px;padding:9px 6px}.state-substitutions{grid-template-columns:repeat(2,1fr)}}
