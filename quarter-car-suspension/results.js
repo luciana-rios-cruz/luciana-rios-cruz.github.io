@@ -63,7 +63,7 @@
   }
   section.querySelectorAll('[data-result]').forEach(btn=>btn.onclick=()=>{scenario=btn.dataset.result;time=0;hold=0;focused=true;modelView=false;update()});
   section.querySelectorAll('[data-result-quantity]').forEach(btn=>btn.onclick=()=>{metric=btn.dataset.resultQuantity;update()});
-  $('result-focus').onclick=()=>{focused=true;modelView=false;updateEvidence()};$('result-full').onclick=()=>{focused=false;modelView=false;updateEvidence()};
+  $('result-focus').onclick=()=>{focused=true;modelView=false;updateEvidence()};$('result-full').onclick=()=>{focused=false;modelView=false;updateEvidence();$('result-image-button').click()};
   $('result-play').onclick=()=>{playing=!playing;playLabel()};
   $('result-replay').onclick=()=>{time=0;hold=0;playing=true;playLabel();readTime();drawPlot()};
   $('result-time').oninput=e=>{time=+e.target.value;hold=0;playing=false;playLabel();readTime();drawPlot()};
